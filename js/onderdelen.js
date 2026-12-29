@@ -41,10 +41,19 @@
     kop.classList.toggle("open", open);
     knop.setAttribute("aria-expanded", String(open));
     knop.textContent = open ? "Sluiten" : "Menu";
+    // Achter het open menu kun je niet scrollen of tabben.
+    document.documentElement.classList.toggle("menu-dicht", open);
+    document.querySelectorAll("main, .voet, .actiebalk").forEach(function (el) { el.inert = open; });
   }
   knop.addEventListener("click", function () { zet(!menu.classList.contains("open")); });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && menu.classList.contains("open")) { zet(false); knop.focus(); }
+  });
+  menu.addEventListener("click", function (e) { if (e.target.closest("a")) zet(false); });
+  matchMedia("(min-width: 861px)").addEventListener("change", function (e) { if (e.matches) zet(false); });
+  // Laad de tekeningen van het menu alvast, zodat ze er meteen staan.
+  if (matchMedia("(max-width: 860px)").matches) window.addEventListener("load", function () {
+    ["menu-aap", "menu-slang"].forEach(function (n) { new Image().src = "./assets/img/" + n + ".svg"; });
   });
   function vast() { kop.classList.toggle("vast", window.scrollY > 40); }
   window.addEventListener("scroll", vast, { passive: true });
