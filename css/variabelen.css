@@ -1,0 +1,44 @@
+/* HUISSTIJL: pas kleuren, letters en ruimtes hier aan. De hele site verandert mee. */
+@font-face { font-family: "Bitter"; src: url("../assets/fonts/bitter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("../assets/fonts/source-sans-3.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+
+:root {
+  /* Donkere basis */
+  --jungle: #101a14;
+  --jungle-licht: #1b2a20;
+  --antraciet: #2c332e;
+
+  /* Lichte vlakken */
+  --gebroken-wit: #f4f0e6;
+  --wit: #ffffff;
+
+  /* Gedempt groen */
+  --mos: #a9c49a;
+  --mos-licht: #c1d7b4;
+  --blad: #35593a;
+
+  /* Tekst */
+  --tekst-donker: #18211b;
+  --tekst-gedempt: #4b564e;
+  --tekst-licht: #f4f0e6;
+  --tekst-licht-gedempt: #c3cbc0;
+
+  /* Surinaamse vlag */
+  --vlag-groen: #377e3f;
+  --vlag-wit: #ffffff;
+  --vlag-rood: #b40a2d;
+  --vlag-geel: #ecc81d;
+
+  /* Letters */
+  --kop: "Bitter", Rockwell, Georgia, serif;
+  --lopend: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --kop-1: clamp(2.25rem, 1.4rem + 3.6vw, 4.25rem);
+  --kop-2: clamp(1.8rem, 1.35rem + 1.9vw, 2.9rem);
+  --kop-3: clamp(1.25rem, 1.1rem + .6vw, 1.6rem);
+
+  /* Ruimte */
+  --rand: clamp(1.25rem, 5vw, 5rem);
+  --sectie: clamp(4rem, 9vw, 8rem);
+  --breedte: 78rem;
+  --hoek: 6px;
+}
