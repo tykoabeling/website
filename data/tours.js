@@ -77,11 +77,11 @@ TWA.tours = [
   {
     id: "donderskamp",
     naam: "Donderskamp",
-    max: 0,
+    max: 5,
     kort: "Per boot naar een inheems dorp aan de Wayomborivier. Onderweg kom je langs Tapoeripa.",
-    uitvoering: "",
-    filter: [],
-    duur: "", niveau: "", groep: "",
+    uitvoering: "eigen",
+    filter: ["meerdaags"],
+    duur: "2 tot 5 dagen", niveau: "", groep: "2 tot 5 personen",
     foto: "kamp-donderskamp.webp", bijschrift: "Kamp bij Donderskamp",
     alt: "Kamp met zeil, hangmatten en kookspullen tussen de bomen bij Donderskamp",
     galerij: [
@@ -126,13 +126,13 @@ TWA.tours = [
     id: "bigi-pan",
     naam: "Bigi Pan",
     max: 12,
-    kort: "Een uitgestrekt moerasgebied met ondiep water, bekend om zijn vele vogels.",
+    kort: "Een uitgestrekt moerasgebied met ondiep water, bekend om zijn vele vogels. Blijf je langer dan een dag, dan slaap je in een lodge boven het water. Er zijn ook slaapkamers met bedden.",
     uitvoering: "partner",
     filter: ["dag", "meerdaags"],
     duur: "Dagtrip tot 3 dagen", niveau: "", groep: "",
     foto: "bigi-pan-1.webp", alt: "Twee steltlopers en een groep rode ibissen in het ondiepe water van Bigi Pan",
     galerij: [
-      { foto: "bigi-pan-2.webp", alt: "Houten lodge op palen boven het water van Bigi Pan, met de zon er vlak achter", bijschrift: "Lodge boven het water van Bigi Pan" }
+      { foto: "bigi-pan-2.webp", alt: "Houten lodge op palen boven het water van Bigi Pan, met de zon er vlak achter", bijschrift: "Een van de lodges bij Bigi Pan" }
     ], video: "",
     hoogtepunten: ["Kans om rode ibissen te zien"],
     inbegrepen: [],
