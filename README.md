@@ -10,6 +10,7 @@ Een gewone website van HTML, CSS en JavaScript. Er is geen bouwstap: bestand aan
 | Tours | `data/tours.js` |
 | Inpaklijsten | `data/inpaklijsten.js` |
 | Lodges en appartementen | `data/lodges.js` |
+| Plekken op de kaart | `data/kaart.js` |
 | Dieren | `data/wildlife.js` |
 | Kleuren, letters, ruimte | `css/variabelen.css` |
 | Vaste teksten op een pagina | het `.html`-bestand van die pagina |
@@ -47,6 +48,12 @@ Pas de regels aan in `data/inpaklijsten.js`. Bij een tour kies je welke lijsten 
 
 Kopieer een blok in `data/lodges.js`. Is een lodge tijdelijk dicht? Zet dan bij `status` een korte tekst, bijvoorbeeld `"In aanbouw"`. De aanvraagknop verdwijnt dan vanzelf.
 
+## De kaart
+
+In `data/kaart.js` staat per plek waar hij ligt en welk plaatje erbij hoort. Klopt een plek niet? Open Google Maps, houd je vinger op de juiste plek en neem de twee getallen over bij `plek`. Haal daarna `ongeveer: true` weg.
+
+De rivieren en wegen staan in `data/kaart-lijnen.js`. Dat bestand pas je niet met de hand aan. Laat de bronvermelding onder de kaart staan, want die is verplicht.
+
 ## Een dier toevoegen
 
 Kopieer een regel in `data/wildlife.js`. Dieren met een foto komen als kaart bovenaan, de andere als regel eronder.
@@ -83,6 +90,7 @@ Daarna: meld `https://truewestadventures.nl/sitemap.xml` aan in Google Search Co
 
 ## Nog controleren
 
+- Kaart: plekken met `ongeveer: true` in `data/kaart.js`, en de vaarroutes.
 - Inpaklijsten: voorstel, laten nakijken door een gids.
 - Dieren per tour (`dieren` in `data/tours.js`) en de pagina `veiligheid.html`: laten nakijken door een gids.
 - Soorten laten bevestigen: rode buizerd en papegaaislang. Zie `controleren: true` in `data/wildlife.js`.

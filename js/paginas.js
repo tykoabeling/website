@@ -10,7 +10,7 @@
   function metFoto(x) { return x.foto; }
 
   var uitvoering = {
-    "eigen": { kort: "Eigen tour", lang: "Door True West Adventures" },
+    "eigen": { kort: "Eigen trip", lang: "Door True West Adventures" },
     "partner-gids": { kort: "Altijd met onze gids", lang: "Door een andere organisatie, altijd met onze gids" },
     "partner": { kort: "Onze gids kan mee", lang: "Door een andere organisatie, onze gids kan mee" }
   };
@@ -35,7 +35,7 @@
 
   // Een tour op de pagina Adventures: een regel die je openvouwt.
   function tourBlok(t) {
-    var feiten = [["Duur", t.duur], ["Niveau", t.niveau], ["Groep", t.groep || (t.max ? "Maximaal " + t.max + " personen" : "")], ["Uitvoering", (uitvoering[t.uitvoering] || {}).lang], ["Prijs", t.inbegrepen.length ? "Op aanvraag" : "Op aanvraag, met overzicht van wat is inbegrepen"]]
+    var feiten = [["Duur", t.duur], ["Niveau", t.niveau], ["Groep", t.groep || (t.max ? "Maximaal " + t.max + " personen" : "")], ["Uitvoering", (uitvoering[t.uitvoering] || {}).lang], ["Prijs", t.inbegrepen.length ? "Op aanvraag" : "Op aanvraag, met een overzicht van wat inbegrepen is"]]
       .filter(function (f) { return f[1]; });
     var beeld = !t.foto ? "" : '<div class="blok-beeld">' + beeldMetTekst(t, "adventures") + t.galerij.map(function (g) { return beeldMetTekst(g, "adventures"); }).join("") +
       (t.video ? '<div class="blok-video" data-video><video muted loop playsinline preload="none" width="960" height="720" poster="./assets/video/' + v(t.video) + '-poster.webp" src="./assets/video/' + v(t.video) + '.mp4" aria-label="Video: ' + v(t.naam) + '"></video><button class="videoknop" type="button" hidden>Video afspelen</button></div>' : "") + "</div>";
@@ -49,21 +49,29 @@
       '<div class="trip-inhoud' + (t.foto ? "" : " zonder-beeld") + '"><div class="blok-tekst">' + (t.meer || []).map(function (p) { return "<p>" + v(p) + "</p>"; }).join("") + '<dl class="feiten">' + feiten.map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + v(f[1]) + "</dd></div>"; }).join("") + "</dl>" +
       (t.hoogtepunten.length ? "<h4>Hoogtepunten</h4>" + punten(t.hoogtepunten) : "") +
       (t.dieren ? "<h4>Dieren die je kunt zien</h4>" + punten(t.dieren) + (t.dierenGeluk ? '<p class="geluk"><strong>Met geluk:</strong> ' + v(t.dierenGeluk.join(", ").toLowerCase()) + ".</p>" : "") : "") +
-      (t.slapen ? "<h4>Waar slaap je?</h4>" + '<ul class="slapen">' + t.slapen.map(function (s) { return "<li><strong>" + v(s.naam) + "</strong>" + v(s.tekst) + "</li>"; }).join("") + "</ul>" : "") +
+      (t.slapen ? "<h4>Overnachten kan op " + t.slapen.length + " manieren</h4>" + '<ol class="slapen">' + t.slapen.map(function (s) { return "<li>" + (s.teken ? teken(s.teken) : "") + "<div><strong>" + v(s.naam) + "</strong>" + v(s.tekst) + "</div></li>"; }).join("") + "</ol>" : "") +
       (t.inbegrepen.length ? "<h4>Inbegrepen</h4>" + punten(t.inbegrepen) : "") +
       (lijsten.length ? '<details class="inpak"><summary>Inpaklijst</summary>' + lijsten.map(function (l) { return "<h5>" + v(l.titel) + "</h5>" + punten(l.items); }).join("") + "</details>" : "") +
-      '<a class="knop" href="contact.html?tour=' + encodeURIComponent(t.id) + '">Vraag deze tour aan</a><p class="hulp">Allergie of medische klachten? <a href="veiligheid.html">Lees dit eerst</a>.</p></div>' + beeld + "</div></details>";
+      '<a class="knop" href="contact.html?tour=' + encodeURIComponent(t.id) + '">Vraag deze trip aan</a>' + (t.id === "op-maat" ? "" : '<a class="verder" href="kaart.html#' + v(t.id) + '">Bekijk op de kaart</a>') + '<p class="hulp">Allergie of medische klachten? <a href="veiligheid.html">Lees dit eerst</a>.</p></div>' + beeld + "</div></details>";
   }
 
   // Een lodge of appartement op de pagina Lodges.
+  var verblijven = [
+    { id: "lodges", soort: "Lodge", naam: "Lodges", uitleg: "Slapen dicht bij de natuur en de rivier.", teken: "hut" },
+    { id: "appartementen", soort: "Appartement", naam: "Appartementen", uitleg: "Slapen in een woonplaats, met voorzieningen in de buurt.", teken: "huis" }
+  ];
+  function teken(naam) { return '<img src="./assets/img/kaart/' + v(naam) + '.svg" alt="" width="48" height="48" loading="lazy" decoding="async">'; }
   function lodgeBlok(l) {
-    var feiten = [["Plaats", l.plaats], ["Soort", l.soort], ["Van", l.van === "partner" ? "Een van onze partners" : l.van === "eigen" ? "True West Adventures" : ""], ["Status", l.status], ["Slapen", l.slaapplaatsen], ["Prijs", l.status ? "" : "Op aanvraag"]].filter(function (f) { return f[1]; });
-    return '<article class="blok' + (l.foto ? "" : " zonder-beeld") + '" id="' + v(l.id) + '">' +
-      (l.foto ? '<div class="blok-beeld">' + beeldMetTekst(l, "lodges") + "</div>" : "") +
-      '<div class="blok-kop"><h2>' + v(l.naam) + "</h2><p>" + v(l.kort) + "</p></div>" +
-      '<div class="blok-tekst"><dl class="feiten">' + feiten.map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + v(f[1]) + "</dd></div>"; }).join("") + "</dl>" +
-      (l.voorzieningen.length ? "<h3>Voorzieningen</h3>" + punten(l.voorzieningen) : "") +
-      (l.status ? "" : '<a class="knop" href="contact.html?verblijf=' + encodeURIComponent(l.id) + '">Vraag beschikbaarheid</a>') + "</div></article>";
+    var s = verblijven.filter(function (x) { return x.soort === l.soort; })[0] || verblijven[0];
+    var feiten = [["Plaats", l.plaats], ["Van", l.van === "partner" ? "Een van onze partners" : l.van === "eigen" ? "True West Adventures" : ""], ["Slaapplaatsen", l.slaapplaatsen], ["Status", l.status], ["Prijs", l.status ? "" : "Op aanvraag, per verblijf"]].filter(function (f) { return f[1]; });
+    return '<article class="verblijf" id="' + v(l.id) + '">' +
+      (l.foto ? "<figure>" + foto("lodges", l, 1200, 900) + (l.bijschrift ? "<figcaption>" + v(l.bijschrift) + "</figcaption>" : "") + "</figure>" : '<div class="verblijf-teken">' + teken(s.teken) + "<span>Foto volgt</span></div>") +
+      '<div class="verblijf-tekst"><h3>' + v(l.naam) + "</h3><p>" + v(l.kort) + "</p>" +
+      '<dl class="feiten">' + feiten.map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + v(f[1]) + "</dd></div>"; }).join("") + "</dl>" +
+      (l.voorzieningen.length ? "<h4>Voorzieningen</h4>" + punten(l.voorzieningen) : "") +
+      '<p class="verblijf-alleen">Alleen overnachting</p>' +
+      '<div class="verblijf-knoppen">' + (l.status ? "" : '<a class="knop" href="contact.html?verblijf=' + encodeURIComponent(l.id) + '">Vraag overnachting aan</a>') +
+      '<a class="verder" href="kaart.html#' + v(l.id) + '">Bekijk op de kaart</a></div></div></article>';
   }
 
   // Een dier op de pagina Wildlife.
@@ -73,7 +81,18 @@
   }
 
   var tonen = {
-    "lodges-alle": function () { return TWA.lodges.map(lodgeBlok).join(""); },
+    "lodges-alle": function () {
+      return verblijven.map(function (s) {
+        var rij = TWA.lodges.filter(function (l) { return l.soort === s.soort; });
+        return !rij.length ? "" : '<section class="soort" id="' + s.id + '" aria-labelledby="kop-' + s.id + '"><div class="soort-kop"><h2 id="kop-' + s.id + '">' + s.naam + '</h2><p class="gedempt">' + s.uitleg + '</p></div><div class="verblijven">' + rij.map(lodgeBlok).join("") + "</div></section>";
+      }).join("");
+    },
+    "lodges-sprong": function () {
+      return verblijven.map(function (s) {
+        var n = TWA.lodges.filter(function (l) { return l.soort === s.soort; }).length;
+        return n ? '<a href="#' + s.id + '">' + s.naam + " <span>" + n + "</span></a>" : "";
+      }).join("");
+    },
     "wildlife-alle": function () {
       return '<div class="dieren">' + TWA.wildlife.filter(metFoto).map(function (d) {
         return '<article class="dier" id="' + v(d.id) + '">' + foto("wildlife", d, 1000, 1000) + "<h2>" + v(d.naam) + "</h2>" + dierTekst(d) + "</article>";

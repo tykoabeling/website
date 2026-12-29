@@ -21,6 +21,7 @@ TWA.site = {
     { tekst: "Home", link: "index.html" },
     { tekst: "Adventures", link: "adventures.html" },
     { tekst: "Lodges", link: "lodges.html" },
+    { tekst: "Kaart", link: "kaart.html" },
     { tekst: "Wildlife", link: "wildlife.html" },
     { tekst: "Veiligheid", link: "veiligheid.html" },
     { tekst: "Contact", link: "contact.html" }

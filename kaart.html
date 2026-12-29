@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kaart van West-Suriname | True West Adventures</title>
+  <meta name="description" content="Kaart van Suriname met alle trips, lodges en appartementen van True West Adventures. Zoom in en zie precies waar je heen gaat.">
+  <link rel="canonical" href="https://truewestadventures.nl/kaart.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:site_name" content="True West Adventures">
+  <meta property="og:title" content="Kaart van West-Suriname">
+  <meta property="og:description" content="Kaart van Suriname met alle trips, lodges en appartementen van True West Adventures. Zoom in en zie precies waar je heen gaat.">
+  <meta property="og:url" content="https://truewestadventures.nl/kaart.html">
+  <meta property="og:image" content="https://truewestadventures.nl/assets/img/delen.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#101a14">
+  <link rel="icon" href="./assets/logo/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/logo/apple-touch-icon.png">
+  <link rel="preload" href="./assets/fonts/bitter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/variabelen.css">
+  <link rel="stylesheet" href="./css/stijl.css">
+</head>
+<body>
+  <a class="sla-over" href="#inhoud">Naar de inhoud</a>
+  <header class="kop" data-kop></header>
+
+  <main id="inhoud">
+    <section class="paginakop paginakop-laag">
+      <div class="binnen">
+        <h1>Waar ga je heen?</h1>
+        <p>Een dier is een trip, een hutje is een lodge en een huis is een appartement. Tik erop voor meer uitleg.</p>
+      </div>
+    </section>
+
+    <section class="kaartvak licht">
+      <div class="binnen">
+        <div class="kaart-balk">
+          <div class="kaart-filter" id="kaartfilter" role="group" aria-label="Wat wil je zien op de kaart?"></div>
+          <div class="kaart-beeld"><button type="button" id="west-suriname">West-Suriname</button><button type="button" id="heel-suriname">Heel Suriname</button></div>
+        </div>
+        <div class="kaart" id="kaart">
+          <canvas aria-hidden="true"></canvas>
+          <div class="kaart-plekken" role="group" tabindex="0" aria-label="Kaart van Suriname. Verschuif met de pijltjestoetsen en zoom met plus en min. Alle plekken staan ook in de lijst eronder."></div>
+          <div class="kaart-zoom"><button type="button" id="inzoomen" aria-label="Inzoomen">+</button><button type="button" id="uitzoomen" aria-label="Uitzoomen">−</button></div>
+          <div class="kaartje" id="kaartje" tabindex="-1" role="region" aria-label="Uitleg over de gekozen plek" hidden></div>
+        </div>
+        <p class="hulp">Schuif met één vinger en zoom met twee vingers, of gebruik + en −. Kaartgegevens: © <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer" target="_blank">OpenStreetMap</a>, <a href="https://overturemaps.org" rel="noopener noreferrer" target="_blank">Overture Maps</a> en Natural Earth. Gestreept: gebied waar Suriname en een buurland het niet eens zijn over de grens.</p>
+        <div class="kaartlijst" id="kaartlijst"></div>
+      </div>
+    </section>
+
+    <section class="sectie groen afsluiter">
+      <div class="binnen">
+        <h2>Weet je waar je heen wilt?</h2>
+        <p class="gedempt">Vertel ons wat je hebt gekozen en wanneer je komt. Je krijgt een voorstel met prijs.</p>
+        <div class="knoppen"><a class="knop" href="contact.html">Doe een aanvraag</a></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="slangenrand" aria-hidden="true"></div>
+  <footer class="voet" data-voet></footer>
+  <noscript><p class="sectie">Zet JavaScript aan om de volledige inhoud te zien.</p></noscript>
+
+  <script src="./data/site.js" defer></script>
+  <script src="./data/tours.js" defer></script>
+  <script src="./data/lodges.js" defer></script>
+  <script src="./data/kaart.js" defer></script>
+  <script src="./data/kaart-lijnen.js" defer></script>
+  <script src="./js/onderdelen.js" defer></script>
+  <script src="./js/kaart.js" defer></script>
+  <script src="./js/scrollvlag.js" defer></script>
+</body>
+</html>

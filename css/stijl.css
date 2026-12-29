@@ -138,8 +138,11 @@ ul { padding: 0; list-style: none; }
 .trip-inhoud .blok-tekst > p + p { margin-top: .9rem; }
 .trip-inhoud .feiten { margin-top: 1.5rem; }
 .trip-inhoud .geluk { margin-top: .5rem; }
-.slapen li { padding: .7rem 0; border-top: 1px solid rgb(24 33 27 / .16); line-height: 1.5; }
-.slapen strong { display: block; }
+.slapen { counter-reset: manier; list-style: none; padding: 0; }
+.slapen li { display: grid; grid-template-columns: 3.75rem minmax(0, 1fr); gap: 1rem; align-items: start; padding: .9rem 0; border-top: 1px solid rgb(24 33 27 / .16); line-height: 1.5; }
+.slapen img { width: 3.75rem; height: 3.75rem; padding: .5rem; border-radius: var(--hoek); background: var(--jungle-licht); }
+.slapen strong { display: block; counter-increment: manier; }
+.slapen strong::before { content: counter(manier) ". "; }
 .trip-inhoud .slapen + .inpak { margin-top: 1rem; }
 
 /* LET OP, GOED OM TE WETEN EN VEILIGHEID */
@@ -168,6 +171,93 @@ ul { padding: 0; list-style: none; }
 .doen > div + div .punten li::before { background: var(--vlag-rood); }
 .doen h4 { margin: 0 0 .4rem; font: 700 1.2rem var(--kop); }
 .veilig + .hulp { margin-top: 3rem; }
+
+/* OVERNACHTEN */
+.alleen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1.25rem; }
+.alleen > :first-child { grid-column: 1 / -1; }
+.alleen > * + * { margin-top: 0; }
+.alleen p { margin-top: .6rem; }
+.alleen h3 { margin-bottom: .4rem; font-size: 1.25rem; }
+.wel, .niet { padding: 1.1rem 1.25rem; border-radius: var(--hoek); background: var(--wit); }
+.wel { border-top: 5px solid var(--vlag-groen); }
+.niet { border-top: 5px solid var(--vlag-rood); }
+.niet .punten { columns: 2; }
+.niet .punten li::before { background: var(--vlag-rood); }
+.let-op + [data-toon] > .soort { margin-top: clamp(3rem, 6vw, 5rem); }
+.verblijven { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); }
+.verblijf { display: flex; flex-direction: column; overflow: hidden; border: 1px solid rgb(24 33 27 / .2); border-radius: var(--hoek); background: var(--wit); scroll-margin-top: 7rem; }
+.verblijf figure { position: relative; }
+.verblijf figure img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.verblijf figcaption { position: absolute; left: 0; bottom: 0; padding: .3rem .8rem; background: rgb(16 26 20 / .78); color: var(--tekst-licht); font-size: 1rem; }
+.verblijf-teken { position: relative; display: grid; place-content: center; justify-items: center; gap: .5rem; aspect-ratio: 16 / 10; background: var(--jungle) url("../assets/img/jungle.svg") left bottom / 45% no-repeat; color: var(--tekst-licht-gedempt); }
+.verblijf-teken img { width: 6.5rem; height: 6.5rem; }
+.verblijf-tekst { display: flex; flex-direction: column; flex: 1; padding: clamp(1.25rem, 2.5vw, 1.9rem); }
+.verblijf-tekst h3 { font-size: 1.6rem; }
+.verblijf-tekst > p { margin-top: .5rem; }
+.verblijf-tekst .feiten { margin-top: 1.1rem; }
+.verblijf-tekst .feiten div { grid-template-columns: 6.5rem minmax(0, 1fr); }
+.verblijf-tekst > .verblijf-alleen { margin: auto 0 0; padding-top: 1.25rem; color: var(--blad); font-weight: 650; }
+.verblijf-knoppen { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: .75rem; }
+.trip-inhoud .blok-tekst > .knop { margin-right: 1.25rem; }
+
+/* KAART */
+.plek { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 2.5px solid var(--wit); border-radius: 50%; background: var(--jungle-licht); }
+.plek img { width: 72%; height: 72%; }
+.plek-lodge { background: #6b431f; }
+.plek-appartement { background: #24505f; }
+.paginakop-laag { padding-block: clamp(7.5rem, 11vw, 9.5rem) clamp(1.5rem, 3vw, 2.5rem); }
+.kaartvak { padding: 1.25rem var(--rand) var(--sectie); }
+.kaart-balk { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; margin-bottom: 1rem; }
+.kaart-filter, .kaart-beeld { display: flex; flex-wrap: wrap; gap: .5rem; }
+.kaart-balk button { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.9rem; padding: .25rem 1rem; border: 2px solid var(--blad); border-radius: 2rem; background: var(--wit); color: var(--tekst-donker); font: 600 1.05rem var(--lopend); cursor: pointer; }
+.kaart-filter button { padding-left: .3rem; }
+.kaart-filter .plek { width: 2.2rem; height: 2.2rem; border: 0; }
+.kaart-filter button[aria-pressed="false"] { border-color: rgb(24 33 27 / .35); background: transparent; color: var(--tekst-gedempt); text-decoration: line-through; }
+.kaart-filter button[aria-pressed="false"] .plek { opacity: .45; }
+.kaart-balk button:hover { background: #e4ecdb; }
+.kaart { position: relative; height: clamp(27rem, 72svh, 46rem); overflow: hidden; border: 2px solid var(--blad); border-radius: var(--hoek); background: #a9cbd3; isolation: isolate; user-select: none; -webkit-user-select: none; }
+.kaart canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kaart-plekken { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; }
+.kaart-plekken:active { cursor: grabbing; }
+.kaart-plekken:focus-visible { outline: 3px solid var(--vlag-geel); outline-offset: -5px; }
+.kaart-plekken .plek { position: absolute; left: 0; top: 0; cursor: pointer; touch-action: none; box-shadow: 0 2px 6px rgb(16 26 20 / .45); }
+.kaart-plekken .plek[hidden] { display: none; }
+.kaart-plekken .plek:hover { border-color: var(--vlag-geel); }
+.kaart-plekken .gekozen { z-index: 2; border-color: var(--vlag-geel); box-shadow: 0 0 0 4px var(--jungle); }
+.kaart-zoom { position: absolute; right: .75rem; top: .75rem; display: grid; gap: .4rem; }
+.kaart-zoom button { width: 3rem; height: 3rem; border: 2px solid var(--blad); border-radius: var(--hoek); background: var(--wit); color: var(--tekst-donker); font: 700 1.6rem/1 var(--lopend); cursor: pointer; }
+.kaart-zoom button:disabled { opacity: .5; cursor: default; }
+.kaartje { position: absolute; left: .75rem; bottom: .75rem; z-index: 3; width: min(22rem, calc(100% - 1.5rem)); overflow: hidden; border-radius: var(--hoek); background: var(--wit); box-shadow: 0 6px 24px rgb(16 26 20 / .4); line-height: 1.45; user-select: text; -webkit-user-select: text; }
+.kaartje[hidden] { display: none; }
+.kaartje:focus { outline: none; }
+.kaartje > div { padding: 1rem 1.15rem 1.15rem; }
+.kaartje h2 { margin: .1rem 0 .3rem; font-size: 1.4rem; }
+.kaartje-foto { width: 100%; height: 9.5rem; object-fit: cover; }
+.kaartje-teken { display: grid; place-items: center; background-color: var(--jungle-licht); }
+.kaartje-teken.plek-lodge { background-color: #6b431f; }
+.kaartje-teken.plek-appartement { background-color: #24505f; }
+.kaartje-teken img { width: 5rem; height: 5rem; }
+.kaartje-soort { color: var(--blad); font-weight: 650; }
+.kaartje-route { display: flex; align-items: center; gap: .6rem; margin-top: .4rem; font-weight: 600; }
+.kaartje-route::before { content: ""; width: 1.9rem; border-top: 4px dotted var(--vlag-rood); }
+.kaartje .knop { min-height: 2.9rem; margin-top: .8rem; }
+.kaartje-dicht { position: absolute; right: .5rem; top: .5rem; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: rgb(16 26 20 / .8); color: var(--wit); font: 700 1.6rem/1 var(--lopend); cursor: pointer; }
+.kaartvak .hulp { margin-top: .75rem; max-width: 80ch; }
+.kaartlijst { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(1.5rem, 4vw, 3.5rem); margin-top: clamp(2rem, 4vw, 3.5rem); }
+.kaartlijst h2 { font-size: var(--kop-3); }
+.kaartlijst ul { margin-top: .75rem; }
+.kaartlijst section:first-child ul { columns: 2; column-gap: 2rem; }
+.kaartlijst li { break-inside: avoid; }
+.kaartlijst button { display: flex; align-items: center; gap: .9rem; width: 100%; min-height: 3.75rem; padding: .5rem; border: 0; border-radius: var(--hoek); background: none; color: inherit; font: inherit; line-height: 1.3; text-align: left; cursor: pointer; }
+.kaartlijst button:hover { background: #e4ecdb; }
+.kaartlijst button[aria-pressed="true"] { background: #d3e0c6; }
+.kaartlijst .plek { flex: none; }
+.kaartlijst strong, .kaartlijst small { display: block; }
+.kaartlijst small { font-size: 1rem; color: var(--tekst-gedempt); }
+.kaart-teaser .binnen { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2.5rem clamp(2rem, 7vw, 7rem); }
+.kaart-tekens { display: grid; grid-template-columns: repeat(3, auto); gap: 1.1rem; }
+.kaart-tekens .plek { width: clamp(4.25rem, 8vw, 6rem); height: clamp(4.25rem, 8vw, 6rem); border-color: var(--mos); }
+.kop-link { font-size: 1.125rem; }
 
 /* CONTACT */
 .contact { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(3rem, 7vw, 7rem); align-items: start; }
@@ -265,7 +355,7 @@ ul { padding: 0; list-style: none; }
   .menu::after { inset: auto 0 0; height: min(59vw, 17rem); background: url("../assets/img/menu-slang.svg") right bottom / contain no-repeat; opacity: .82; }
   .kop.open .menuknop { background: var(--jungle-licht); }
   .menu ul { display: block; }
-  .menu a { display: inline-flex; align-items: center; min-height: 3.35rem; padding: .3rem 0; border: 0; font: 700 1.6rem/1.2 var(--kop); }
+  .menu a { display: inline-flex; align-items: center; min-height: 3rem; padding: .3rem 0; border: 0; font: 700 1.6rem/1.2 var(--kop); }
   .menu a::before { content: ""; flex: none; width: 0; height: .8rem; border-radius: 80% 0; background: var(--mos); transition: width .2s, margin .2s; }
   .menu a:hover, .menu a[aria-current] { color: var(--mos-licht); }
   .menu a:hover::before, .menu a[aria-current]::before { width: .8rem; margin-right: .75rem; }
@@ -281,6 +371,15 @@ ul { padding: 0; list-style: none; }
   .trip-knop::before, .trip[open] > summary .trip-knop::before { content: none; }
   .trip-inhoud { grid-template-columns: minmax(0, 1fr); }
   .dierregel { grid-template-columns: minmax(0, 1fr); }
+  .kaartlijst section:first-child ul { columns: 1; }
+  .kaart { height: clamp(25rem, 68svh, 40rem); }
+  .kaartje { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); left: .5rem; bottom: .5rem; width: calc(100% - 1rem); font-size: 1.05rem; }
+  .kaartje-foto { height: 100%; }
+  .kaartje > div { padding: .8rem .9rem .9rem; }
+  .kaartje h2 { font-size: 1.25rem; }
+  .kaartje-dicht { left: .4rem; right: auto; top: .4rem; background: var(--jungle); }
+  .kaartje .knop { padding-inline: 1.1rem; }
+  .alleen, .kaart-teaser .binnen, .kaartlijst { grid-template-columns: minmax(0, 1fr); }
   .weten, .veilig { grid-template-columns: minmax(0, 1fr); }
   .doen { grid-template-columns: minmax(0, 1fr); }
   .paginakop::after { opacity: .45; }

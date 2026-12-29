@@ -14,7 +14,7 @@
    - video        bestandsnaam zonder .mp4 in assets/video/ (met een naam-poster.webp ernaast)
    - meer         extra uitleg, een regel per alinea (mag je weglaten)
    - dieren       wat gasten er kunnen zien; dierenGeluk = wat je alleen met geluk ziet
-   - slapen       slaapplekken: [{ naam: "Lodge", tekst: "uitleg" }] (mag je weglaten)
+   - slapen       slaapplekken: [{ teken: "hut", naam: "Lodge", tekst: "uitleg" }], teken = plaatje uit assets/img/kaart/ (mag je weglaten)
    - duur, niveau, hoogtepunten, inbegrepen: "" of [] = nog niet bekend
    - inpaklijst   namen van lijsten uit data/inpaklijsten.js */
 window.TWA = window.TWA || {};
@@ -24,16 +24,16 @@ TWA.tours = [
     id: "maratakka",
     naam: "Maratakkarivier",
     max: 6,
-    kort: "Varen over donker, stil water, met aan beide kanten bos. Je slaapt in een appartement, in een lodge of in een hangmat in het bos.",
+    kort: "Varen over donker, stil water, met aan beide kanten bos. Blijf je slapen, dan kies je uit een appartement, een lodge of een hangmat in het bos.",
     meer: [
       "De Maratakka is een stille zijrivier van de Nickerierivier. Het water is donker en het bos staat tot aan de oever. Je vaart rustig, zodat je dieren hoort en ziet voordat ze weg zijn.",
-      "Dieren zijn vroeg in de ochtend en tegen de avond het actiefst. Blijf je slapen, dan gaan we ’s morgens en ’s avonds het water op om ze te zoeken."
+      "Dieren zijn vroeg in de ochtend en tegen de avond het actiefst. Daarom gaan we vooral dan het water op om ze te zoeken."
     ],
     dieren: ["Reuzenotters", "Blauwgele ara’s", "Luiaards", "Rode brulapen", "Toekans", "Brilkaaimannen", "Slangen, zoals de anaconda"],
     slapen: [
-      { naam: "Appartement in Wageningen", tekst: "Een echt bed en airco, op 5 minuten lopen van de rivier. Je vaart ’s morgens en ’s avonds uit om dieren te zoeken." },
-      { naam: "Onze eigen lodge", tekst: "In het dorp Lokono Shikuabana, voorheen Post Utrecht. Een inheems dorp aan de Nickerierivier." },
-      { naam: "Back to basic", tekst: "In een hangmat onder een zeil, midden in het bos." }
+      { teken: "huis", naam: "Appartement in Wageningen", tekst: "Met airco en bedden, op 5 minuten lopen van de rivier. ’s Morgens en ’s avonds vaar je uit om dieren te zoeken." },
+      { teken: "hut", naam: "Onze lodge in het inheemse dorp", tekst: "In Lokono Shikuabana, dat veel mensen kennen als Post Utrecht. Je slaapt aan de Nickerierivier." },
+      { teken: "hangmat", naam: "Back to basic in het bos", tekst: "In een hangmat onder een zeil, midden in het bos aan de Maratakka." }
     ],
     dierenGeluk: ["Lamantijn (zeekoe)"],
     uitvoering: "eigen",
@@ -46,7 +46,7 @@ TWA.tours = [
       { foto: "maratakka-3.webp", alt: "Gids zit op de oever van de Maratakka, met de boot in het water", bijschrift: "Pauze met onze gids langs de Maratakka" }
     ],
     video: "maratakka",
-    hoogtepunten: ["Varen door dicht regenwoud", "Kans om brulapen en kaaimannen te zien", "’s Morgens en ’s avonds dieren zoeken"],
+    hoogtepunten: ["Varen door dicht regenwoud", "Kans om reuzenotters en ara’s te zien", "’s Morgens en ’s avonds dieren zoeken"],
     inbegrepen: [],
     inpaklijst: ["basis", "kamp"]
   },
@@ -57,13 +57,13 @@ TWA.tours = [
     kort: "Naar het einde van de Maratakkarivier. De route is moeilijk begaanbaar, omdat er veel omgevallen bomen in het water liggen.",
     meer: [
       "Hoe verder je de rivier op gaat, hoe smaller hij wordt. Hij kronkelt door moeras, palmen en hoog bos. Hier komen maar weinig mensen.",
-      "Omgevallen bomen versperren soms de weg. Dan moet de boot eromheen, eroverheen of eronderdoor. Reken op nat worden, meehelpen en eenvoudig slapen."
+      "Omgevallen bomen versperren soms de weg. Dan moet de boot eromheen, eroverheen of eronderdoor. Reken erop dat je nat wordt, meehelpt en eenvoudig slaapt."
     ],
     dieren: ["Reuzenotters", "Ara’s en papegaaien", "Rode brulapen", "Brilkaaimannen", "Slangen, zoals de anaconda"],
     dierenGeluk: ["Lamantijn (zeekoe)"],
     uitvoering: "eigen",
     soort: "meerdaags",
-    duur: "Meestal 4 tot 5 dagen", niveau: "Moeilijk begaanbaar", groep: "",
+    duur: "Meestal 4 of 5 dagen", niveau: "Moeilijk begaanbaar", groep: "",
     foto: "expeditie-maratakka-2.webp", alt: "De smalle Maratakka kronkelt door moeras en bos, gezien van boven",
     galerij: [
       { foto: "expeditie-maratakka-1.webp", alt: "Uitzicht over de punt van een rood met witte houten boot op de Maratakka, met bos aan beide oevers", bijschrift: "Per boot verder de rivier op" }
@@ -87,17 +87,17 @@ TWA.tours = [
     soort: "meerdaags",
     duur: "3 tot 5 dagen", niveau: "", groep: "",
     foto: "stondansi-1.webp",
-    alt: "Stondansi eiland van boven: rotsen, stroomversnellingen en een smalle boot aan de oever",
+    alt: "Stondansi-eiland van boven: rotsen, stroomversnellingen en een smalle boot aan de oever",
     galerij: [
-      { foto: "stondansi-2.webp", alt: "Rivier met rotsen en stroomversnellingen bij Stondansi eiland", bijschrift: "Stroomversnellingen bij Stondansi eiland" },
+      { foto: "stondansi-2.webp", alt: "Rivier met rotsen en stroomversnellingen bij Stondansi-eiland", bijschrift: "Stroomversnellingen bij Stondansi-eiland" },
       { foto: "stondansi-3.webp", alt: "Volgeladen aluminium boot met Surinaamse vlag aan een houten steiger", bijschrift: "De boot naar Stondansi" },
       { foto: "stondansi-7.webp", alt: "Boot met zeildak op een brede bruine rivier tussen het bos", bijschrift: "Over de Nickerierivier naar Stondansi" },
       { foto: "stondansi-4.webp", alt: "Smalle boot vaart door een stroomversnelling bij Stondansi", bijschrift: "Door de stroomversnelling" },
       { foto: "stondansi-5.webp", alt: "Donkere rotsen en ondiep water in de rivier bij Stondansi", bijschrift: "Rotsen in de rivier" },
-      { foto: "stondansi-6.webp", alt: "Boot tussen de rotsen, met zeilen onder de bomen op de oever", bijschrift: "Aangemeerd bij Stondansi" }
+      { foto: "stondansi-6.webp", alt: "Boot tussen de rotsen, met zeilen onder de bomen op de oever", bijschrift: "Aangelegd bij Stondansi" }
     ],
     video: "",
-    hoogtepunten: ["Stondansi eiland", "Langs Tapoeripa varen", "Rotsen en stroomversnellingen", "Varen met onze eigen boot en gids"],
+    hoogtepunten: ["Stondansi-eiland", "Langs Tapoeripa varen", "Rotsen en stroomversnellingen", "Varen met onze eigen boot en gids"],
     inbegrepen: [],
     inpaklijst: ["basis", "kamp"]
   },
@@ -108,7 +108,7 @@ TWA.tours = [
     kort: "Per boot naar een inheems dorp aan de Wayomborivier. Onderweg kom je langs Tapoeripa.",
     meer: [
       "Donderskamp is een dorp van de Kalina, die het zelf Konomerume noemen. Je komt er alleen per boot of met een klein vliegtuig.",
-      "De Wayomborivier loopt door laag, nat bos. Je bent te gast in een dorp waar mensen wonen. Vraag het daarom altijd voordat je iemand op de foto zet."
+      "De Wayomborivier loopt door laag, nat bos. Je bent te gast in een dorp waar mensen wonen. Vraag daarom altijd toestemming voordat je iemand op de foto zet."
     ],
     dieren: ["Reigers en ijsvogels", "Papegaaien en ara’s", "Apen langs de oever", "Kaaimannen"],
     dierenGeluk: ["Reuzenotters", "Lamantijn (zeekoe)"],
@@ -152,7 +152,7 @@ TWA.tours = [
     kort: "Watervallen in de Corantijnrivier, diep in het binnenland van West-Suriname.",
     meer: [
       "De Wonotobovallen liggen in de Corantijn, bij de grens met Guyana. Het is niet één waterval: de rivier splitst zich in tientallen stromen tussen zwarte rotsen en beboste eilanden.",
-      "Boten kunnen de vallen niet over. In de buurt zijn oude rotstekeningen gevonden, van ver voor de komst van de Europeanen."
+      "Met een boot kom je de vallen niet over. In de buurt zijn oude rotstekeningen gevonden, van ver voor de komst van de Europeanen."
     ],
     dieren: ["Ara’s en papegaaien", "Toekans", "Apen", "Kaaimannen"],
     dierenGeluk: ["Reuzenotters", "Tapir"],
@@ -172,9 +172,9 @@ TWA.tours = [
     id: "bigi-pan",
     naam: "Bigi Pan",
     max: 12,
-    kort: "Een uitgestrekt moerasgebied met ondiep water, bekend om zijn vele vogels. Blijf je langer dan een dag, dan slaap je in een lodge boven het water. Er zijn ook slaapkamers met bedden.",
+    kort: "Een uitgestrekt moerasgebied met ondiep water, bekend om zijn vele vogels. Blijf je slapen, dan kan dat in een lodge boven het water, ook in een slaapkamer met bedden.",
     meer: [
-      "Bigi Pan is sinds 1987 een beschermd beheersgebied aan de kust: ondiep water, slik en mangrove. Elk jaar komen er honderdduizenden steltlopers eten, waarvan een deel uit Noord-Amerika.",
+      "Bigi Pan is sinds 1987 een beschermd beheersgebied aan de kust: ondiep water, slik en mangrove. Elk jaar komen hier honderdduizenden steltlopers eten. Een deel van hen komt uit Noord-Amerika.",
       "Tegen zonsondergang zoeken de rode ibissen hun slaapbomen op."
     ],
     dieren: ["Rode ibissen", "Steltlopers", "Reigers", "Roofvogels", "Kaaimannen"],
@@ -211,7 +211,7 @@ TWA.tours = [
   },
   {
     id: "op-maat",
-    naam: "Tour op maat",
+    naam: "Trip op maat",
     max: 0,
     kort: "Vertel ons wat je wilt zien en hoeveel tijd je hebt. Dan maken we samen een route. Alleen een bezoek aan Tapoeripa kan bijvoorbeeld ook.",
     uitvoering: "",
