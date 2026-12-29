@@ -78,4 +78,4 @@ Daarna: meld `https://truewestadventures.nl/sitemap.xml` aan in Google Search Co
 ## Nog controleren
 
 - Inpaklijsten: voorstel, laten nakijken door een gids.
-- Soorten laten bevestigen: slang op de foto, kaaiman, kapucijnaap, amazonepapegaai, rode buizerd en papegaaislang. Zie `controleren: true` in `data/wildlife.js`.
+- Soorten laten bevestigen: rode buizerd en papegaaislang. Zie `controleren: true` in `data/wildlife.js`.

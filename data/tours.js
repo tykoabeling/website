@@ -51,7 +51,7 @@ TWA.tours = [
     id: "stondansi",
     naam: "Stondansi",
     max: 6,
-    kort: "Een bebost eiland midden in de rivier, omringd door rotsen en stroomversnellingen.",
+    kort: "Een bebost eiland midden in de rivier, omringd door rotsen en stroomversnellingen. Onderweg kom je langs Tapoeripa.",
     uitvoering: "eigen",
     filter: ["meerdaags"],
     duur: "3 tot 5 dagen", niveau: "", groep: "",
@@ -62,7 +62,25 @@ TWA.tours = [
       { foto: "stondansi-3.webp", alt: "Volgeladen aluminium boot met Surinaamse vlag aan een houten steiger", bijschrift: "De boot naar Stondansi" }
     ],
     video: "",
-    hoogtepunten: ["Stondansi eiland", "Rotsen en stroomversnellingen", "Varen met onze eigen boot en gids"],
+    hoogtepunten: ["Stondansi eiland", "Langs Tapoeripa varen", "Rotsen en stroomversnellingen", "Varen met onze eigen boot en gids"],
+    inbegrepen: [],
+    inpaklijst: ["basis", "kamp"]
+  },
+  {
+    id: "donderskamp",
+    naam: "Donderskamp",
+    max: 0,
+    kort: "Per boot naar een inheems dorp aan de Wayomborivier. Onderweg kom je langs Tapoeripa.",
+    uitvoering: "",
+    filter: [],
+    duur: "", niveau: "", groep: "",
+    foto: "kamp-donderskamp.webp", bijschrift: "Kamp bij Donderskamp",
+    alt: "Kamp met zeil, hangmatten en kookspullen tussen de bomen bij Donderskamp",
+    galerij: [
+      { foto: "tapoeripa.webp", alt: "Bord met de tekst Welkom in Tapoeripa", bijschrift: "Onderweg langs Tapoeripa" }
+    ],
+    video: "",
+    hoogtepunten: ["Inheems dorp Donderskamp", "Langs Tapoeripa varen", "Kamp in het bos"],
     inbegrepen: [],
     inpaklijst: ["basis", "kamp"]
   },
@@ -122,13 +140,11 @@ TWA.tours = [
     id: "op-maat",
     naam: "Tour op maat",
     max: 0,
-    kort: "Vertel ons wat je wilt zien en hoeveel tijd je hebt. Dan maken we samen een route.",
+    kort: "Vertel ons wat je wilt zien en hoeveel tijd je hebt. Dan maken we samen een route. Alleen een bezoek aan Tapoeripa kan bijvoorbeeld ook.",
     uitvoering: "",
     filter: ["dag", "meerdaags"],
     duur: "In overleg", niveau: "", groep: "",
-    foto: "kamp-donderskamp.webp", bijschrift: "Kamp bij Donderskamp", alt: "Kamp met zeil, hangmatten en kookspullen tussen de bomen bij Donderskamp", galerij: [
-      { foto: "tapoeripa.webp", alt: "Bord met de tekst Welkom in Tapoeripa", bijschrift: "Tapoeripa" }
-    ], video: "",
+    foto: "", alt: "", galerij: [], video: "",
     hoogtepunten: [],
     inbegrepen: [],
     inpaklijst: ["basis"]
