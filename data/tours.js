@@ -9,7 +9,7 @@
                   ""             = nog niet bekend, er wordt niets getoond
    - filter       ["dag"], ["meerdaags"] of allebei. [] = bij elk filter zichtbaar
    - foto         bestandsnaam in assets/img/adventures/ ("" = nog geen foto)
-   - galerij      extra foto's: [{ foto: "naam.webp", alt: "wat je ziet" }]
+   - galerij      extra foto's: [{ foto: "naam.webp", alt: "wat je ziet", bijschrift: "tekst eronder" }]
    - video        bestandsnaam zonder .mp4 in assets/video/ (met een naam-poster.webp ernaast)
    - duur, niveau, hoogtepunten, inbegrepen: "" of [] = nog niet bekend
    - inpaklijst   namen van lijsten uit data/inpaklijsten.js */
@@ -26,9 +26,11 @@ TWA.tours = [
     duur: "Dagtrip tot 4 dagen", niveau: "", groep: "1 tot 6 personen, grotere groepen met 2 boten",
     foto: "maratakka-1.webp",
     alt: "Kamp met zeilen en een hangmat tussen de bomen, direct aan het water van de Maratakka",
-    galerij: [],
+    galerij: [
+      { foto: "maratakka-2.webp", alt: "Rode brulaap op een tak boven de Maratakka", bijschrift: "Rode brulaap langs de Maratakka" }
+    ],
     video: "maratakka",
-    hoogtepunten: ["Varen door dicht regenwoud", "Kans om brulapen te zien", "Eenvoudig kamperen aan het water"],
+    hoogtepunten: ["Varen door dicht regenwoud", "Kans om brulapen en kaaimannen te zien", "Eenvoudig kamperen aan het water"],
     inbegrepen: [],
     inpaklijst: ["basis", "kamp"]
   },
@@ -40,7 +42,7 @@ TWA.tours = [
     uitvoering: "eigen",
     filter: ["meerdaags"],
     duur: "Meestal 4 tot 5 dagen", niveau: "Moeilijk begaanbaar", groep: "",
-    foto: "", alt: "", galerij: [], video: "",
+    foto: "expeditie-maratakka-1.webp", alt: "Uitzicht over de punt van een rood met witte houten boot op de Maratakka, met bos aan beide oevers", galerij: [], video: "",
     hoogtepunten: ["Varen tot het einde van de rivier", "Omgevallen bomen passeren", "Kamperen onderweg"],
     inbegrepen: [],
     inpaklijst: ["basis", "kamp"]
@@ -56,7 +58,8 @@ TWA.tours = [
     foto: "stondansi-1.webp",
     alt: "Stondansi eiland van boven: rotsen, stroomversnellingen en een smalle boot aan de oever",
     galerij: [
-      { foto: "stondansi-2.webp", alt: "Rivier met rotsen en stroomversnellingen bij Stondansi eiland" }
+      { foto: "stondansi-2.webp", alt: "Rivier met rotsen en stroomversnellingen bij Stondansi eiland", bijschrift: "Stroomversnellingen bij Stondansi eiland" },
+      { foto: "stondansi-3.webp", alt: "Volgeladen aluminium boot met Surinaamse vlag aan een houten steiger", bijschrift: "De boot naar Stondansi" }
     ],
     video: "",
     hoogtepunten: ["Stondansi eiland", "Rotsen en stroomversnellingen", "Varen met onze eigen boot en gids"],
@@ -71,7 +74,7 @@ TWA.tours = [
     uitvoering: "eigen",
     filter: ["dag"],
     duur: "Dagtrip", niveau: "", groep: "",
-    foto: "", alt: "", galerij: [], video: "",
+    foto: "waterloo-1.webp", alt: "Doodshoofdaapje op een tak tussen de bomen bij Waterloo", galerij: [], video: "",
     hoogtepunten: ["Oude machines in het bos", "Plantagegebouwen die er nog staan", "Veel apen"],
     inbegrepen: [],
     inpaklijst: ["basis", "wandelen"]
@@ -123,7 +126,9 @@ TWA.tours = [
     uitvoering: "",
     filter: ["dag", "meerdaags"],
     duur: "In overleg", niveau: "", groep: "",
-    foto: "", alt: "", galerij: [], video: "",
+    foto: "kamp-donderskamp.webp", bijschrift: "Kamp bij Donderskamp", alt: "Kamp met zeil, hangmatten en kookspullen tussen de bomen bij Donderskamp", galerij: [
+      { foto: "tapoeripa.webp", alt: "Bord met de tekst Welkom in Tapoeripa", bijschrift: "Tapoeripa" }
+    ], video: "",
     hoogtepunten: [],
     inbegrepen: [],
     inpaklijst: ["basis"]

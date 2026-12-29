@@ -61,7 +61,7 @@ Kopieer een regel in `data/wildlife.js`. Dieren met een foto komen als kaart bov
 - Bestandsnamen: kleine letters, geen spaties, bijvoorbeeld `waterloo-1.webp`.
 - Houd een foto onder ongeveer 300 kB. AVIF mag ook en is vaak kleiner.
 - Vervang je een foto, geef de nieuwe dan een **andere naam**. Browsers bewaren oude beelden 30 dagen.
-- Extra foto's bij een tour zet je in `galerij`.
+- Extra foto’s bij een tour zet je in `galerij`. Met `bijschrift` zet je er tekst onder.
 
 ## Uploaden bij mijn.host
 
@@ -78,4 +78,4 @@ Daarna: meld `https://truewestadventures.nl/sitemap.xml` aan in Google Search Co
 ## Nog controleren
 
 - Inpaklijsten: voorstel, laten nakijken door een gids.
-- Slang op de foto (vermoedelijk tuinboa), rode buizerd en papegaaislang: soort laten bevestigen. Zie `controleren: true` in `data/wildlife.js`.
+- Soorten laten bevestigen: slang op de foto, kaaiman, kapucijnaap, amazonepapegaai, rode buizerd en papegaaislang. Zie `controleren: true` in `data/wildlife.js`.

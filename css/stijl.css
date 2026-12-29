@@ -86,9 +86,11 @@ ul { padding: 0; list-style: none; }
 .blok { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 1.75rem clamp(2rem, 5vw, 5rem); padding-block: clamp(2.5rem, 6vw, 5rem); border-top: 1px solid rgb(24 33 27 / .22); }
 .blok-lijst { padding-top: 0; }
 .blok:first-child { border-top: 0; }
-.blok-beeld { grid-row: 1 / span 2; display: grid; gap: 1rem; align-content: start; }
+.blok-beeld { grid-row: 1 / span 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-content: start; }
+.blok-beeld > :first-child, .blok-beeld > :last-child:nth-child(even) { grid-column: 1 / -1; }
+.blok-beeld figcaption { margin-top: .4rem; font-size: 1rem; color: var(--tekst-gedempt); }
 .blok-beeld img, .blok-beeld video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--hoek); }
-.blok-video { position: relative; }
+.blok-video { position: relative; align-self: start; }
 .blok-video .videoknop { left: 1rem; bottom: 1rem; }
 .blok-kop p { margin-top: .8rem; }
 .zonder-beeld { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; }
@@ -163,6 +165,8 @@ ul { padding: 0; list-style: none; }
 .dieren-ook { margin-top: 2rem; }
 
 /* 10. AFSLUITER EN VOET */
+.afsluiter { background: var(--jungle) url("../assets/img/sterren.webp") center / cover; }
+.breedbeeld img { width: 100%; height: clamp(16rem, 42vw, 40rem); object-fit: cover; }
 .afsluiter h2 { margin-bottom: 1rem; }
 .afsluiter .knoppen { margin-top: 2rem; }
 .licht .knop { background: var(--blad); border-color: var(--blad); color: var(--wit); }
