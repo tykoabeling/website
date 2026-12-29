@@ -73,6 +73,39 @@ ul { padding: 0; list-style: none; }
 
 .merkje { display: inline-block; margin-bottom: .4rem; color: var(--mos); font-weight: 600; }
 
+/* PAGINAKOP EN FILTER */
+.paginakop { padding: clamp(9rem, 16vw, 13rem) var(--rand) clamp(2.5rem, 5vw, 4rem); }
+.paginakop p { margin-top: 1.25rem; font-size: 1.25rem; line-height: 1.5; }
+.filter { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 2.25rem; }
+.filter button { min-height: 2.9rem; padding: 0 1.2rem; border: 2px solid rgb(244 240 230 / .5); border-radius: var(--hoek); background: transparent; color: inherit; font: 600 1.05rem var(--lopend); cursor: pointer; }
+.filter button:hover { border-color: var(--tekst-licht); }
+.filter button[aria-pressed="true"] { background: var(--mos); border-color: var(--mos); color: var(--jungle); }
+.filter span { margin-left: .5rem; }
+
+/* TOURBLOKKEN */
+.blok { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 1.75rem clamp(2rem, 5vw, 5rem); padding-block: clamp(2.5rem, 6vw, 5rem); border-top: 1px solid rgb(24 33 27 / .22); }
+.blok-lijst { padding-top: 0; }
+.blok:first-child { border-top: 0; }
+.blok-beeld { grid-row: 1 / span 2; display: grid; gap: 1rem; align-content: start; }
+.blok-beeld img, .blok-beeld video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--hoek); }
+.blok-video { position: relative; }
+.blok-video .videoknop { left: 1rem; bottom: 1rem; }
+.blok-kop p { margin-top: .8rem; }
+.zonder-beeld { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; }
+.blok-tekst > .knop { margin-top: .25rem; }
+.feiten + .knop { margin-top: 1.75rem; }
+.blok-tekst h3 { margin: 1.75rem 0 .5rem; }
+.feiten { margin: 0; }
+.feiten div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; padding: .55rem 0; border-bottom: 1px solid rgb(24 33 27 / .16); }
+.feiten dt { color: var(--tekst-gedempt); }
+.feiten dd { margin: 0; font-weight: 600; }
+.punten li { position: relative; padding: .2rem 0 .2rem 1.4rem; line-height: 1.5; }
+.punten li::before { content: ""; position: absolute; left: 0; top: .78em; width: .55rem; height: .55rem; border-radius: 50% 0; background: var(--vlag-groen); }
+.inpak { margin: 1.75rem 0; border-block: 2px solid var(--blad); }
+.inpak summary { padding: .85rem 0; font: 700 1.2rem var(--kop); cursor: pointer; }
+.inpak h4 { margin: .5rem 0 .4rem; font: 650 1.125rem var(--lopend); }
+.inpak ul { margin-bottom: 1.25rem; }
+
 /* GIDSEN */
 .gids { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(2rem, 7vw, 7rem); align-items: center; }
 .gids-beeld img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--hoek); }
@@ -131,6 +164,8 @@ ul { padding: 0; list-style: none; }
   .menu.open { display: block; }
   .menu ul { display: block; }
   .menu a { padding: .85rem 0; font-size: 1.25rem; }
+  .blok { display: block; }
+  .blok > * + * { margin-top: 1.5rem; }
   .intro, .rivier, .lodges, .gids { grid-template-columns: minmax(0, 1fr); }
   .intro .embleem { justify-self: start; width: 15rem; }
   .rivier-beeld { min-height: 0; aspect-ratio: 4 / 3; }

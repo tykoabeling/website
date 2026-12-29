@@ -1,6 +1,6 @@
 /* INPAKLIJSTEN
    VOORSTEL van het bureau: laat een gids dit controleren voor livegang.
-   Een tour verwijst naar een lijst met de naam voor de dubbele punt (basis, kamp). */
+   Een tour verwijst naar een lijst met de naam voor de dubbele punt (basis, wandelen, kamp). */
 window.TWA = window.TWA || {};
 
 TWA.inpaklijsten = {
@@ -16,6 +16,14 @@ TWA.inpaklijsten = {
       "Hervulbare waterfles",
       "Eigen medicijnen",
       "Waterdichte zak voor telefoon en camera"
+    ]
+  },
+  wandelen: {
+    titel: "Extra voor wandelen in het bos",
+    items: [
+      "Stevige, ingelopen wandelschoenen",
+      "Lange sokken, om je broekspijpen in te stoppen",
+      "Kleine rugzak, zodat je je handen vrij hebt"
     ]
   },
   kamp: {

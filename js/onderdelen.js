@@ -59,6 +59,6 @@
   var balk = document.createElement("nav");
   balk.className = "actiebalk";
   balk.setAttribute("aria-label", "Snel contact");
-  balk.innerHTML = links.slice(0, 2).concat({ tekst: "Aanvraag doen", link: "contact.html" }).map(a).join("");
+  balk.innerHTML = links.slice(0, 2).concat({ tekst: "Aanvraag", link: "contact.html" }).map(a).join("");
   document.body.appendChild(balk);
 })();

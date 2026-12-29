@@ -9,10 +9,11 @@ TWA.site = {
   slogan: "Kleine boot, groot verhaal",
 
   contact: {
-    whatsapp: "",   // internationaal, alleen cijfers, bijv. "5978123456"
-    telefoon: "",   // zoals je het wilt tonen, bijv. "+597 812-3456"
-    email: "",      // bijv. "info@truewestadventures.nl"
-    instagram: ""   // alleen de naam, zonder @
+    whatsapp: "31619671553",       // internationaal, alleen cijfers
+    telefoon: "+31 6 19671553",    // zoals je het wilt tonen
+    email: "info@truewestadventures.nl",              // algemene vragen
+    emailBoekingen: "boekingen@truewestadventures.nl", // aanvragen via het formulier
+    instagram: ""                  // alleen de naam, zonder @
   },
 
   // De volgorde hier is de volgorde in het menu.

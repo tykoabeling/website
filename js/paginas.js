@@ -10,10 +10,36 @@
   function metFoto(x) { return x.foto; }
   function zonderFoto(x) { return !x.foto; }
 
-  var uitvoering = { "eigen": "Eigen tour", "met-gids": "Onze gids kan mee" };
-  function merkje(t) { return uitvoering[t.uitvoering] ? '<span class="merkje">' + uitvoering[t.uitvoering] + "</span>" : ""; }
+  var uitvoering = {
+    "eigen": { kort: "Eigen tour", lang: "Door True West Adventures" },
+    "partner-gids": { kort: "Altijd met gids", lang: "Door een andere organisatie, altijd met gids" },
+    "partner": { kort: "Onze gids kan mee", lang: "Door een andere organisatie, onze gids kan mee" }
+  };
+  function merkje(t) {
+    var delen = [uitvoering[t.uitvoering] && uitvoering[t.uitvoering].kort, t.duur].filter(Boolean);
+    return delen.length ? '<span class="merkje">' + v(delen.join(", ").replace(/, (.)/, function (m) { return m.toLowerCase(); })) + "</span>" : "";
+  }
+  function punten(items) { return "<ul class=\"punten\">" + items.map(function (i) { return "<li>" + v(i) + "</li>"; }).join("") + "</ul>"; }
+
+  // Een volledige tour op de pagina Adventures.
+  function tourBlok(t) {
+    var feiten = [["Duur", t.duur], ["Niveau", t.niveau], ["Groep", t.groep], ["Uitvoering", (uitvoering[t.uitvoering] || {}).lang], ["Prijs", t.inbegrepen.length ? "Op aanvraag" : "Op aanvraag, met overzicht van wat is inbegrepen"]]
+      .filter(function (f) { return f[1]; });
+    var beeld = !t.foto ? "" : '<div class="blok-beeld">' + foto("adventures", t, 1200, 900) +
+      t.galerij.map(function (g) { return foto("adventures", g, 1200, 900); }).join("") +
+      (t.video ? '<div class="blok-video" data-video><video muted loop playsinline preload="none" width="960" height="720" poster="./assets/video/' + v(t.video) + '-poster.webp" src="./assets/video/' + v(t.video) + '.mp4" aria-label="Video: ' + v(t.naam) + '"></video><button class="videoknop" type="button" hidden>Video afspelen</button></div>' : "") + "</div>";
+    var lijsten = t.inpaklijst.map(function (n) { return TWA.inpaklijsten[n]; }).filter(Boolean);
+    return '<article class="blok' + (t.foto ? "" : " zonder-beeld") + '" id="' + v(t.id) + '" data-filter="' + v(t.filter.join(" ")) + '">' + beeld +
+      '<div class="blok-kop"><h2>' + v(t.naam) + "</h2><p>" + v(t.kort) + "</p></div>" +
+      '<div class="blok-tekst"><dl class="feiten">' + feiten.map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + v(f[1]) + "</dd></div>"; }).join("") + "</dl>" +
+      (t.hoogtepunten.length ? "<h3>Hoogtepunten</h3>" + punten(t.hoogtepunten) : "") +
+      (t.inbegrepen.length ? "<h3>Inbegrepen</h3>" + punten(t.inbegrepen) : "") +
+      (lijsten.length ? '<details class="inpak"><summary>Inpaklijst</summary>' + lijsten.map(function (l) { return "<h4>" + v(l.titel) + "</h4>" + punten(l.items); }).join("") + "</details>" : "") +
+      '<a class="knop" href="contact.html?tour=' + encodeURIComponent(t.id) + '">Vraag deze tour aan</a></div></article>';
+  }
 
   var tonen = {
+    "tours-alle": function () { return TWA.tours.map(tourBlok).join(""); },
     // Tours met foto krijgen een groot beeld; de andere staan er als regel onder.
     "tours-home": function () {
       return '<div class="tours-groot">' + TWA.tours.filter(metFoto).map(function (t) {
@@ -39,6 +65,29 @@
     var f = tonen[el.dataset.toon];
     if (f) el.innerHTML = f();
   });
+
+  // Filter op de pagina Adventures.
+  var filter = document.querySelector("[data-filterknoppen]");
+  if (filter) {
+    var blokken = document.querySelectorAll(".blok");
+    var telling = document.querySelector("[data-telling]");
+    var kies = function (soort) {
+      var n = 0;
+      blokken.forEach(function (b) {
+        var past = !soort || !b.dataset.filter || b.dataset.filter.split(" ").indexOf(soort) > -1;
+        b.hidden = !past;
+        if (past) n++;
+      });
+      filter.querySelectorAll("button").forEach(function (k) { k.setAttribute("aria-pressed", String(k.value === soort)); });
+      telling.textContent = n + (n === 1 ? " tour" : " tours");
+    };
+    filter.addEventListener("click", function (e) { var k = e.target.closest("button"); if (k) kies(k.value); });
+    kies("");
+  }
+
+  // De inhoud komt na het laden: spring daarom zelf naar bijv. adventures.html#waterloo.
+  var anker = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (anker) anker.scrollIntoView({ behavior: "instant" });
 
   // Video: speelt alleen in beeld, en niet vanzelf bij "minder beweging".
   document.querySelectorAll("[data-video]").forEach(function (vak) {
