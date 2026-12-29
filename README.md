@@ -31,6 +31,8 @@ Bovenaan elk databestand staat uitleg over de velden.
 3. Geef het blok een eigen `id`, zonder spaties of hoofdletters.
 4. Vul de rest in. De tour staat vanzelf op de homepage, bij Adventures en in het formulier.
 
+Bij `soort` kies je het kopje op de pagina Adventures: `"dag"`, `"dag-of-langer"`, `"meerdaags"` of `"op-maat"`. De teksten van de kopjes staan in `js/paginas.js`, bij `soorten`.
+
 De volgorde in het bestand is de volgorde op de site.
 
 ## Een inpaklijst wijzigen

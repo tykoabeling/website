@@ -7,7 +7,8 @@
                   "partner-gids" = een ander voert uit, er gaat altijd een gids van TWA mee
                   "partner"      = een ander voert uit, een gids van TWA kan mee
                   ""             = nog niet bekend, er wordt niets getoond
-   - filter       ["dag"], ["meerdaags"] of allebei. [] = bij elk filter zichtbaar
+   - soort        onder welk kopje de tour staat op de pagina Adventures:
+                  "dag", "dag-of-langer", "meerdaags" of "op-maat"
    - foto         bestandsnaam in assets/img/adventures/ ("" = nog geen foto)
    - galerij      extra foto's: [{ foto: "naam.webp", alt: "wat je ziet", bijschrift: "tekst eronder" }]
    - video        bestandsnaam zonder .mp4 in assets/video/ (met een naam-poster.webp ernaast)
@@ -22,7 +23,7 @@ TWA.tours = [
     max: 6,
     kort: "Varen over donker, stil water, met aan beide kanten bos. Blijf je langer dan een dag, dan slaap je in een eenvoudig kamp aan de oever.",
     uitvoering: "eigen",
-    filter: ["dag", "meerdaags"],
+    soort: "dag-of-langer",
     duur: "Dagtrip tot 4 dagen", niveau: "", groep: "1 tot 6 personen, grotere groepen met 2 boten",
     foto: "maratakka-1.webp",
     alt: "Kamp met zeilen en een hangmat tussen de bomen, direct aan het water van de Maratakka",
@@ -41,7 +42,7 @@ TWA.tours = [
     max: 4,
     kort: "Naar het einde van de Maratakkarivier. De route is moeilijk begaanbaar, omdat er veel omgevallen bomen in het water liggen.",
     uitvoering: "eigen",
-    filter: ["meerdaags"],
+    soort: "meerdaags",
     duur: "Meestal 4 tot 5 dagen", niveau: "Moeilijk begaanbaar", groep: "",
     foto: "expeditie-maratakka-2.webp", alt: "De smalle Maratakka kronkelt door moeras en bos, gezien van boven",
     galerij: [
@@ -57,7 +58,7 @@ TWA.tours = [
     max: 6,
     kort: "Een bebost eiland midden in de rivier, omringd door rotsen en stroomversnellingen. Onderweg kom je langs Tapoeripa.",
     uitvoering: "eigen",
-    filter: ["meerdaags"],
+    soort: "meerdaags",
     duur: "3 tot 5 dagen", niveau: "", groep: "",
     foto: "stondansi-1.webp",
     alt: "Stondansi eiland van boven: rotsen, stroomversnellingen en een smalle boot aan de oever",
@@ -80,7 +81,7 @@ TWA.tours = [
     max: 5,
     kort: "Per boot naar een inheems dorp aan de Wayomborivier. Onderweg kom je langs Tapoeripa.",
     uitvoering: "eigen",
-    filter: ["meerdaags"],
+    soort: "meerdaags",
     duur: "2 tot 5 dagen", niveau: "", groep: "2 tot 5 personen",
     foto: "kamp-donderskamp.webp", bijschrift: "Kamp bij Donderskamp",
     alt: "Kamp met zeil, hangmatten en kookspullen tussen de bomen bij Donderskamp",
@@ -98,7 +99,7 @@ TWA.tours = [
     max: 10,
     kort: "Wandelen door het bos van een oude plantage. De machines liggen nog tussen de bomen en de gebouwen staan er nog.",
     uitvoering: "eigen",
-    filter: ["dag"],
+    soort: "dag",
     duur: "Dagtrip", niveau: "", groep: "",
     foto: "waterloo-1.webp", alt: "Doodshoofdaapje op een tak tussen de bomen bij Waterloo", galerij: [], video: "",
     hoogtepunten: ["Oude machines in het bos", "Plantagegebouwen die er nog staan", "Veel apen"],
@@ -111,7 +112,7 @@ TWA.tours = [
     max: 6,
     kort: "Watervallen in de Corantijnrivier, diep in het binnenland van West-Suriname.",
     uitvoering: "partner-gids",
-    filter: ["meerdaags"],
+    soort: "meerdaags",
     duur: "3 tot 6 dagen", niveau: "", groep: "",
     foto: "wonotobo-1.webp", alt: "Wonotobovallen van boven: wit water tussen donkere rotsen en beboste eilandjes",
     galerij: [
@@ -128,7 +129,7 @@ TWA.tours = [
     max: 12,
     kort: "Een uitgestrekt moerasgebied met ondiep water, bekend om zijn vele vogels. Blijf je langer dan een dag, dan slaap je in een lodge boven het water. Er zijn ook slaapkamers met bedden.",
     uitvoering: "partner",
-    filter: ["dag", "meerdaags"],
+    soort: "dag-of-langer",
     duur: "Dagtrip tot 3 dagen", niveau: "", groep: "",
     foto: "bigi-pan-1.webp", alt: "Twee steltlopers en een groep rode ibissen in het ondiepe water van Bigi Pan",
     galerij: [
@@ -144,7 +145,7 @@ TWA.tours = [
     max: 5,
     kort: "Een dag lang het district verkennen, van de markt tot de rijstvelden in de polders, met een korte stop bij Waterloo.",
     uitvoering: "eigen",
-    filter: ["dag"],
+    soort: "dag",
     duur: "Hele dag", niveau: "", groep: "",
     foto: "", alt: "", galerij: [], video: "",
     hoogtepunten: ["De markt", "Polders en rijstvelden", "Korte stop bij de oude plantage Waterloo"],
@@ -157,7 +158,7 @@ TWA.tours = [
     max: 0,
     kort: "Vertel ons wat je wilt zien en hoeveel tijd je hebt. Dan maken we samen een route. Alleen een bezoek aan Tapoeripa kan bijvoorbeeld ook.",
     uitvoering: "",
-    filter: ["dag", "meerdaags"],
+    soort: "op-maat",
     duur: "In overleg", niveau: "", groep: "",
     foto: "", alt: "", galerij: [], video: "",
     hoogtepunten: [],

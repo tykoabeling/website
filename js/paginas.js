@@ -24,20 +24,33 @@
     return "<figure>" + foto(map, b, 1200, 900) + (b.bijschrift ? "<figcaption>" + v(b.bijschrift) + "</figcaption>" : "") + "</figure>";
   }
 
-  // Een volledige tour op de pagina Adventures.
+  // De kopjes op de pagina Adventures, in deze volgorde.
+  var soorten = [
+    { id: "dag", naam: "Dagtrips", uitleg: "Dezelfde dag weer terug." },
+    { id: "dag-of-langer", naam: "Dagtrip of langer", uitleg: "Jij kiest: één dag, of blijven slapen." },
+    { id: "meerdaags", naam: "Meerdaagse trips", uitleg: "Je bent minstens één nacht onderweg." },
+    { id: "op-maat", naam: "Op maat", uitleg: "Zit jouw trip er niet bij? Dan maken we samen een route." }
+  ];
+  function vanSoort(s) { return TWA.tours.filter(function (t) { return t.soort === s.id; }); }
+
+  // Een tour op de pagina Adventures: een regel die je openvouwt.
   function tourBlok(t) {
     var feiten = [["Duur", t.duur], ["Niveau", t.niveau], ["Groep", t.groep || (t.max ? "Maximaal " + t.max + " personen" : "")], ["Uitvoering", (uitvoering[t.uitvoering] || {}).lang], ["Prijs", t.inbegrepen.length ? "Op aanvraag" : "Op aanvraag, met overzicht van wat is inbegrepen"]]
       .filter(function (f) { return f[1]; });
     var beeld = !t.foto ? "" : '<div class="blok-beeld">' + beeldMetTekst(t, "adventures") + t.galerij.map(function (g) { return beeldMetTekst(g, "adventures"); }).join("") +
       (t.video ? '<div class="blok-video" data-video><video muted loop playsinline preload="none" width="960" height="720" poster="./assets/video/' + v(t.video) + '-poster.webp" src="./assets/video/' + v(t.video) + '.mp4" aria-label="Video: ' + v(t.naam) + '"></video><button class="videoknop" type="button" hidden>Video afspelen</button></div>' : "") + "</div>";
     var lijsten = t.inpaklijst.map(function (n) { return TWA.inpaklijsten[n]; }).filter(Boolean);
-    return '<article class="blok' + (t.foto ? "" : " zonder-beeld") + '" id="' + v(t.id) + '" data-filter="' + v(t.filter.join(" ")) + '">' + beeld +
-      '<div class="blok-kop"><h2>' + v(t.naam) + "</h2><p>" + v(t.kort) + "</p></div>" +
-      '<div class="blok-tekst"><dl class="feiten">' + feiten.map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + v(f[1]) + "</dd></div>"; }).join("") + "</dl>" +
-      (t.hoogtepunten.length ? "<h3>Hoogtepunten</h3>" + punten(t.hoogtepunten) : "") +
-      (t.inbegrepen.length ? "<h3>Inbegrepen</h3>" + punten(t.inbegrepen) : "") +
-      (lijsten.length ? '<details class="inpak"><summary>Inpaklijst</summary>' + lijsten.map(function (l) { return "<h4>" + v(l.titel) + "</h4>" + punten(l.items); }).join("") + "</details>" : "") +
-      '<a class="knop" href="contact.html?tour=' + encodeURIComponent(t.id) + '">Vraag deze tour aan</a></div></article>';
+    return '<details class="trip" id="' + v(t.id) + '"><summary>' +
+      '<span class="trip-foto">' + (t.foto ? foto("adventures", { foto: t.foto, alt: "" }, 1200, 900) : '<img class="embleem" src="./assets/logo/logo-embleem.webp" alt="" width="400" height="400" loading="lazy" decoding="async">') + "</span>" +
+      '<h3>' + v(t.naam) + "</h3>" +
+      '<span class="trip-feiten"><strong>' + v(t.duur || "Duur in overleg") + "</strong>" + (t.max ? "<span>Max. " + t.max + " personen</span>" : "") + "</span>" +
+      '<span class="trip-kort">' + v(t.kort) + "</span>" +
+      '<span class="trip-knop" aria-hidden="true"></span></summary>' +
+      '<div class="trip-inhoud' + (t.foto ? "" : " zonder-beeld") + '"><div class="blok-tekst"><dl class="feiten">' + feiten.map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + v(f[1]) + "</dd></div>"; }).join("") + "</dl>" +
+      (t.hoogtepunten.length ? "<h4>Hoogtepunten</h4>" + punten(t.hoogtepunten) : "") +
+      (t.inbegrepen.length ? "<h4>Inbegrepen</h4>" + punten(t.inbegrepen) : "") +
+      (lijsten.length ? '<details class="inpak"><summary>Inpaklijst</summary>' + lijsten.map(function (l) { return "<h5>" + v(l.titel) + "</h5>" + punten(l.items); }).join("") + "</details>" : "") +
+      '<a class="knop" href="contact.html?tour=' + encodeURIComponent(t.id) + '">Vraag deze tour aan</a></div>' + beeld + "</div></details>";
   }
 
   // Een lodge of appartement op de pagina Lodges.
@@ -66,7 +79,18 @@
         return '<article class="regel dierregel" id="' + v(d.id) + '"><h2>' + v(d.naam) + "</h2><div>" + dierTekst(d) + "</div></article>";
       }).join("") + "</div>";
     },
-    "tours-alle": function () { return TWA.tours.map(tourBlok).join(""); },
+    "tours-alle": function () {
+      return soorten.map(function (s) {
+        var tours = vanSoort(s);
+        return !tours.length ? "" : '<section class="soort" id="soort-' + s.id + '" aria-labelledby="kop-' + s.id + '"><div class="soort-kop"><h2 id="kop-' + s.id + '">' + s.naam + '</h2><p class="gedempt">' + s.uitleg + "</p></div>" + tours.map(tourBlok).join("") + "</section>";
+      }).join("");
+    },
+    "tours-sprong": function () {
+      return soorten.map(function (s) {
+        var n = vanSoort(s).length;
+        return n ? '<a href="#soort-' + s.id + '">' + s.naam + (n > 1 ? " <span>" + n + "</span>" : "") + "</a>" : "";
+      }).join("");
+    },
     // De eerste zes tours met foto krijgen een groot beeld; de andere staan er als regel onder.
     "tours-home": function () {
       var groot = TWA.tours.filter(metFoto).slice(0, 6);
@@ -94,28 +118,15 @@
     if (f) el.innerHTML = f();
   });
 
-  // Filter op de pagina Adventures.
-  var filter = document.querySelector("[data-filterknoppen]");
-  if (filter) {
-    var blokken = document.querySelectorAll(".blok");
-    var telling = document.querySelector("[data-telling]");
-    var kies = function (soort) {
-      var n = 0;
-      blokken.forEach(function (b) {
-        var past = !soort || !b.dataset.filter || b.dataset.filter.split(" ").indexOf(soort) > -1;
-        b.hidden = !past;
-        if (past) n++;
-      });
-      filter.querySelectorAll("button").forEach(function (k) { k.setAttribute("aria-pressed", String(k.value === soort)); });
-      telling.textContent = n + (n === 1 ? " tour" : " tours");
-    };
-    filter.addEventListener("click", function (e) { var k = e.target.closest("button"); if (k) kies(k.value); });
-    kies("");
+  // De inhoud komt na het laden: spring daarom zelf naar bijv. adventures.html#waterloo, en vouw die tour open.
+  function naarAnker() {
+    var anker = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!anker) return;
+    if (anker.matches("details")) anker.open = true;
+    anker.scrollIntoView({ behavior: "instant" });
   }
-
-  // De inhoud komt na het laden: spring daarom zelf naar bijv. adventures.html#waterloo.
-  var anker = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  if (anker) anker.scrollIntoView({ behavior: "instant" });
+  naarAnker();
+  addEventListener("hashchange", naarAnker);
 
   // Video: speelt alleen in beeld, en niet vanzelf bij "minder beweging".
   document.querySelectorAll("[data-video]").forEach(function (vak) {

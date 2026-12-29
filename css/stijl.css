@@ -76,15 +76,40 @@ ul { padding: 0; list-style: none; }
 /* PAGINAKOP EN FILTER */
 .paginakop { padding: clamp(9rem, 16vw, 13rem) var(--rand) clamp(2.5rem, 5vw, 4rem); }
 .paginakop p { margin-top: 1.25rem; font-size: 1.25rem; line-height: 1.5; }
-.filter { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 2.25rem; }
-.filter button { min-height: 2.9rem; padding: 0 1.2rem; border: 2px solid rgb(244 240 230 / .5); border-radius: var(--hoek); background: transparent; color: inherit; font: 600 1.05rem var(--lopend); cursor: pointer; }
-.filter button:hover { border-color: var(--tekst-licht); }
-.filter button[aria-pressed="true"] { background: var(--mos); border-color: var(--mos); color: var(--jungle); }
-.filter span { margin-left: .5rem; }
+.sprong { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
+.sprong a { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.9rem; padding: .3rem 1.1rem; border: 2px solid rgb(244 240 230 / .5); border-radius: var(--hoek); font-weight: 600; line-height: 1.2; text-decoration: none; }
+.sprong a:hover { border-color: var(--tekst-licht); background: rgb(244 240 230 / .1); }
+.sprong span { color: var(--mos); }
+
+/* TRIPS OM OPEN TE VOUWEN */
+.soort + .soort { margin-top: clamp(3.5rem, 7vw, 6rem); }
+.soort-kop { margin-bottom: 1.5rem; }
+.soort-kop p { margin-top: .5rem; }
+.trip { margin-top: 1rem; border: 1px solid rgb(24 33 27 / .2); border-radius: var(--hoek); background: var(--wit); overflow: clip; }
+.trip > summary { display: grid; grid-template-columns: 13rem minmax(0, 1fr) 11.5rem 8rem; grid-template-rows: auto 1fr; column-gap: clamp(1.25rem, 2.5vw, 2.25rem); align-items: start; list-style: none; cursor: pointer; }
+.trip > summary::-webkit-details-marker { display: none; }
+.trip > summary:focus-visible { outline-offset: -3px; }
+.trip-foto { grid-row: 1 / span 2; align-self: stretch; min-height: 9.75rem; background: var(--jungle); overflow: hidden; position: relative; }
+.trip-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.trip-foto .embleem { object-fit: contain; padding: 1rem; }
+.trip h3 { padding-top: 1.35rem; }
+.trip > summary:hover h3 { text-decoration: underline; text-decoration-color: var(--blad); text-decoration-thickness: 2px; }
+.trip-kort { grid-column: 2; grid-row: 2; padding: .35rem 0 1.35rem; line-height: 1.5; color: var(--tekst-gedempt); }
+.trip-feiten { grid-column: 3; grid-row: 1 / span 2; align-self: center; line-height: 1.45; }
+.trip-feiten > * { display: block; }
+.trip-feiten strong { color: var(--blad); }
+.trip-feiten span { color: var(--tekst-gedempt); }
+.trip-knop { grid-column: 4; grid-row: 1 / span 2; align-self: center; display: flex; align-items: center; justify-content: flex-end; gap: .7rem; padding-right: 1.5rem; font-weight: 650; }
+.trip-knop::before { content: "Bekijk"; }
+.trip-knop::after { content: ""; width: .6rem; height: .6rem; margin-top: -.3rem; border: solid var(--blad); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform .2s; }
+.trip[open] > summary .trip-knop::before { content: "Sluit"; }
+.trip[open] > summary .trip-knop::after { margin-top: .3rem; transform: rotate(225deg); }
+.trip-inhoud { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2rem clamp(2rem, 4vw, 4rem); padding: clamp(1.25rem, 3vw, 2.5rem); border-top: 1px solid rgb(24 33 27 / .2); }
+.trip-inhoud .blok-beeld { grid-row: auto; }
+.trip-inhoud h4 { margin: 1.75rem 0 .5rem; font: 700 1.25rem/1.25 var(--kop); }
 
 /* TOURBLOKKEN */
 .blok { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 1.75rem clamp(2rem, 5vw, 5rem); padding-block: clamp(2.5rem, 6vw, 5rem); border-top: 1px solid rgb(24 33 27 / .22); }
-.blok-lijst { padding-top: 0; }
 .blok:first-child { border-top: 0; }
 .blok-beeld { grid-row: 1 / span 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-content: start; }
 .blok-beeld > :first-child, .blok-beeld > :last-child:nth-child(even) { grid-column: 1 / -1; }
@@ -105,7 +130,7 @@ ul { padding: 0; list-style: none; }
 .punten li::before { content: ""; position: absolute; left: 0; top: .78em; width: .55rem; height: .55rem; border-radius: 50% 0; background: var(--vlag-groen); }
 .inpak { margin: 1.75rem 0; border-block: 2px solid var(--blad); }
 .inpak summary { padding: .85rem 0; font: 700 1.2rem var(--kop); cursor: pointer; }
-.inpak h4 { margin: .5rem 0 .4rem; font: 650 1.125rem var(--lopend); }
+.inpak h5 { margin: .5rem 0 .4rem; font: 650 1.125rem var(--lopend); }
 .inpak ul { margin-bottom: 1.25rem; }
 
 /* CONTACT */
@@ -202,6 +227,14 @@ ul { padding: 0; list-style: none; }
   .menu a { padding: .85rem 0; font-size: 1.25rem; }
   .blok { display: block; }
   .blok > * + * { margin-top: 1.5rem; }
+  .trip > summary { grid-template-columns: 6.75rem minmax(0, 1fr) 2.6rem; grid-template-rows: auto auto auto; column-gap: 1rem; }
+  .trip-foto { grid-row: 1 / span 2; min-height: 7rem; }
+  .trip h3 { padding-top: .9rem; }
+  .trip-feiten { grid-column: 2; grid-row: 2; align-self: start; padding: .3rem 0 .9rem; font-size: 1.05rem; }
+  .trip-kort { grid-column: 1 / -1; grid-row: 3; padding: .9rem 1rem 1rem; border-top: 1px solid rgb(24 33 27 / .12); }
+  .trip-knop { grid-column: 3; grid-row: 1 / span 2; justify-content: center; padding-right: 1rem; }
+  .trip-knop::before, .trip[open] > summary .trip-knop::before { content: none; }
+  .trip-inhoud { grid-template-columns: minmax(0, 1fr); }
   .dierregel { grid-template-columns: minmax(0, 1fr); }
   .intro, .rivier, .lodges, .gids, .kijken, .contact { grid-template-columns: minmax(0, 1fr); }
   .intro .embleem { justify-self: start; width: 15rem; }
