@@ -1,0 +1,81 @@
+# True West Adventures: handleiding
+
+Een gewone website van HTML, CSS en JavaScript. Er is geen bouwstap: bestand aanpassen, uploaden, klaar.
+
+## Waar staat wat?
+
+| Wat wil je aanpassen? | Bestand |
+|---|---|
+| Telefoon, e-mail, Instagram, menu | `data/site.js` |
+| Tours | `data/tours.js` |
+| Inpaklijsten | `data/inpaklijsten.js` |
+| Lodges en appartementen | `data/lodges.js` |
+| Dieren | `data/wildlife.js` |
+| Kleuren, letters, ruimte | `css/variabelen.css` |
+| Vaste teksten op een pagina | het `.html`-bestand van die pagina |
+
+Bovenaan elk databestand staat uitleg over de velden.
+
+## Regels bij aanpassen
+
+- Verander alleen de tekst **tussen** de aanhalingstekens: `naam: "Stondansi"`.
+- Laat komma's, haakjes en aanhalingstekens staan.
+- Een aanhalingsteken in je tekst? Gebruik `’` in plaats van `"`.
+- Weet je iets niet, laat dan `""` of `[]` staan. Het verschijnt dan niet op de site.
+- Bewaar eerst een kopie. Is een pagina leeg na een wijziging, dan mist er bijna altijd een komma of aanhalingsteken.
+
+## Een tour toevoegen
+
+1. Open `data/tours.js` en kopieer een heel blok, van `{` tot en met `}`.
+2. Zet tussen twee blokken een komma.
+3. Geef het blok een eigen `id`, zonder spaties of hoofdletters.
+4. Vul de rest in. De tour staat vanzelf op de homepage, bij Adventures en in het formulier.
+
+De volgorde in het bestand is de volgorde op de site.
+
+## Een inpaklijst wijzigen
+
+Pas de regels aan in `data/inpaklijsten.js`. Bij een tour kies je welke lijsten erbij horen: `inpaklijst: ["basis", "kamp"]`.
+
+## Een lodge toevoegen of openen
+
+Kopieer een blok in `data/lodges.js`. Is de eigen lodge klaar? Verander `status: "In aanbouw"` in `status: ""`. Pas daarna ook de zinnen over de bouw aan in `index.html` en `lodges.html`.
+
+## Een dier toevoegen
+
+Kopieer een regel in `data/wildlife.js`. Dieren met een foto komen als kaart bovenaan, de andere als regel eronder.
+
+## Een foto toevoegen
+
+1. Ga naar https://squoosh.app en open je foto. De foto blijft op je eigen apparaat.
+2. Verklein met **Resize** en kies **WebP**, kwaliteit ongeveer 78.
+3. Upload het bestand naar de juiste map en zet de bestandsnaam bij `foto`. Beschrijf bij `alt` wat je ziet.
+
+| Soort | Map | Breedte | Vorm |
+|---|---|---|---|
+| Tour | `assets/img/adventures/` | 1200 | liggend, 4:3 |
+| Lodge | `assets/img/lodges/` | 1200 | liggend, 4:3 |
+| Dier | `assets/img/wildlife/` | 1000 | vierkant |
+| Grote homepagefoto | `assets/img/bg-hero.webp` en `bg-hero-klein.webp` | 2000 en 1000 | liggend, 4:3 |
+
+- Bestandsnamen: kleine letters, geen spaties, bijvoorbeeld `waterloo-1.webp`.
+- Houd een foto onder ongeveer 300 kB. AVIF mag ook en is vaak kleiner.
+- Vervang je een foto, geef de nieuwe dan een **andere naam**. Browsers bewaren oude beelden 30 dagen.
+- Extra foto's bij een tour zet je in `galerij`.
+
+## Uploaden bij mijn.host
+
+1. Log in op DirectAdmin en zet onder **SSL-certificaten** een gratis certificaat aan voor `truewestadventures.nl`, met en zonder `www`.
+2. Open **Bestandsbeheer** en ga naar `domains/truewestadventures.nl/public_html/`.
+3. Verwijder de standaard `index.html` van de hoster, als die er staat.
+4. Upload de zip en pak hem daar uit. `index.html` moet direct in `public_html` staan, niet in een submap.
+5. Controleer of `.htaccess` is meegekomen. Dat is een verborgen bestand.
+6. Maak de mailboxen `info@` en `boekingen@` aan als ze nog niet bestaan.
+7. Open de site op je telefoon en stuur jezelf een testaanvraag.
+
+Daarna: meld `https://truewestadventures.nl/sitemap.xml` aan in Google Search Console.
+
+## Nog controleren
+
+- Inpaklijsten: voorstel, laten nakijken door een gids.
+- Slang op de foto (vermoedelijk tuinboa), rode buizerd en papegaaislang: soort laten bevestigen. Zie `controleren: true` in `data/wildlife.js`.

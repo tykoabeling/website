@@ -106,6 +106,27 @@ ul { padding: 0; list-style: none; }
 .inpak h4 { margin: .5rem 0 .4rem; font: 650 1.125rem var(--lopend); }
 .inpak ul { margin-bottom: 1.25rem; }
 
+/* CONTACT */
+.contact { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(3rem, 7vw, 7rem); align-items: start; }
+.formulier { display: grid; gap: 1.6rem; }
+.veld { margin: 0; padding: 0; border: 0; min-width: 0; }
+.veld label, .veld legend { display: block; padding: 0; margin-bottom: .4rem; font-weight: 650; }
+.veld label span { font-weight: 400; color: var(--tekst-gedempt); }
+.veld input, .veld select, .veld textarea { width: 100%; min-height: 3.1rem; padding: .6rem .8rem; border: 1px solid #7a837b; border-radius: var(--hoek); background: var(--wit); color: var(--tekst-donker); font: inherit; }
+.veld input[type="number"] { max-width: 8rem; }
+.datums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
+.datums label { font-weight: 400; }
+.hulp { margin-top: .4rem; font-size: 1.02rem; line-height: 1.5; color: var(--tekst-gedempt); }
+.formulier .knop { font-family: inherit; font-size: inherit; cursor: pointer; }
+.licht .knop.knop-tweede { background: transparent; color: var(--blad); }
+.licht .knop.knop-tweede:hover { background: var(--blad); color: var(--wit); }
+.melding { padding: 1rem 1.2rem; border-radius: var(--hoek); background: #dfe9d8; }
+.direct h2 { font-size: var(--kop-3); margin-bottom: 1rem; }
+.direct .feiten div { grid-template-columns: 5.5rem minmax(0, 1fr); gap: .5rem; }
+.direct dd { overflow-wrap: anywhere; }
+.dwaal { min-height: 70svh; }
+.dwaal .knoppen { margin-top: 2rem; }
+
 /* GIDSEN */
 .gids { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(2rem, 7vw, 7rem); align-items: center; }
 .gids-beeld img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--hoek); }
@@ -175,7 +196,7 @@ ul { padding: 0; list-style: none; }
   .blok { display: block; }
   .blok > * + * { margin-top: 1.5rem; }
   .dierregel { grid-template-columns: minmax(0, 1fr); }
-  .intro, .rivier, .lodges, .gids, .kijken { grid-template-columns: minmax(0, 1fr); }
+  .intro, .rivier, .lodges, .gids, .kijken, .contact { grid-template-columns: minmax(0, 1fr); }
   .intro .embleem { justify-self: start; width: 15rem; }
   .rivier-beeld { min-height: 0; aspect-ratio: 4 / 3; }
   .voet-binnen { grid-template-columns: minmax(0, 1fr); }

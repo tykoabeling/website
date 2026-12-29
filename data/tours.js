@@ -1,6 +1,8 @@
 /* TOURS
    Nieuwe tour: kopieer een blok van { tot en met }, en pas het aan.
    - id           korte unieke naam, kleine letters, zonder spaties
+   - max          maximaal aantal personen als getal (0 = niets tonen)
+   - groep        eigen tekst over de groep; leeg = "Maximaal ... personen"
    - uitvoering   "eigen"        = wij voeren de tour zelf uit
                   "partner-gids" = een ander voert uit, er gaat altijd een gids van TWA mee
                   "partner"      = een ander voert uit, een gids van TWA kan mee
@@ -9,7 +11,7 @@
    - foto         bestandsnaam in assets/img/adventures/ ("" = nog geen foto)
    - galerij      extra foto's: [{ foto: "naam.webp", alt: "wat je ziet" }]
    - video        bestandsnaam zonder .mp4 in assets/video/ (met een naam-poster.webp ernaast)
-   - duur, niveau, groep, hoogtepunten, inbegrepen: "" of [] = nog niet bekend
+   - duur, niveau, hoogtepunten, inbegrepen: "" of [] = nog niet bekend
    - inpaklijst   namen van lijsten uit data/inpaklijsten.js */
 window.TWA = window.TWA || {};
 
@@ -17,6 +19,7 @@ TWA.tours = [
   {
     id: "maratakka",
     naam: "Maratakkarivier",
+    max: 6,
     kort: "Varen over donker, stil water, met aan beide kanten bos. Blijf je langer dan een dag, dan slaap je in een eenvoudig kamp aan de oever.",
     uitvoering: "eigen",
     filter: ["dag", "meerdaags"],
@@ -32,6 +35,7 @@ TWA.tours = [
   {
     id: "maratakka-expeditie",
     naam: "Expeditie einde Maratakka",
+    max: 4,
     kort: "Naar het einde van de Maratakkarivier. De route is moeilijk begaanbaar, omdat er veel omgevallen bomen in het water liggen.",
     uitvoering: "eigen",
     filter: ["meerdaags"],
@@ -44,6 +48,7 @@ TWA.tours = [
   {
     id: "stondansi",
     naam: "Stondansi",
+    max: 6,
     kort: "Een bebost eiland midden in de rivier, omringd door rotsen en stroomversnellingen.",
     uitvoering: "eigen",
     filter: ["meerdaags"],
@@ -61,6 +66,7 @@ TWA.tours = [
   {
     id: "waterloo",
     naam: "Waterloo",
+    max: 10,
     kort: "Wandelen door het bos van een oude plantage. De machines liggen nog tussen de bomen en de gebouwen staan er nog.",
     uitvoering: "eigen",
     filter: ["dag"],
@@ -73,6 +79,7 @@ TWA.tours = [
   {
     id: "wonotobo",
     naam: "Wonotobovallen",
+    max: 6,
     kort: "Watervallen in de Corantijnrivier, diep in het binnenland van West-Suriname.",
     uitvoering: "partner-gids",
     filter: ["meerdaags"],
@@ -85,6 +92,7 @@ TWA.tours = [
   {
     id: "bigi-pan",
     naam: "Bigi Pan",
+    max: 12,
     kort: "Een uitgestrekt moerasgebied met ondiep water, bekend om zijn vele vogels.",
     uitvoering: "partner",
     filter: ["dag", "meerdaags"],
@@ -97,6 +105,7 @@ TWA.tours = [
   {
     id: "nickerie",
     naam: "Heel Nickerie",
+    max: 5,
     kort: "Een dag lang het district verkennen, van de markt tot de rijstvelden in de polders, met een korte stop bij Waterloo.",
     uitvoering: "eigen",
     filter: ["dag"],
@@ -109,6 +118,7 @@ TWA.tours = [
   {
     id: "op-maat",
     naam: "Tour op maat",
+    max: 0,
     kort: "Vertel ons wat je wilt zien en hoeveel tijd je hebt. Dan maken we samen een route.",
     uitvoering: "",
     filter: ["dag", "meerdaags"],

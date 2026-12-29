@@ -23,7 +23,7 @@
 
   // Een volledige tour op de pagina Adventures.
   function tourBlok(t) {
-    var feiten = [["Duur", t.duur], ["Niveau", t.niveau], ["Groep", t.groep], ["Uitvoering", (uitvoering[t.uitvoering] || {}).lang], ["Prijs", t.inbegrepen.length ? "Op aanvraag" : "Op aanvraag, met overzicht van wat is inbegrepen"]]
+    var feiten = [["Duur", t.duur], ["Niveau", t.niveau], ["Groep", t.groep || (t.max ? "Maximaal " + t.max + " personen" : "")], ["Uitvoering", (uitvoering[t.uitvoering] || {}).lang], ["Prijs", t.inbegrepen.length ? "Op aanvraag" : "Op aanvraag, met overzicht van wat is inbegrepen"]]
       .filter(function (f) { return f[1]; });
     var beeld = !t.foto ? "" : '<div class="blok-beeld">' + foto("adventures", t, 1200, 900) +
       t.galerij.map(function (g) { return foto("adventures", g, 1200, 900); }).join("") +
@@ -40,13 +40,13 @@
 
   // Een lodge of appartement op de pagina Lodges.
   function lodgeBlok(l) {
-    var feiten = [["Plaats", l.plaats], ["Soort", l.soort], ["Slapen", l.slaapplaatsen], ["Prijs", "Op aanvraag"]].filter(function (f) { return f[1]; });
+    var feiten = [["Plaats", l.plaats], ["Soort", l.soort], ["Van", l.van === "partner" ? "Een van onze partners" : l.van === "eigen" ? "True West Adventures" : ""], ["Status", l.status], ["Slapen", l.slaapplaatsen], ["Prijs", l.status ? "" : "Op aanvraag"]].filter(function (f) { return f[1]; });
     return '<article class="blok' + (l.foto ? "" : " zonder-beeld") + '" id="' + v(l.id) + '">' +
       (l.foto ? '<div class="blok-beeld">' + foto("lodges", l, 1200, 900) + "</div>" : "") +
       '<div class="blok-kop"><h2>' + v(l.naam) + "</h2><p>" + v(l.kort) + "</p></div>" +
       '<div class="blok-tekst"><dl class="feiten">' + feiten.map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + v(f[1]) + "</dd></div>"; }).join("") + "</dl>" +
       (l.voorzieningen.length ? "<h3>Voorzieningen</h3>" + punten(l.voorzieningen) : "") +
-      '<a class="knop" href="contact.html?verblijf=' + encodeURIComponent(l.id) + '">Vraag beschikbaarheid</a></div></article>';
+      (l.status ? "" : '<a class="knop" href="contact.html?verblijf=' + encodeURIComponent(l.id) + '">Vraag beschikbaarheid</a>') + "</div></article>";
   }
 
   // Een dier op de pagina Wildlife.
@@ -76,7 +76,7 @@
     },
     "lodges-home": function () {
       return '<ul class="plaatsen">' + TWA.lodges.map(function (l) {
-        return "<li><h3>" + v(l.naam) + '</h3><span class="gedempt">' + v(l.plaats) + "</span></li>";
+        return "<li><h3>" + v(l.naam) + '</h3><span class="gedempt">' + v(l.status || l.plaats) + "</span></li>";
       }).join("") + "</ul>";
     },
     "wildlife-home": function () {

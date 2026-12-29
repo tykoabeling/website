@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact en aanvraag | True West Adventures</title>
+  <meta name="description" content="Vraag een tour of verblijf in West-Suriname aan via WhatsApp of e-mail, of bel True West Adventures.">
+  <link rel="canonical" href="https://truewestadventures.nl/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:site_name" content="True West Adventures">
+  <meta property="og:title" content="Contact en aanvraag">
+  <meta property="og:description" content="Vraag een tour of verblijf in West-Suriname aan via WhatsApp of e-mail, of bel True West Adventures.">
+  <meta property="og:url" content="https://truewestadventures.nl/contact.html">
+  <meta property="og:image" content="https://truewestadventures.nl/assets/img/delen.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#101a14">
+  <link rel="icon" href="./assets/logo/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/logo/apple-touch-icon.png">
+  <link rel="preload" href="./assets/fonts/bitter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/variabelen.css">
+  <link rel="stylesheet" href="./css/stijl.css">
+</head>
+<body>
+  <a class="sla-over" href="#inhoud">Naar de inhoud</a>
+  <header class="kop" data-kop></header>
+
+  <main id="inhoud">
+    <section class="paginakop">
+      <div class="binnen">
+        <h1>Wanneer wil je op pad?</h1>
+        <p>Vul in wat je al weet. Je aanvraag is vrijblijvend, en je krijgt een voorstel met prijs.</p>
+      </div>
+    </section>
+
+    <section class="sectie licht">
+      <div class="binnen contact">
+        <form class="formulier" id="aanvraag">
+          <div class="veld">
+            <label for="naam">Je naam</label>
+            <input id="naam" name="naam" type="text" autocomplete="name" required>
+          </div>
+          <div class="veld">
+            <label for="tour">Welke tour?</label>
+            <select id="tour" name="tour" required>
+              <option value="">Maak een keuze</option>
+            </select>
+          </div>
+          <fieldset class="veld datums">
+            <legend>In welke periode?</legend>
+            <div>
+              <label for="van">Vanaf</label>
+              <input id="van" name="van" type="date">
+            </div>
+            <div>
+              <label for="tot">Tot en met</label>
+              <input id="tot" name="tot" type="date">
+            </div>
+          </fieldset>
+          <div class="veld">
+            <label for="personen">Met hoeveel personen?</label>
+            <input id="personen" name="personen" type="number" inputmode="numeric" min="1" max="99" required aria-describedby="groephulp">
+            <p class="hulp" id="groephulp" role="status"></p>
+          </div>
+          <div class="veld">
+            <label for="verblijf">Ook een slaapplek voor of na de tour? <span>(niet verplicht)</span></label>
+            <select id="verblijf" name="verblijf">
+              <option value="">Nee, of weet ik nog niet</option>
+            </select>
+          </div>
+          <div class="veld">
+            <label for="opmerkingen">Opmerkingen <span>(niet verplicht)</span></label>
+            <textarea id="opmerkingen" name="opmerkingen" rows="5" maxlength="1200" aria-describedby="opmerkinghulp"></textarea>
+            <p class="hulp" id="opmerkinghulp">Bijvoorbeeld wat je graag wilt zien, of er kinderen meegaan en of je data flexibel zijn.</p>
+          </div>
+          <div class="knoppen">
+            <button class="knop" type="submit" value="whatsapp">Verder in WhatsApp</button>
+            <button class="knop knop-tweede" type="submit" value="email">Verder per e-mail</button>
+          </div>
+          <p class="hulp">Je bericht staat dan klaar. Je leest het na en verstuurt het zelf. Deze website bewaart je gegevens niet.</p>
+          <p class="melding" id="melding" role="status" hidden></p>
+        </form>
+
+        <div class="direct">
+          <h2>Liever direct contact?</h2>
+          <dl class="feiten" data-contactgegevens></dl>
+                </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="slangenrand" aria-hidden="true"></div>
+  <footer class="voet" data-voet></footer>
+
+  <script src="./data/site.js" defer></script>
+  <script src="./data/tours.js" defer></script>
+  <script src="./data/lodges.js" defer></script>
+  <script src="./js/onderdelen.js" defer></script>
+  <script src="./js/aanvraag.js" defer></script>
+  <script src="./js/scrollvlag.js" defer></script>
+</body>
+</html>
