@@ -31,8 +31,8 @@ TWA.tours = [
     ],
     dieren: ["Reuzenotters", "Blauwgele ara’s", "Luiaards", "Rode brulapen", "Toekans", "Brilkaaimannen", "Slangen, zoals de anaconda"],
     slapen: [
-      { naam: "Appartement", tekst: "Een echt bed en airco. Je vaart ’s morgens en ’s avonds uit om dieren te zoeken." },
-      { naam: "Onze eigen lodge", tekst: "In het dorp Lokono Shikuabana, voorheen Post Utrecht. We zijn nog aan het bouwen, dus vraag wat er al kan." },
+      { naam: "Appartement in Wageningen", tekst: "Een echt bed en airco, op 5 minuten lopen van de rivier. Je vaart ’s morgens en ’s avonds uit om dieren te zoeken." },
+      { naam: "Onze eigen lodge", tekst: "In het dorp Lokono Shikuabana, voorheen Post Utrecht. Een inheems dorp aan de Nickerierivier." },
       { naam: "Back to basic", tekst: "In een hangmat onder een zeil, midden in het bos." }
     ],
     dierenGeluk: ["Lamantijn (zeekoe)"],
@@ -129,9 +129,10 @@ TWA.tours = [
     id: "waterloo",
     naam: "Waterloo",
     max: 10,
-    kort: "Wandelen door het bos van een oude plantage. De machines liggen nog tussen de bomen en de gebouwen staan er nog.",
+    kort: "Wandelen door het bos van een oude plantage. Tussen de bomen liggen nog machines, waterwerken en resten van gebouwen.",
     meer: [
       "Waterloo was een suikerplantage aan de Nickerierivier. Later werden hier ook kokospalmen geplant. Het bos heeft het terrein weer overgenomen.",
+      "Er zijn door de jaren heen machines weggehaald, maar een aantal ligt er nog. Ook zie je de oude waterwerken en wat er over is van de gebouwen.",
       "Het Rijksmuseum in Amsterdam bewaart foto’s van de gebouwen van rond 1905. Onderweg vertelt de gids wat hier stond."
     ],
     dieren: ["Doodshoofdaapjes", "Papegaaien", "Vogels van bos en rivier"],
@@ -140,7 +141,7 @@ TWA.tours = [
     soort: "dag",
     duur: "Dagtrip", niveau: "", groep: "",
     foto: "waterloo-1.webp", alt: "Doodshoofdaapje op een tak tussen de bomen bij Waterloo", galerij: [], video: "",
-    hoogtepunten: ["Oude machines in het bos", "Plantagegebouwen die er nog staan", "Veel apen"],
+    hoogtepunten: ["Oude machines in het bos", "Waterwerken van de plantage", "Resten van de gebouwen", "Veel apen"],
     inbegrepen: [],
     inpaklijst: ["basis", "wandelen"]
   },

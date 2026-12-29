@@ -45,7 +45,7 @@ Pas de regels aan in `data/inpaklijsten.js`. Bij een tour kies je welke lijsten 
 
 ## Een lodge toevoegen of openen
 
-Kopieer een blok in `data/lodges.js`. Is de eigen lodge klaar? Verander `status: "In aanbouw"` in `status: ""`. Pas daarna ook de zinnen over de bouw aan in `index.html` en `lodges.html`.
+Kopieer een blok in `data/lodges.js`. Is een lodge tijdelijk dicht? Zet dan bij `status` een korte tekst, bijvoorbeeld `"In aanbouw"`. De aanvraagknop verdwijnt dan vanzelf.
 
 ## Een dier toevoegen
 
