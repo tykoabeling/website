@@ -27,7 +27,8 @@ TWA.tours = [
     foto: "maratakka-1.webp",
     alt: "Kamp met zeilen en een hangmat tussen de bomen, direct aan het water van de Maratakka",
     galerij: [
-      { foto: "maratakka-2.webp", alt: "Rode brulaap op een tak boven de Maratakka", bijschrift: "Rode brulaap langs de Maratakka" }
+      { foto: "maratakka-2.webp", alt: "Rode brulaap op een tak boven de Maratakka", bijschrift: "Rode brulaap langs de Maratakka" },
+      { foto: "maratakka-3.webp", alt: "Gids zit op de oever van de Maratakka, met de boot in het water", bijschrift: "Pauze met onze gids langs de Maratakka" }
     ],
     video: "maratakka",
     hoogtepunten: ["Varen door dicht regenwoud", "Kans om brulapen en kaaimannen te zien", "Eenvoudig kamperen aan het water"],
@@ -42,7 +43,10 @@ TWA.tours = [
     uitvoering: "eigen",
     filter: ["meerdaags"],
     duur: "Meestal 4 tot 5 dagen", niveau: "Moeilijk begaanbaar", groep: "",
-    foto: "expeditie-maratakka-1.webp", alt: "Uitzicht over de punt van een rood met witte houten boot op de Maratakka, met bos aan beide oevers", galerij: [], video: "",
+    foto: "expeditie-maratakka-2.webp", alt: "De smalle Maratakka kronkelt door moeras en bos, gezien van boven",
+    galerij: [
+      { foto: "expeditie-maratakka-1.webp", alt: "Uitzicht over de punt van een rood met witte houten boot op de Maratakka, met bos aan beide oevers", bijschrift: "Per boot verder de rivier op" }
+    ], video: "",
     hoogtepunten: ["Varen tot het einde van de rivier", "Omgevallen bomen passeren", "Kamperen onderweg"],
     inbegrepen: [],
     inpaklijst: ["basis", "kamp"]
@@ -59,7 +63,11 @@ TWA.tours = [
     alt: "Stondansi eiland van boven: rotsen, stroomversnellingen en een smalle boot aan de oever",
     galerij: [
       { foto: "stondansi-2.webp", alt: "Rivier met rotsen en stroomversnellingen bij Stondansi eiland", bijschrift: "Stroomversnellingen bij Stondansi eiland" },
-      { foto: "stondansi-3.webp", alt: "Volgeladen aluminium boot met Surinaamse vlag aan een houten steiger", bijschrift: "De boot naar Stondansi" }
+      { foto: "stondansi-3.webp", alt: "Volgeladen aluminium boot met Surinaamse vlag aan een houten steiger", bijschrift: "De boot naar Stondansi" },
+      { foto: "stondansi-7.webp", alt: "Boot met zeildak op een brede bruine rivier tussen het bos", bijschrift: "Over de Nickerierivier naar Stondansi" },
+      { foto: "stondansi-4.webp", alt: "Smalle boot vaart door een stroomversnelling bij Stondansi", bijschrift: "Door de stroomversnelling" },
+      { foto: "stondansi-5.webp", alt: "Donkere rotsen en ondiep water in de rivier bij Stondansi", bijschrift: "Rotsen in de rivier" },
+      { foto: "stondansi-6.webp", alt: "Boot tussen de rotsen, met zeilen onder de bomen op de oever", bijschrift: "Aangemeerd bij Stondansi" }
     ],
     video: "",
     hoogtepunten: ["Stondansi eiland", "Langs Tapoeripa varen", "Rotsen en stroomversnellingen", "Varen met onze eigen boot en gids"],
@@ -105,7 +113,11 @@ TWA.tours = [
     uitvoering: "partner-gids",
     filter: ["meerdaags"],
     duur: "3 tot 6 dagen", niveau: "", groep: "",
-    foto: "", alt: "", galerij: [], video: "",
+    foto: "wonotobo-1.webp", alt: "Wonotobovallen van boven: wit water tussen donkere rotsen en beboste eilandjes",
+    galerij: [
+      { foto: "wonotobo-2.webp", alt: "Twee watervallen stromen in een donkere rivier bij Wonotobo, met een lichte avondlucht", bijschrift: "Watervallen bij Wonotobo" },
+      { foto: "wonotobo-3.webp", alt: "De Corantijnrivier splitst zich rond beboste eilanden bij Wonotobo", bijschrift: "De rivier splitst zich tussen de eilanden" }
+    ], video: "",
     hoogtepunten: [],
     inbegrepen: [],
     inpaklijst: ["basis", "kamp"]
@@ -118,8 +130,11 @@ TWA.tours = [
     uitvoering: "partner",
     filter: ["dag", "meerdaags"],
     duur: "Dagtrip tot 3 dagen", niveau: "", groep: "",
-    foto: "", alt: "", galerij: [], video: "",
-    hoogtepunten: [],
+    foto: "bigi-pan-1.webp", alt: "Twee steltlopers en een groep rode ibissen in het ondiepe water van Bigi Pan",
+    galerij: [
+      { foto: "bigi-pan-2.webp", alt: "Houten lodge op palen boven het water van Bigi Pan, met de zon er vlak achter", bijschrift: "Lodge boven het water van Bigi Pan" }
+    ], video: "",
+    hoogtepunten: ["Kans om rode ibissen te zien"],
     inbegrepen: [],
     inpaklijst: ["basis"]
   },

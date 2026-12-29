@@ -160,6 +160,9 @@ ul { padding: 0; list-style: none; }
 .latijn { font-style: italic; color: var(--mos); }
 .dier .merkje, .dierregel .merkje { margin: .3rem 0 0; }
 .kijken { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2rem clamp(2rem, 7vw, 7rem); }
+.kijken { align-items: center; }
+.kijken img { width: 100%; border-radius: var(--hoek); }
+.kijken .punten { margin-top: 1.5rem; }
 .kijken .punten li { font-size: 1.2rem; padding-block: .4rem; }
 .kijken .punten li::before { top: 1em; }
 .dieren-ook { margin-top: 2rem; }
