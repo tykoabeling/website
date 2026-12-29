@@ -35,6 +35,10 @@ Bij `soort` kies je het kopje op de pagina Adventures: `"dag"`, `"dag-of-langer"
 
 De volgorde in het bestand is de volgorde op de site.
 
+## Veiligheid en "Goed om te weten"
+
+De teksten over veiligheid staan in `veiligheid.html`. De vragen onder de tours staan onderaan in `adventures.html`.
+
 ## Een inpaklijst wijzigen
 
 Pas de regels aan in `data/inpaklijsten.js`. Bij een tour kies je welke lijsten erbij horen: `inpaklijst: ["basis", "kamp"]`.
@@ -80,4 +84,5 @@ Daarna: meld `https://truewestadventures.nl/sitemap.xml` aan in Google Search Co
 ## Nog controleren
 
 - Inpaklijsten: voorstel, laten nakijken door een gids.
+- Dieren per tour (`dieren` in `data/tours.js`) en de pagina `veiligheid.html`: laten nakijken door een gids.
 - Soorten laten bevestigen: rode buizerd en papegaaislang. Zie `controleren: true` in `data/wildlife.js`.

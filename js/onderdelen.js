@@ -59,6 +59,13 @@
   var balk = document.createElement("nav");
   balk.className = "actiebalk";
   balk.setAttribute("aria-label", "Snel contact");
-  balk.innerHTML = links.slice(0, 2).concat({ tekst: "Aanvraag", link: "contact.html" }).map(a).join("");
+  var tekens = {
+    "WhatsApp": "M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3zM8.7 8c.4 4 3.3 6.900 7.300 7.300l.6-1.900-2.200-1.100-1 .9a6 6 0 0 1-2.600-2.600l.9-1L10.600 7.400z",
+    "Bellen": "M6 3.500 9 3l1.700 4.200-2.100 1.700a12 12 0 0 0 6.500 6.500l1.700-2.100L21 15l-.5 3c-.2 1.500-1.300 2.500-2.800 2.400A15.500 15.500 0 0 1 3.600 6.300C3.500 4.800 4.500 3.700 6 3.500z",
+    "Aanvraag": "M5 5h14v15H5zM5 9.500h14M9 3v4M15 3v4M8.500 14.500l2.300 2.200 4.500-4.400"
+  };
+  balk.innerHTML = "<div>" + links.slice(0, 2).concat({ tekst: "Aanvraag", link: "contact.html" }).map(function (l) {
+    return a(l).replace(">", '><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="' + tekens[l.tekst] + '"/></svg>');
+  }).join("") + "</div>";
   document.body.appendChild(balk);
 })();

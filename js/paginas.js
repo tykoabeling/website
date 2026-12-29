@@ -46,11 +46,13 @@
       '<span class="trip-feiten"><strong>' + v(t.duur || "Duur in overleg") + "</strong>" + (t.max ? "<span>Max. " + t.max + " personen</span>" : "") + "</span>" +
       '<span class="trip-kort">' + v(t.kort) + "</span>" +
       '<span class="trip-knop" aria-hidden="true"></span></summary>' +
-      '<div class="trip-inhoud' + (t.foto ? "" : " zonder-beeld") + '"><div class="blok-tekst"><dl class="feiten">' + feiten.map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + v(f[1]) + "</dd></div>"; }).join("") + "</dl>" +
+      '<div class="trip-inhoud' + (t.foto ? "" : " zonder-beeld") + '"><div class="blok-tekst">' + (t.meer || []).map(function (p) { return "<p>" + v(p) + "</p>"; }).join("") + '<dl class="feiten">' + feiten.map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + v(f[1]) + "</dd></div>"; }).join("") + "</dl>" +
       (t.hoogtepunten.length ? "<h4>Hoogtepunten</h4>" + punten(t.hoogtepunten) : "") +
+      (t.dieren ? "<h4>Dieren die je kunt zien</h4>" + punten(t.dieren) + (t.dierenGeluk ? '<p class="geluk"><strong>Met geluk:</strong> ' + v(t.dierenGeluk.join(", ").toLowerCase()) + ".</p>" : "") : "") +
+      (t.slapen ? "<h4>Waar slaap je?</h4>" + '<ul class="slapen">' + t.slapen.map(function (s) { return "<li><strong>" + v(s.naam) + "</strong>" + v(s.tekst) + "</li>"; }).join("") + "</ul>" : "") +
       (t.inbegrepen.length ? "<h4>Inbegrepen</h4>" + punten(t.inbegrepen) : "") +
       (lijsten.length ? '<details class="inpak"><summary>Inpaklijst</summary>' + lijsten.map(function (l) { return "<h5>" + v(l.titel) + "</h5>" + punten(l.items); }).join("") + "</details>" : "") +
-      '<a class="knop" href="contact.html?tour=' + encodeURIComponent(t.id) + '">Vraag deze tour aan</a></div>' + beeld + "</div></details>";
+      '<a class="knop" href="contact.html?tour=' + encodeURIComponent(t.id) + '">Vraag deze tour aan</a><p class="hulp">Allergie of medische klachten? <a href="veiligheid.html">Lees dit eerst</a>.</p></div>' + beeld + "</div></details>";
   }
 
   // Een lodge of appartement op de pagina Lodges.

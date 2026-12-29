@@ -12,6 +12,9 @@
    - foto         bestandsnaam in assets/img/adventures/ ("" = nog geen foto)
    - galerij      extra foto's: [{ foto: "naam.webp", alt: "wat je ziet", bijschrift: "tekst eronder" }]
    - video        bestandsnaam zonder .mp4 in assets/video/ (met een naam-poster.webp ernaast)
+   - meer         extra uitleg, een regel per alinea (mag je weglaten)
+   - dieren       wat gasten er kunnen zien; dierenGeluk = wat je alleen met geluk ziet
+   - slapen       slaapplekken: [{ naam: "Lodge", tekst: "uitleg" }] (mag je weglaten)
    - duur, niveau, hoogtepunten, inbegrepen: "" of [] = nog niet bekend
    - inpaklijst   namen van lijsten uit data/inpaklijsten.js */
 window.TWA = window.TWA || {};
@@ -21,7 +24,18 @@ TWA.tours = [
     id: "maratakka",
     naam: "Maratakkarivier",
     max: 6,
-    kort: "Varen over donker, stil water, met aan beide kanten bos. Blijf je langer dan een dag, dan slaap je in een eenvoudig kamp aan de oever.",
+    kort: "Varen over donker, stil water, met aan beide kanten bos. Je slaapt in een appartement, in een lodge of in een hangmat in het bos.",
+    meer: [
+      "De Maratakka is een stille zijrivier van de Nickerierivier. Het water is donker en het bos staat tot aan de oever. Je vaart rustig, zodat je dieren hoort en ziet voordat ze weg zijn.",
+      "Dieren zijn vroeg in de ochtend en tegen de avond het actiefst. Blijf je slapen, dan gaan we ’s morgens en ’s avonds het water op om ze te zoeken."
+    ],
+    dieren: ["Reuzenotters", "Blauwgele ara’s", "Luiaards", "Rode brulapen", "Toekans", "Brilkaaimannen", "Slangen, zoals de anaconda"],
+    slapen: [
+      { naam: "Appartement", tekst: "Een echt bed en airco. Je vaart ’s morgens en ’s avonds uit om dieren te zoeken." },
+      { naam: "Onze eigen lodge", tekst: "In het dorp Lokono Shikuabana, voorheen Post Utrecht. We zijn nog aan het bouwen, dus vraag wat er al kan." },
+      { naam: "Back to basic", tekst: "In een hangmat onder een zeil, midden in het bos." }
+    ],
+    dierenGeluk: ["Lamantijn (zeekoe)"],
     uitvoering: "eigen",
     soort: "dag-of-langer",
     duur: "Dagtrip tot 4 dagen", niveau: "", groep: "1 tot 6 personen, grotere groepen met 2 boten",
@@ -32,7 +46,7 @@ TWA.tours = [
       { foto: "maratakka-3.webp", alt: "Gids zit op de oever van de Maratakka, met de boot in het water", bijschrift: "Pauze met onze gids langs de Maratakka" }
     ],
     video: "maratakka",
-    hoogtepunten: ["Varen door dicht regenwoud", "Kans om brulapen en kaaimannen te zien", "Eenvoudig kamperen aan het water"],
+    hoogtepunten: ["Varen door dicht regenwoud", "Kans om brulapen en kaaimannen te zien", "’s Morgens en ’s avonds dieren zoeken"],
     inbegrepen: [],
     inpaklijst: ["basis", "kamp"]
   },
@@ -41,6 +55,12 @@ TWA.tours = [
     naam: "Expeditie einde Maratakka",
     max: 4,
     kort: "Naar het einde van de Maratakkarivier. De route is moeilijk begaanbaar, omdat er veel omgevallen bomen in het water liggen.",
+    meer: [
+      "Hoe verder je de rivier op gaat, hoe smaller hij wordt. Hij kronkelt door moeras, palmen en hoog bos. Hier komen maar weinig mensen.",
+      "Omgevallen bomen versperren soms de weg. Dan moet de boot eromheen, eroverheen of eronderdoor. Reken op nat worden, meehelpen en eenvoudig slapen."
+    ],
+    dieren: ["Reuzenotters", "Ara’s en papegaaien", "Rode brulapen", "Brilkaaimannen", "Slangen, zoals de anaconda"],
+    dierenGeluk: ["Lamantijn (zeekoe)"],
     uitvoering: "eigen",
     soort: "meerdaags",
     duur: "Meestal 4 tot 5 dagen", niveau: "Moeilijk begaanbaar", groep: "",
@@ -57,6 +77,12 @@ TWA.tours = [
     naam: "Stondansi",
     max: 6,
     kort: "Een bebost eiland midden in de rivier, omringd door rotsen en stroomversnellingen. Onderweg kom je langs Tapoeripa.",
+    meer: [
+      "Je vaart de Nickerierivier op. Bij Stondansi verandert het water: rotsen, stroomversnellingen en eilandjes vol bomen.",
+      "In de jaren zestig was hier een stuwmeer gepland. Dat is er nooit gekomen, dus de rivier stroomt nog vrij."
+    ],
+    dieren: ["Reigers en ijsvogels", "Papegaaien en ara’s", "Apen langs de oever", "Kaaimannen"],
+    dierenGeluk: ["Reuzenotters", "Toekans"],
     uitvoering: "eigen",
     soort: "meerdaags",
     duur: "3 tot 5 dagen", niveau: "", groep: "",
@@ -80,6 +106,12 @@ TWA.tours = [
     naam: "Donderskamp",
     max: 5,
     kort: "Per boot naar een inheems dorp aan de Wayomborivier. Onderweg kom je langs Tapoeripa.",
+    meer: [
+      "Donderskamp is een dorp van de Kalina, die het zelf Konomerume noemen. Je komt er alleen per boot of met een klein vliegtuig.",
+      "De Wayomborivier loopt door laag, nat bos. Je bent te gast in een dorp waar mensen wonen. Vraag het daarom altijd voordat je iemand op de foto zet."
+    ],
+    dieren: ["Reigers en ijsvogels", "Papegaaien en ara’s", "Apen langs de oever", "Kaaimannen"],
+    dierenGeluk: ["Reuzenotters", "Lamantijn (zeekoe)"],
     uitvoering: "eigen",
     soort: "meerdaags",
     duur: "2 tot 5 dagen", niveau: "", groep: "2 tot 5 personen",
@@ -98,6 +130,12 @@ TWA.tours = [
     naam: "Waterloo",
     max: 10,
     kort: "Wandelen door het bos van een oude plantage. De machines liggen nog tussen de bomen en de gebouwen staan er nog.",
+    meer: [
+      "Waterloo was een suikerplantage aan de Nickerierivier. Later werden hier ook kokospalmen geplant. Het bos heeft het terrein weer overgenomen.",
+      "Het Rijksmuseum in Amsterdam bewaart foto’s van de gebouwen van rond 1905. Onderweg vertelt de gids wat hier stond."
+    ],
+    dieren: ["Doodshoofdaapjes", "Papegaaien", "Vogels van bos en rivier"],
+    dierenGeluk: ["Andere apensoorten"],
     uitvoering: "eigen",
     soort: "dag",
     duur: "Dagtrip", niveau: "", groep: "",
@@ -111,6 +149,12 @@ TWA.tours = [
     naam: "Wonotobovallen",
     max: 6,
     kort: "Watervallen in de Corantijnrivier, diep in het binnenland van West-Suriname.",
+    meer: [
+      "De Wonotobovallen liggen in de Corantijn, bij de grens met Guyana. Het is niet één waterval: de rivier splitst zich in tientallen stromen tussen zwarte rotsen en beboste eilanden.",
+      "Boten kunnen de vallen niet over. In de buurt zijn oude rotstekeningen gevonden, van ver voor de komst van de Europeanen."
+    ],
+    dieren: ["Ara’s en papegaaien", "Toekans", "Apen", "Kaaimannen"],
+    dierenGeluk: ["Reuzenotters", "Tapir"],
     uitvoering: "partner-gids",
     soort: "meerdaags",
     duur: "3 tot 6 dagen", niveau: "", groep: "",
@@ -128,6 +172,12 @@ TWA.tours = [
     naam: "Bigi Pan",
     max: 12,
     kort: "Een uitgestrekt moerasgebied met ondiep water, bekend om zijn vele vogels. Blijf je langer dan een dag, dan slaap je in een lodge boven het water. Er zijn ook slaapkamers met bedden.",
+    meer: [
+      "Bigi Pan is sinds 1987 een beschermd beheersgebied aan de kust: ondiep water, slik en mangrove. Elk jaar komen er honderdduizenden steltlopers eten, waarvan een deel uit Noord-Amerika.",
+      "Tegen zonsondergang zoeken de rode ibissen hun slaapbomen op."
+    ],
+    dieren: ["Rode ibissen", "Steltlopers", "Reigers", "Roofvogels", "Kaaimannen"],
+    dierenGeluk: ["Flamingo’s"],
     uitvoering: "partner",
     soort: "dag-of-langer",
     duur: "Dagtrip tot 3 dagen", niveau: "", groep: "",
@@ -144,6 +194,12 @@ TWA.tours = [
     naam: "Heel Nickerie",
     max: 5,
     kort: "Een dag lang het district verkennen, van de markt tot de rijstvelden in de polders, met een korte stop bij Waterloo.",
+    meer: [
+      "Nickerie is het rijstdistrict van Suriname. Je rijdt langs polders en sluizen, loopt over de markt en ziet hoe mensen hier wonen en werken.",
+      "Op zondag is de markt meestal dicht. Kies dus liever een andere dag."
+    ],
+    dieren: ["Reigers in de rijstvelden", "Slakkenwouwen", "Doodshoofdaapjes bij Waterloo"],
+    dierenGeluk: ["Rode ibissen"],
     uitvoering: "eigen",
     soort: "dag",
     duur: "Hele dag", niveau: "", groep: "",

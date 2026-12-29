@@ -48,6 +48,7 @@
       "Periode: " + (van && tot ? van + " tot en met " + tot : van ? "vanaf " + van : tot ? "tot en met " + tot : "nog niet bekend"),
       "Aantal personen: " + velden.personen.value];
     if (l) r.push("Slaapplek: " + l.naam);
+    if (velden.gezondheid.value.trim()) r.push("Allergieën of medisch: " + velden.gezondheid.value.trim());
     if (velden.opmerkingen.value.trim()) r.push("", "Opmerkingen:", velden.opmerkingen.value.trim());
     return r.join("\n");
   }
