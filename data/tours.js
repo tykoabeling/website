@@ -2,7 +2,7 @@
    Nieuwe tour: kopieer een blok van { tot en met }, en pas het aan.
    - id           korte unieke naam, kleine letters, zonder spaties
    - uitvoering   "eigen"        = wij voeren de tour zelf uit
-                  "partner-gids" = een ander voert uit, er gaat altijd een gids mee
+                  "partner-gids" = een ander voert uit, er gaat altijd een gids van TWA mee
                   "partner"      = een ander voert uit, een gids van TWA kan mee
                   ""             = nog niet bekend, er wordt niets getoond
    - filter       ["dag"], ["meerdaags"] of allebei. [] = bij elk filter zichtbaar
@@ -17,15 +17,27 @@ TWA.tours = [
   {
     id: "maratakka",
     naam: "Maratakkarivier",
-    kort: "Varen over donker, stil water, met aan beide kanten bos. Slapen doe je in een eenvoudig kamp aan de oever.",
+    kort: "Varen over donker, stil water, met aan beide kanten bos. Blijf je langer dan een dag, dan slaap je in een eenvoudig kamp aan de oever.",
     uitvoering: "eigen",
-    filter: ["meerdaags"],
-    duur: "", niveau: "", groep: "",
+    filter: ["dag", "meerdaags"],
+    duur: "Dagtrip tot 4 dagen", niveau: "", groep: "1 tot 6 personen, grotere groepen met 2 boten",
     foto: "maratakka-1.webp",
     alt: "Kamp met zeilen en een hangmat tussen de bomen, direct aan het water van de Maratakka",
     galerij: [],
     video: "maratakka",
     hoogtepunten: ["Varen door dicht regenwoud", "Kans om brulapen te zien", "Eenvoudig kamperen aan het water"],
+    inbegrepen: [],
+    inpaklijst: ["basis", "kamp"]
+  },
+  {
+    id: "maratakka-expeditie",
+    naam: "Expeditie einde Maratakka",
+    kort: "Naar het einde van de Maratakkarivier. De route is moeilijk begaanbaar, omdat er veel omgevallen bomen in het water liggen.",
+    uitvoering: "eigen",
+    filter: ["meerdaags"],
+    duur: "Meestal 4 tot 5 dagen", niveau: "Moeilijk begaanbaar", groep: "",
+    foto: "", alt: "", galerij: [], video: "",
+    hoogtepunten: ["Varen tot het einde van de rivier", "Omgevallen bomen passeren", "Kamperen onderweg"],
     inbegrepen: [],
     inpaklijst: ["basis", "kamp"]
   },
@@ -75,8 +87,8 @@ TWA.tours = [
     naam: "Bigi Pan",
     kort: "Een uitgestrekt moerasgebied met ondiep water, bekend om zijn vele vogels.",
     uitvoering: "partner",
-    filter: [],
-    duur: "", niveau: "", groep: "",
+    filter: ["dag", "meerdaags"],
+    duur: "Dagtrip tot 3 dagen", niveau: "", groep: "",
     foto: "", alt: "", galerij: [], video: "",
     hoogtepunten: [],
     inbegrepen: [],
@@ -85,12 +97,12 @@ TWA.tours = [
   {
     id: "nickerie",
     naam: "Heel Nickerie",
-    kort: "Een hele dag op pad door het district Nickerie.",
-    uitvoering: "",
+    kort: "Een dag lang het district verkennen, van de markt tot de rijstvelden in de polders, met een korte stop bij Waterloo.",
+    uitvoering: "eigen",
     filter: ["dag"],
     duur: "Hele dag", niveau: "", groep: "",
     foto: "", alt: "", galerij: [], video: "",
-    hoogtepunten: [],
+    hoogtepunten: ["De markt", "Polders en rijstvelden", "Korte stop bij de oude plantage Waterloo"],
     inbegrepen: [],
     inpaklijst: ["basis"]
   },

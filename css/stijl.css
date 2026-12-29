@@ -128,9 +128,17 @@ ul { padding: 0; list-style: none; }
 .plaatsen li:last-child { border-bottom: 1px solid rgb(24 33 27 / .22); }
 
 /* 9. WILDLIFE */
-.dieren { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: clamp(1rem, 2vw, 1.75rem); }
+.dieren { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2.25rem clamp(1rem, 2vw, 1.75rem); }
 .dier img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--hoek); background: var(--antraciet); }
 .dier h3 { margin: 1.1rem 0 .3rem; }
+.dier h2, .dierregel h2 { font-size: var(--kop-3); }
+.dier h2 { margin: 1.1rem 0 .2rem; }
+.dierregel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: .3rem 2rem; padding: 1.35rem 0; }
+.latijn { font-style: italic; color: var(--mos); }
+.dier .merkje, .dierregel .merkje { margin: .3rem 0 0; }
+.kijken { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2rem clamp(2rem, 7vw, 7rem); }
+.kijken .punten li { font-size: 1.2rem; padding-block: .4rem; }
+.kijken .punten li::before { top: 1em; }
 .dieren-ook { margin-top: 2rem; }
 
 /* 10. AFSLUITER EN VOET */
@@ -166,7 +174,8 @@ ul { padding: 0; list-style: none; }
   .menu a { padding: .85rem 0; font-size: 1.25rem; }
   .blok { display: block; }
   .blok > * + * { margin-top: 1.5rem; }
-  .intro, .rivier, .lodges, .gids { grid-template-columns: minmax(0, 1fr); }
+  .dierregel { grid-template-columns: minmax(0, 1fr); }
+  .intro, .rivier, .lodges, .gids, .kijken { grid-template-columns: minmax(0, 1fr); }
   .intro .embleem { justify-self: start; width: 15rem; }
   .rivier-beeld { min-height: 0; aspect-ratio: 4 / 3; }
   .voet-binnen { grid-template-columns: minmax(0, 1fr); }

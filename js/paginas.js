@@ -12,7 +12,7 @@
 
   var uitvoering = {
     "eigen": { kort: "Eigen tour", lang: "Door True West Adventures" },
-    "partner-gids": { kort: "Altijd met gids", lang: "Door een andere organisatie, altijd met gids" },
+    "partner-gids": { kort: "Altijd met onze gids", lang: "Door een andere organisatie, altijd met onze gids" },
     "partner": { kort: "Onze gids kan mee", lang: "Door een andere organisatie, onze gids kan mee" }
   };
   function merkje(t) {
@@ -38,7 +38,32 @@
       '<a class="knop" href="contact.html?tour=' + encodeURIComponent(t.id) + '">Vraag deze tour aan</a></div></article>';
   }
 
+  // Een lodge of appartement op de pagina Lodges.
+  function lodgeBlok(l) {
+    var feiten = [["Plaats", l.plaats], ["Soort", l.soort], ["Slapen", l.slaapplaatsen], ["Prijs", "Op aanvraag"]].filter(function (f) { return f[1]; });
+    return '<article class="blok' + (l.foto ? "" : " zonder-beeld") + '" id="' + v(l.id) + '">' +
+      (l.foto ? '<div class="blok-beeld">' + foto("lodges", l, 1200, 900) + "</div>" : "") +
+      '<div class="blok-kop"><h2>' + v(l.naam) + "</h2><p>" + v(l.kort) + "</p></div>" +
+      '<div class="blok-tekst"><dl class="feiten">' + feiten.map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + v(f[1]) + "</dd></div>"; }).join("") + "</dl>" +
+      (l.voorzieningen.length ? "<h3>Voorzieningen</h3>" + punten(l.voorzieningen) : "") +
+      '<a class="knop" href="contact.html?verblijf=' + encodeURIComponent(l.id) + '">Vraag beschikbaarheid</a></div></article>';
+  }
+
+  // Een dier op de pagina Wildlife.
+  function dierTekst(d) {
+    return (d.latijn ? '<p class="latijn" lang="la">' + v(d.latijn) + "</p>" : "") + '<p class="gedempt">' + v(d.kort) + "</p>" +
+      (d.waar ? '<p class="merkje">Gezien bij: ' + v(d.waar) + "</p>" : "");
+  }
+
   var tonen = {
+    "lodges-alle": function () { return TWA.lodges.map(lodgeBlok).join(""); },
+    "wildlife-alle": function () {
+      return '<div class="dieren">' + TWA.wildlife.filter(metFoto).map(function (d) {
+        return '<article class="dier" id="' + v(d.id) + '">' + foto("wildlife", d, 1000, 1000) + "<h2>" + v(d.naam) + "</h2>" + dierTekst(d) + "</article>";
+      }).join("") + '</div><div class="tours-klein">' + TWA.wildlife.filter(function (d) { return !d.foto && d.kort; }).map(function (d) {
+        return '<article class="regel dierregel" id="' + v(d.id) + '"><h2>' + v(d.naam) + "</h2><div>" + dierTekst(d) + "</div></article>";
+      }).join("") + "</div>";
+    },
     "tours-alle": function () { return TWA.tours.map(tourBlok).join(""); },
     // Tours met foto krijgen een groot beeld; de andere staan er als regel onder.
     "tours-home": function () {
@@ -55,8 +80,8 @@
       }).join("") + "</ul>";
     },
     "wildlife-home": function () {
-      var rest = TWA.wildlife.filter(function (d) { return !d.foto && !d.controleren; }).map(function (d) { return d.naam.toLowerCase(); });
-      return '<div class="dieren">' + TWA.wildlife.filter(metFoto).slice(0, 3).map(function (d) {
+      var rest = TWA.wildlife.filter(function (d) { return d.kort && !d.controleren && TWA.wildlife.filter(metFoto).slice(0, 2).indexOf(d) < 0; }).map(function (d) { return d.naam.toLowerCase(); });
+      return '<div class="dieren">' + TWA.wildlife.filter(metFoto).slice(0, 2).map(function (d) {
         return '<article class="dier">' + foto("wildlife", d, 1000, 1000) + "<h3>" + v(d.naam) + "</h3><p class=\"gedempt\">" + v(d.kort) + "</p></article>";
       }).join("") + "</div>" + (rest.length > 1 ? '<p class="dieren-ook gedempt">Ook in de gids: ' + v(rest.slice(0, -1).join(", ") + " en " + rest[rest.length - 1]) + ".</p>" : "");
     }
