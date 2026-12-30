@@ -275,7 +275,7 @@ TWA.engels = {
   "Huizen tussen de bomen aan de Nickerierivier, met steigers en een boot, gezien van boven": "Houses among the trees on the Nickerie River, with docks and a boat, seen from above",
   "In hangmatten": "In hammocks",
   "Slaapkamer met twee losse bedden en airco": "Bedroom with two single beds and air conditioning",
-  "Nette keuken met magnetron": "Neat kitchen with a microwave",
+  "Nette keuken met magnetron": "Tidy kitchen with a microwave",
   "Tv": "TV",
   "Keuken": "Kitchen",
   "Douche": "Shower",
