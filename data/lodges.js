@@ -10,8 +10,10 @@
 window.TWA = window.TWA || {};
 
 TWA.lodges = [
-  { id: "post-utrecht", naam: "Lodge Lokono Shikuabana", plaats: "Voorheen Post Utrecht, tegenover Wageningen", soort: "Lodge", van: "eigen", status: "", kort: "Onze eigen lodge, in het inheemse dorp aan de Nickerierivier. Veel mensen kennen het dorp nog als Post Utrecht.", foto: "", alt: "", slaapplaatsen: "", voorzieningen: [] },
+  { id: "post-utrecht", naam: "Lodge Lokono Shikuabana", plaats: "Voorheen Post Utrecht, tegenover Wageningen", soort: "Lodge", van: "eigen", status: "", kort: "Onze eigen lodge, in het inheemse dorp aan de Nickerierivier. Veel mensen kennen het dorp nog als Post Utrecht.", foto: "post-utrecht-dorp.webp", bijschrift: "Het dorp van boven. Foto van de lodge volgt.", alt: "Huizen tussen de bomen aan de Nickerierivier, met steigers en een boot, gezien van boven", slaapplaatsen: "", voorzieningen: [] },
   { id: "wageningen", naam: "Appartement Wageningen", plaats: "Wageningen, Nickerie", soort: "Appartement", van: "partner", status: "", kort: "Een appartement met bedden en airco, op 5 minuten lopen van de Nickerierivier.", foto: "wageningen-1.webp", bijschrift: "Wageningen van boven", alt: "Wageningen van boven, met huizen tussen het groen en bos aan de horizon", galerij: [
+      { foto: "wageningen-lucht-1.webp", alt: "Wageningen van boven, met huizen achter de bomen langs de donkere rivier", bijschrift: "Wageningen aan de rivier" },
+      { foto: "wageningen-lucht-2.webp", alt: "Silo’s van de rijstfabriek en een steiger met boten aan de rivier in Wageningen", bijschrift: "De silo’s en de steiger" },
       { foto: "wageningen-muur.webp", alt: "Wit gebouwtje met de tekst I love Wageningen en een hart in de kleuren van de vlag", bijschrift: "I love Wageningen" },
       { foto: "wageningen-vlag.webp", alt: "Surinaamse vlag van dichtbij, met een huis op de achtergrond", bijschrift: "De vlag in Wageningen" }
     ], slaapplaatsen: "", voorzieningen: [] },

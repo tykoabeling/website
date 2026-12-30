@@ -47,6 +47,7 @@ TWA.tours = [
       { foto: "maratakka-2.webp", alt: "Rode brulaap op een tak boven de Maratakka", bijschrift: "Rode brulaap langs de Maratakka" },
       { foto: "maratakka-3.webp", alt: "Gids zit op de oever van de Maratakka, met de boot in het water", bijschrift: "Pauze met onze gids langs de Maratakka" },
       { foto: "maratakka-hangmat.webp", alt: "Blauw met groene hangmatten tussen de bomen, met de boot in het water ernaast", bijschrift: "Hangmatten aan de Maratakka" },
+      { foto: "maratakka-anaconda.webp", alt: "Anaconda in ondiep water tussen boomstammen, in het licht van een zaklamp", bijschrift: "Anaconda in het donker" },
       { foto: "koken-1.webp", alt: "Zwarte pan met geel gerecht op een houtvuur in het bos, vlak bij het water", bijschrift: "Koken op hout" }
     ],
     video: "maratakka",
@@ -166,12 +167,18 @@ TWA.tours = [
       "In de loop van de jaren zijn er machines weggehaald, maar een aantal staat er nog. De gids vertelt wat je ziet en hoe het vroeger werkte.",
       "Het Rijksmuseum in Amsterdam bewaart foto’s van de gebouwen van rond 1905."
     ],
-    dieren: ["Doodshoofdaapjes", "Papegaaien", "Vogels van bos en rivier"],
+    dieren: ["Doodshoofdaapjes", "Papegaaien", "Vogels van bos en rivier", "Sapakara, een grote hagedis"],
     dierenGeluk: ["Andere apensoorten"],
     uitvoering: "eigen",
     soort: "dag",
     duur: "1 dag", niveau: "", groep: "",
-    foto: "waterloo-1.webp", alt: "Doodshoofdaapje op een tak tussen de bomen bij Waterloo", galerij: [], video: "",
+    foto: "waterloo-1.webp", alt: "Doodshoofdaapje op een tak tussen de bomen bij Waterloo",
+    galerij: [
+      { foto: "waterloo-2.webp", alt: "Lange verroeste ijzeren buis op de bosgrond, bedekt met mos en bladeren", bijschrift: "Wat er van de plantage over is" },
+      { foto: "waterloo-4.webp", alt: "Hoog rond bouwwerk van geklonken ijzer, met een boom ertegenaan gegroeid", bijschrift: "Oud bouwwerk, met een boom ertegenaan" },
+      { foto: "waterloo-3.webp", alt: "Half begraven ronde rand met ribbels, begroeid met jonge palmen", bijschrift: "Het bos groeit over alles heen" },
+      { foto: "waterloo-5.webp", alt: "Oude bakstenen muur in het bos, met een grote donkere hagedis erop", bijschrift: "Sapakara op een oude muur" }
+    ], video: "",
     hoogtepunten: ["Oude machines en waterwerken", "Resten van de gebouwen", "Veel apen"],
     inbegrepen: [],
     inpaklijst: ["basis", "wandelen"]
@@ -195,6 +202,7 @@ TWA.tours = [
     duur: "3 tot 6 dagen", niveau: "", groep: "",
     foto: "wonotobo-1.webp", alt: "Wonotobovallen van boven: wit water tussen donkere rotsen en beboste eilandjes",
     galerij: [
+      { foto: "weg-apoera.webp", alt: "Witte auto op een lange, rechte zandweg door het bos, gezien van boven", bijschrift: "De weg van Nickerie naar Apoera" },
       { foto: "wonotobo-2.webp", alt: "Twee watervallen stromen in een donkere rivier bij Wonotobo, met een lichte avondlucht", bijschrift: "Watervallen bij Wonotobo" },
       { foto: "wonotobo-3.webp", alt: "De Corantijnrivier splitst zich rond beboste eilanden bij Wonotobo", bijschrift: "De rivier splitst zich tussen de eilanden" },
       { foto: "wonotobo-4.webp", alt: "Wild stromend water tussen grote donkere rotsen en bos bij Wonotobo", bijschrift: "Veel rotsen en snel water" },
