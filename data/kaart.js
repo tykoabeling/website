@@ -11,6 +11,7 @@
    - ligging            korte uitleg over de plek
    - ongeveer: true     de plek is een schatting; dat staat er dan bij
    - route              hoe je er komt, in een korte zin
+   - overstap           plek onderweg waar je overstapt, met de tekst die erbij komt
    De rode stippellijnen staan in data/kaart-lijnen.js. De startplaats is "vertrek" in data/tours.js. */
 window.TWA = window.TWA || {};
 
@@ -23,16 +24,17 @@ TWA.kaart = [
     route: "Met de boot over de Nickerierivier, langs Tapoeripa." },
   { trip: "donderskamp", label: "Donderskamp", plek: [5.3507, -56.3667], teken: "ara", ligging: "Aan de Wayomborivier, voorbij Tapoeripa.",
     route: "Met de boot langs Tapoeripa en dan de Wayombo op." },
-  { trip: "op-maat", id: "tapoeripa", naam: "Tapoeripa", vertrek: "Wageningen", foto: "tapoeripa.webp", label: "Tapoeripa", plek: [5.3753, -56.5537], teken: "ijsvogel", ligging: "Aan de Nickerierivier.",
-    route: "Met de boot over de Nickerierivier." },
+  { trip: "tapoeripa", label: "Tapoeripa", plek: [5.3753, -56.5537], teken: "ijsvogel", ligging: "Aan de Nickerierivier.",
+    route: "Ongeveer 2 tot 4 uur varen over de Nickerierivier." },
   { trip: "waterloo", label: "Waterloo", plek: [5.935, -56.9626], teken: "aap", ligging: "Aan de Nickerierivier, vlak bij Nieuw Nickerie.",
     route: "Over de weg langs de Nickerierivier. Het is vlakbij." },
   { trip: "nickerie", label: "Heel Nickerie", plek: [5.9467, -56.9922], teken: "reiger", ligging: "Je begint op de markt van Nieuw Nickerie en rijdt daarna de polders in.",
-    route: "Een rondje over de weg, langs Waterloo en door de polders." },
+    route: "Een rondleiding langs alles wat er in Nickerie te zien is. De lijn is een voorbeeld van de route." },
   { trip: "bigi-pan", label: "Bigi Pan", plek: [5.9573, -56.8627], teken: "ibis", ligging: "Tussen Nieuw Nickerie en de zee, ten oosten van de stad.",
     route: "Over de weg naar het Jamaerkanaal en dan met de boot verder." },
   { trip: "wonotobo", label: "Wonotobo", plek: [4.37, -57.95], teken: "toekan", ligging: "In de Corantijnrivier, op de grens met Guyana.",
-    route: "Met de boot de Corantijn op, langs Apoera." },
+    route: "Naar Apoera ga je met de auto of de boot. Daar pak je de boot naar Wonotobo.",
+    overstap: { tekst: "Apoera: boot naar Wonotobo", plek: [5.1824, -57.1638] } },
   { verblijf: "post-utrecht", label: "Lokono Shikuabana", plek: [5.7655, -56.681], teken: "hut", ligging: "Aan de Nickerierivier, tegenover Wageningen." },
   { verblijf: "apoera", label: "Lodge Apoera", plek: [5.1824, -57.1638], teken: "hut", ligging: "In het dorp Apoera, aan de Corantijnrivier." },
   { verblijf: "wageningen", label: "Wageningen", plek: [5.7711, -56.6877], teken: "huis", ligging: "In Wageningen, op 5 minuten lopen van de rivier." },

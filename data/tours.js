@@ -105,6 +105,23 @@ TWA.tours = [
     inpaklijst: ["basis", "kamp"]
   },
   {
+    id: "tapoeripa",
+    vertrek: "Wageningen",
+    naam: "Tapoeripa",
+    max: 0,
+    kort: "Met de boot over de Nickerierivier naar Tapoeripa. Je blijft 1 tot 3 nachten.",
+    meer: [
+      "Vanaf Wageningen is het ongeveer 2 tot 4 uur varen. Tapoeripa ligt op de route naar Stondansi en Donderskamp."
+    ],
+    uitvoering: "",
+    soort: "meerdaags",
+    duur: "2 tot 4 dagen", niveau: "", groep: "",
+    foto: "tapoeripa.webp", alt: "Bord met de tekst Welkom in Tapoeripa", galerij: [], video: "",
+    hoogtepunten: [],
+    inbegrepen: [],
+    inpaklijst: ["basis"]
+  },
+  {
     id: "donderskamp",
     vertrek: "Wageningen",
     naam: "Donderskamp",
@@ -157,6 +174,7 @@ TWA.tours = [
     max: 6,
     kort: "Watervallen in de Corantijnrivier, diep in het binnenland van West-Suriname.",
     meer: [
+      "Eerst reis je van Nieuw Nickerie naar Apoera. Dat kan met de auto of met de boot. In Apoera stap je op de boot naar Wonotobo.",
       "De Wonotobovallen liggen in de Corantijn, bij de grens met Guyana. Het is niet één waterval: de rivier splitst zich in tientallen stromen tussen zwarte rotsen en beboste eilanden.",
       "Met een boot kom je de vallen niet over. In de buurt zijn oude rotstekeningen gevonden, van ver voor de komst van de Europeanen."
     ],
@@ -202,7 +220,7 @@ TWA.tours = [
     vertrek: "Nieuw Nickerie",
     naam: "Heel Nickerie",
     max: 5,
-    kort: "Een dag lang het district verkennen, van de markt tot de rijstvelden in de polders, met een korte stop bij Waterloo.",
+    kort: "Een rondleiding langs alles wat er in Nickerie te zien is, van de markt tot de rijstvelden in de polders, met een korte stop bij Waterloo.",
     meer: [
       "Nickerie is het rijstdistrict van Suriname. Je rijdt langs polders en sluizen, loopt over de markt en ziet hoe mensen hier wonen en werken.",
       "Op zondag is de markt meestal dicht. Kies dus liever een andere dag."
@@ -221,7 +239,7 @@ TWA.tours = [
     id: "op-maat",
     naam: "Trip op maat",
     max: 0,
-    kort: "Vertel ons wat je wilt zien en hoeveel tijd je hebt. Dan maken we samen een route. Alleen een bezoek aan Tapoeripa kan bijvoorbeeld ook.",
+    kort: "Vertel ons wat je wilt zien en hoeveel tijd je hebt. Dan maken we samen een route.",
     uitvoering: "",
     soort: "op-maat",
     duur: "In overleg", niveau: "", groep: "",
