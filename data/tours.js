@@ -57,7 +57,7 @@ TWA.tours = [
     vertrek: "Wageningen",
     naam: "Expeditie einde Maratakka",
     max: 4,
-    kort: "Tot aan het einde van de Maratakkarivier. Dit is het zwaarste adventure dat we varen.",
+    kort: "Tot aan het einde van de Maratakkarivier. De route is moeilijk begaanbaar.",
     meer: [
       "Hoe verder je de rivier op gaat, hoe smaller hij wordt. Hij kronkelt door moeras, palmen en hoog bos. Hier komen maar weinig mensen.",
       "Omgevallen bomen versperren soms de weg. Dan moet de boot eromheen, eroverheen of eronderdoor. Reken erop dat je nat wordt, meehelpt en eenvoudig slaapt."
@@ -178,7 +178,7 @@ TWA.tours = [
     vertrek: "Nieuw Nickerie",
     naam: "Wonotobovallen",
     max: 6,
-    kort: "Watervallen in de Corantijnrivier, diep in het binnenland van West-Suriname.",
+    kort: "Watervallen in de Corantijnrivier, diep in het binnenland van West-Suriname. Dit is ons zwaarste adventure.",
     meer: [
       "Eerst reis je van Nieuw Nickerie naar Apoera. Dat kan met de auto of met de boot. In Apoera stap je op de boot naar Wonotobo.",
       "Het is niet één waterval. Bij de grens met Guyana splitst de rivier zich in tientallen stromen, tussen zwarte rotsen en beboste eilanden. Met een boot kom je er niet overheen.",
