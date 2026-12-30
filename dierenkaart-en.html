@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wildlife checklist for West Suriname | True West Adventures</title>
+  <meta name="description" content="Tick off the animals you see in West Suriname, from giant otter to scarlet ibis. Works on your phone, even without internet.">
+  <link rel="canonical" href="https://truewestadventures.nl/dierenkaart-en.html">
+  <link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/dierenkaart.html">
+  <link rel="alternate" hreflang="en" href="https://truewestadventures.nl/dierenkaart-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://truewestadventures.nl/dierenkaart.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="True West Adventures">
+  <meta property="og:title" content="Wildlife checklist for West Suriname">
+  <meta property="og:description" content="Tick off the animals you see in West Suriname, from giant otter to scarlet ibis. Works on your phone, even without internet.">
+  <meta property="og:url" content="https://truewestadventures.nl/dierenkaart-en.html">
+  <meta property="og:image" content="https://truewestadventures.nl/assets/img/delen.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#101a14">
+  <link rel="icon" href="./assets/logo/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/logo/apple-touch-icon.png">
+  <link rel="preload" href="./assets/fonts/bitter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/variabelen.css">
+  <link rel="stylesheet" href="./css/stijl.css">
+</head>
+<body>
+  <a class="sla-over" href="#inhoud">Skip to content</a>
+  <header class="kop" data-kop></header>
+
+  <main id="inhoud">
+    <section class="paginakop paginakop-laag">
+      <div class="binnen">
+        <h1>Wildlife checklist</h1>
+        <p>Spotted an animal? Tap it to give it color and a stamp.</p>
+      </div>
+    </section>
+
+    <section class="dierenkaart">
+      <div class="binnen">
+        <div class="voortgang">
+          <p role="status"><strong id="titel"></strong> <span id="teller"></span></p>
+          <div class="rivierbaan" aria-hidden="true"><div class="rivierwater" id="water"></div><img id="zwemmer" src="./assets/img/kaart/otter.svg" width="48" height="48" alt=""></div>
+        </div>
+        <p class="melding-kaart" id="niet-bewaard" hidden>Your browser cannot save your ticks here. If you close this page, they will be gone.</p>
+        <div class="vinkkaart">
+          <div class="vinkkaart-kop">
+            <div><label for="van-wie">This checklist belongs to</label><input id="van-wie" type="text" maxlength="30" autocomplete="off" placeholder="Your name"></div>
+            <div><label for="dierenfilter">Which adventure are you on?</label><select id="dierenfilter"><option value="">All adventures</option></select></div>
+          </div>
+          <div id="dierenvakken"></div>
+          <div class="slangenrand" aria-hidden="true"></div>
+        </div>
+        <div class="alles-gezien" id="alles-gezien" hidden>
+          <h2>You saw them all!</h2>
+          <p>Hardly anyone manages that. Let us know, we would love to hear your story.</p>
+        </div>
+        <div class="knoppen dierenknoppen">
+          <button class="knop" type="button" id="deel">Share my checklist</button>
+          <button class="knop knop-rand" type="button" id="wis" hidden>Start again</button>
+        </div>
+        <p class="hulp">Your name and your ticks stay on your own phone. <span id="offline" hidden>This page is now saved on your phone and also works without internet.</span></p>
+        <h2 class="tips-kop">How to find them</h2>
+        <div class="tips" id="tips"></div>
+        <p class="hulp">You will often come across most of these animals on our adventures, but we can never promise wild animals. Keep your distance, do not touch them and do not feed them.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="slangenrand" aria-hidden="true"></div>
+  <footer class="voet" data-voet></footer>
+  <noscript><p class="sectie">Zet JavaScript aan om de volledige inhoud te zien.</p></noscript>
+
+  <script src="./data/site.js" defer></script>
+  <script src="./data/tours.js" defer></script>
+  <script src="./data/kaart.js" defer></script>
+  <script src="./data/dierenkaart.js" defer></script>
+  <script src="./data/engels.js" defer></script>
+  <script src="./js/onderdelen.js" defer></script>
+  <script src="./js/dierenkaart.js" defer></script>
+  <script src="./js/scrollvlag.js" defer></script>
+</body>
+</html>

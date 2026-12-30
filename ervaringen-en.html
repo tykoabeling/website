@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guest reviews | True West Adventures</title>
+  <meta name="description" content="Read what guests thought of their adventure or stay in West Suriname, or share your own experience with True West Adventures.">
+  <link rel="canonical" href="https://truewestadventures.nl/ervaringen-en.html">
+  <link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/ervaringen.html">
+  <link rel="alternate" hreflang="en" href="https://truewestadventures.nl/ervaringen-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://truewestadventures.nl/ervaringen.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="True West Adventures">
+  <meta property="og:title" content="Guest reviews">
+  <meta property="og:description" content="Read what guests thought of their adventure or stay in West Suriname, or share your own experience with True West Adventures.">
+  <meta property="og:url" content="https://truewestadventures.nl/ervaringen-en.html">
+  <meta property="og:image" content="https://truewestadventures.nl/assets/img/delen.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#101a14">
+  <link rel="icon" href="./assets/logo/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/logo/apple-touch-icon.png">
+  <link rel="preload" href="./assets/fonts/bitter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/variabelen.css">
+  <link rel="stylesheet" href="./css/stijl.css">
+</head>
+<body>
+  <a class="sla-over" href="#inhoud">Skip to content</a>
+  <header class="kop" data-kop></header>
+
+  <main id="inhoud">
+    <section class="paginakop">
+      <div class="binnen">
+        <h1>Guest reviews</h1>
+        <p>What did others think of their adventure or stay? And how was it for you?</p>
+      </div>
+    </section>
+
+    <section class="sectie licht">
+      <div class="binnen">
+        <div data-toon="ervaringen-alle"></div>
+      </div>
+    </section>
+
+    <section class="sectie licht ervaring-vak" id="deel">
+      <div class="binnen contact">
+        <form class="formulier" id="aanvraag" data-soort="ervaring">
+          <h2>Share your experience</h2>
+          <div class="veld">
+            <label for="naam">Your first name</label>
+            <input id="naam" name="naam" type="text" autocomplete="given-name" maxlength="40" required>
+          </div>
+          <div class="veld">
+            <label for="bezocht">What did you do?</label>
+            <select id="bezocht" name="bezocht" required>
+              <option value="">Make a choice</option>
+            </select>
+          </div>
+          <div class="veld">
+            <label for="wanneer">When was that?</label>
+            <input id="wanneer" name="wanneer" type="text" maxlength="40" autocomplete="off" placeholder="For example March 2027" required>
+          </div>
+          <div class="veld">
+            <label for="sterren">How many stars would you give?</label>
+            <select id="sterren" name="sterren" required>
+              <option value="">Make a choice</option>
+              <option value="5">5, very good</option>
+              <option value="4">4, good</option>
+              <option value="3">3, okay</option>
+              <option value="2">2, not great</option>
+              <option value="1">1, poor</option>
+            </select>
+          </div>
+          <div class="veld">
+            <label for="reactie">How was it?</label>
+            <textarea id="reactie" name="reactie" rows="6" maxlength="800" required></textarea>
+          </div>
+          <label class="vink"><input type="checkbox" name="toestemming" required> <span>You may publish my first name and review on this website.</span></label>
+          <div class="knoppen">
+            <button class="knop" type="submit" value="whatsapp">Continue in WhatsApp</button>
+            <button class="knop knop-tweede" type="submit" value="email">Continue by email</button>
+          </div>
+          <p class="hulp">Your message will be ready for you. You check it and send it yourself. This website does not store your details. <a href="privacy-en.html">Read how we handle your details</a>.</p>
+          <p class="melding" id="melding" role="status" hidden></p>
+        </form>
+
+        <div class="direct">
+          <h2>How it works</h2>
+          <ul class="punten"><li>Your review goes to our team first, so it does not appear on the site right away.</li><li>We check that you really joined us or stayed with us.</li><li>We publish critical reviews too, but no insults or advertising.</li><li>We do not change your words.</li><li>Want your review removed later? Send us a message.</li></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="slangenrand" aria-hidden="true"></div>
+  <footer class="voet" data-voet></footer>
+
+  <script src="./data/site.js" defer></script>
+  <script src="./data/tours.js" defer></script>
+  <script src="./data/lodges.js" defer></script>
+  <script src="./data/ervaringen.js" defer></script>
+  <script src="./data/engels.js" defer></script>
+  <script src="./js/onderdelen.js" defer></script>
+  <script src="./js/paginas.js" defer></script>
+  <script src="./js/aanvraag.js" defer></script>
+  <script src="./js/scrollvlag.js" defer></script>
+</body>
+</html>

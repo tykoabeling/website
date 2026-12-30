@@ -1,4 +1,4 @@
-/* Zorgt dat dierenkaart.html ook zonder internet werkt. Geldt alleen voor die pagina.
+/* Zorgt dat dierenkaart.html en dierenkaart-en.html ook zonder internet werkt. Geldt alleen voor die pagina’s.
    Met internet haalt de telefoon altijd de nieuwste versie op. */
 self.addEventListener("install", function () { self.skipWaiting(); });
 self.addEventListener("fetch", function (e) {

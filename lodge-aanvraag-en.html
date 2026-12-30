@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rent a lodge or apartment | True West Adventures</title>
+  <meta name="description" content="Request a lodge or apartment in West Suriname: choose your place, your nights and the number of people.">
+  <link rel="canonical" href="https://truewestadventures.nl/lodge-aanvraag-en.html">
+  <link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/lodge-aanvraag.html">
+  <link rel="alternate" hreflang="en" href="https://truewestadventures.nl/lodge-aanvraag-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://truewestadventures.nl/lodge-aanvraag.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="True West Adventures">
+  <meta property="og:title" content="Rent a lodge or apartment">
+  <meta property="og:description" content="Request a lodge or apartment in West Suriname: choose your place, your nights and the number of people.">
+  <meta property="og:url" content="https://truewestadventures.nl/lodge-aanvraag-en.html">
+  <meta property="og:image" content="https://truewestadventures.nl/assets/img/delen.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#101a14">
+  <link rel="icon" href="./assets/logo/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/logo/apple-touch-icon.png">
+  <link rel="preload" href="./assets/fonts/bitter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/variabelen.css">
+  <link rel="stylesheet" href="./css/stijl.css">
+</head>
+<body>
+  <a class="sla-over" href="#inhoud">Skip to content</a>
+  <header class="kop" data-kop></header>
+
+  <main id="inhoud">
+    <section class="paginakop">
+      <div class="binnen">
+        <h1>Rent a lodge or apartment</h1>
+        <p>Your request is free of obligation. We will let you know if the place is available and what it costs. No deposit is needed.</p>
+      </div>
+    </section>
+
+    <section class="sectie licht">
+      <div class="binnen contact">
+        <form class="formulier" id="aanvraag" data-soort="verblijf">
+          <h2>Where and when</h2>
+          <div class="veld">
+            <label for="verblijf">Which lodge or apartment?</label>
+            <select id="verblijf" name="verblijf" required>
+              <option value="">Make a choice</option>
+            </select>
+          </div>
+          <div class="gekozen" id="gekozen" hidden></div>
+          <fieldset class="veld datums">
+            <legend>Which nights?</legend>
+            <div>
+              <label for="van">Arrival</label>
+              <input id="van" name="van" type="date" required>
+            </div>
+            <div>
+              <label for="tot">Departure</label>
+              <input id="tot" name="tot" type="date" required>
+            </div>
+            <p class="hulp" id="nachten" role="status"></p>
+          </fieldset>
+          <label class="vink"><input type="checkbox" name="flexibel"> My dates are a little flexible</label>
+
+          <h2>Who is coming</h2>
+          <div class="veld datums">
+            <div>
+              <label for="volwassenen">Adults</label>
+              <input id="volwassenen" name="volwassenen" type="number" inputmode="numeric" min="1" max="99" required>
+            </div>
+            <div>
+              <label for="kinderen">Children</label>
+              <input id="kinderen" name="kinderen" type="number" inputmode="numeric" min="0" max="99" value="0">
+            </div>
+            <p class="hulp" id="slaaphulp" role="status"></p>
+          </div>
+          <div class="veld" id="leeftijdvak" hidden>
+            <label for="leeftijden">How old are the children?</label>
+            <input id="leeftijden" name="leeftijden" type="text" maxlength="80" autocomplete="off" placeholder="For example 4 and 9 years">
+          </div>
+          <div class="veld" id="beddenvak">
+            <label for="bedden">Which beds do you need? <span>(optional)</span></label>
+            <input id="bedden" name="bedden" type="text" maxlength="160" autocomplete="off" placeholder="For example 1 double bed and 2 single beds">
+          </div>
+          <div class="veld" id="hangmatvak" hidden>
+            <label for="hangmat">You sleep in a hammock here. Will you bring your own?</label>
+            <select id="hangmat" name="hangmat">
+              <option>I don't know yet</option>
+              <option>Yes, for everyone</option>
+              <option>No, we need hammocks</option>
+            </select>
+          </div>
+          <div class="veld">
+            <label for="delen">Would you like the place to yourselves?</label>
+            <select id="delen" name="delen">
+              <option>I don't mind</option>
+              <option>Yes, preferably just our group</option>
+              <option>Other guests are fine</option>
+            </select>
+          </div>
+
+          <div class="veld">
+            <label for="huisdier">Are you bringing a pet? <span>(optional)</span></label>
+            <input id="huisdier" name="huisdier" type="text" maxlength="80" autocomplete="off" placeholder="For example 1 small dog" aria-describedby="huisdierhulp">
+            <p class="hulp" id="huisdierhulp">Pets are welcome if agreed in advance.</p>
+          </div>
+
+          <h2>Your arrival</h2>
+          <div class="veld">
+            <label for="tijd">What time will you arrive, roughly?</label>
+            <select id="tijd" name="tijd" aria-describedby="tijdhulp">
+              <option>I don't know yet</option>
+              <option>In the morning</option>
+              <option>In the afternoon</option>
+              <option>In the evening</option>
+            </select>
+            <p class="hulp" id="tijdhulp">We will agree on arrival and departure times together.</p>
+          </div>
+          <div class="veld">
+            <label for="vervoer">How will you get there?</label>
+            <select id="vervoer" name="vervoer">
+              <option>I don't know yet, please advise me</option>
+              <option>With my own or a rental car</option>
+              <option>By taxi or bus</option>
+              <option>By boat</option>
+              <option>Please arrange transport for me</option>
+              <option>Send me the number of a taxi</option>
+            </select>
+          </div>
+          <fieldset class="veld">
+            <legend>Would you like to know more about any of these? <span>(optional)</span></legend>
+            <label class="vink"><input type="checkbox" name="info" value="Cooking for yourself"> Cooking for yourself</label>
+            <label class="vink"><input type="checkbox" name="info" value="Bed linen and towels"> Bed linen and towels</label>
+            <label class="vink"><input type="checkbox" name="info" value="Transport"> Transport</label>
+            <label class="vink"><input type="checkbox" name="info" value="Adding an adventure"> Adding an adventure</label>
+            <p class="hulp">You only rent the place to stay. Transport, food, drinks and adventures are not included.</p>
+          </fieldset>
+
+          <h2>Your details</h2>
+          <div class="veld">
+            <label for="naam">Your name</label>
+            <input id="naam" name="naam" type="text" autocomplete="name" required>
+          </div>
+          <div class="veld">
+            <label for="telefoon">Phone number <span>(optional)</span></label>
+            <input id="telefoon" name="telefoon" type="tel" autocomplete="tel" maxlength="30">
+            <p class="hulp">Useful if you send an email, or if you have a different number on the day you arrive.</p>
+          </div>
+          <div class="veld">
+            <label for="opmerkingen">Comments <span>(optional)</span></label>
+            <textarea id="opmerkingen" name="opmerkingen" rows="4" maxlength="1200" aria-describedby="opmerkinghulp"></textarea>
+            <p class="hulp" id="opmerkinghulp">For example a wish or a question about your stay.</p>
+          </div>
+          <div class="knoppen">
+            <button class="knop" type="submit" value="whatsapp">Continue in WhatsApp</button>
+            <button class="knop knop-tweede" type="submit" value="email">Continue by email</button>
+          </div>
+          <p class="hulp">Your message will be ready for you. You check it and send it yourself. This website does not store your details. <a href="privacy-en.html">Read how we handle your details</a>. If you book, our <a href="voorwaarden-en.html">booking terms</a> apply.</p>
+          <p class="melding" id="melding" role="status" hidden></p>
+        </form>
+
+        <div class="direct">
+          <h2>Prefer to contact us directly?</h2>
+          <dl class="feiten" data-contactgegevens></dl>
+          <p class="ander-formulier">Looking for adventure? <a href="contact-en.html">Request an adventure</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="slangenrand" aria-hidden="true"></div>
+  <footer class="voet" data-voet></footer>
+
+  <script src="./data/site.js" defer></script>
+  <script src="./data/lodges.js" defer></script>
+  <script src="./data/prijzen.js" defer></script>
+  <script src="./data/engels.js" defer></script>
+  <script src="./js/onderdelen.js" defer></script>
+  <script src="./js/aanvraag.js" defer></script>
+  <script src="./js/scrollvlag.js" defer></script>
+</body>
+</html>

@@ -1,17 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://truewestadventures.nl/</loc></url>
-  <url><loc>https://truewestadventures.nl/adventures.html</loc></url>
-  <url><loc>https://truewestadventures.nl/lodges.html</loc></url>
-  <url><loc>https://truewestadventures.nl/kaart.html</loc></url>
-  <url><loc>https://truewestadventures.nl/wildlife.html</loc></url>
-  <url><loc>https://truewestadventures.nl/dierenkaart.html</loc></url>
-  <url><loc>https://truewestadventures.nl/veiligheid.html</loc></url>
-  <url><loc>https://truewestadventures.nl/lodge-aanvraag.html</loc></url>
-  <url><loc>https://truewestadventures.nl/contact.html</loc></url>
-  <url><loc>https://truewestadventures.nl/privacy.html</loc></url>
-  <url><loc>https://truewestadventures.nl/maratakka.html</loc></url>
-  <url><loc>https://truewestadventures.nl/over-ons.html</loc></url>
-  <url><loc>https://truewestadventures.nl/ervaringen.html</loc></url>
-  <url><loc>https://truewestadventures.nl/voorwaarden.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://truewestadventures.nl/</loc><xhtml:link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/"/><xhtml:link rel="alternate" hreflang="en" href="https://truewestadventures.nl/index-en.html"/></url>
+  <url><loc>https://truewestadventures.nl/index-en.html</loc><xhtml:link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/"/><xhtml:link rel="alternate" hreflang="en" href="https://truewestadventures.nl/index-en.html"/></url>
+  <url><loc>https://truewestadventures.nl/maratakka.html</loc><xhtml:link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/maratakka.html"/><xhtml:link rel="alternate" hreflang="en" href="https://truewestadventures.nl/maratakka-en.html"/></url>
+  <url><loc>https://truewestadventures.nl/maratakka-en.html</loc><xhtml:link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/maratakka.html"/><xhtml:link rel="alternate" hreflang="en" href="https://truewestadventures.nl/maratakka-en.html"/></url>
+  <url><loc>https://truewestadventures.nl/adventures.html</loc><xhtml:link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/adventures.html"/><xhtml:link rel="alternate" hreflang="en" href="https://truewestadventures.nl/adventures-en.html"/></url>
+  <url><loc>https://truewestadventures.nl/adventures-en.html</loc><xhtml:link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/adventures.html"/><xhtml:link rel="alternate" hreflang="en" href="https://truewestadventures.nl/adventures-en.html"/></url>
+  <url><loc>https://truewestadventures.nl/lodges.html</loc><xhtml:link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/lodges.html"/><xhtml:link rel="alternate" hreflang="en" href="https://truewestadventures.nl/lodges-en.html"/></url>
+  <url><loc>https://truewestadventures.nl/lodges-en.html</loc><xhtml:link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/lodges.html"/><xhtml:link rel="alternate" hreflang="en" href="https://truewestadventures.nl/lodges-en.html"/></url>
+  <url><loc>https://truewestadventures.nl/contact.html</loc><xhtml:link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/contact.html"/><xhtml:link rel="alternate" hreflang="en" href="https://truewestadventures.nl/contact-en.html"/></url>
+  <url><loc>https://truewestadventures.nl/contact-en.html</loc><xhtml:link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/contact.html"/><xhtml:link rel="alternate" hreflang="en" href="https://truewestadventures.nl/contact-en.html"/></url>
+  <url><loc>https://truewestadventures.nl/dierenkaart.html</loc><xhtml:link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/dierenkaart.html"/><xhtml:link rel="alternate" hreflang="en" href="https://truewestadventures.nl/dierenkaart-en.html"/></url>
+  <url><loc>https://truewestadventures.nl/dierenkaart-en.html</loc><xhtml:link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/dierenkaart.html"/><xhtml:link rel="alternate" hreflang="en" href="https://truewestadventures.nl/dierenkaart-en.html"/></url>
+  <url><loc>https://truewestadventures.nl/ervaringen.html</loc><xhtml:link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/ervaringen.html"/><xhtml:link rel="alternate" hreflang="en" href="https://truewestadventures.nl/ervaringen-en.html"/></url>
+  <url><loc>https://truewestadventures.nl/ervaringen-en.html</loc><xhtml:link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/ervaringen.html"/><xhtml:link rel="alternate" hreflang="en" href="https://truewestadventures.nl/ervaringen-en.html"/></url>
+  <url><loc>https://truewestadventures.nl/kaart.html</loc><xhtml:link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/kaart.html"/><xhtml:link rel="alternate" hreflang="en" href="https://truewestadventures.nl/kaart-en.html"/></url>
+  <url><loc>https://truewestadventures.nl/kaart-en.html</loc><xhtml:link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/kaart.html"/><xhtml:link rel="alternate" hreflang="en" href="https://truewestadventures.nl/kaart-en.html"/></url>
+  <url><loc>https://truewestadventures.nl/lodge-aanvraag.html</loc><xhtml:link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/lodge-aanvraag.html"/><xhtml:link rel="alternate" hreflang="en" href="https://truewestadventures.nl/lodge-aanvraag-en.html"/></url>
+  <url><loc>https://truewestadventures.nl/lodge-aanvraag-en.html</loc><xhtml:link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/lodge-aanvraag.html"/><xhtml:link rel="alternate" hreflang="en" href="https://truewestadventures.nl/lodge-aanvraag-en.html"/></url>
+  <url><loc>https://truewestadventures.nl/over-ons.html</loc><xhtml:link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/over-ons.html"/><xhtml:link rel="alternate" hreflang="en" href="https://truewestadventures.nl/over-ons-en.html"/></url>
+  <url><loc>https://truewestadventures.nl/over-ons-en.html</loc><xhtml:link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/over-ons.html"/><xhtml:link rel="alternate" hreflang="en" href="https://truewestadventures.nl/over-ons-en.html"/></url>
+  <url><loc>https://truewestadventures.nl/privacy.html</loc><xhtml:link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/privacy.html"/><xhtml:link rel="alternate" hreflang="en" href="https://truewestadventures.nl/privacy-en.html"/></url>
+  <url><loc>https://truewestadventures.nl/privacy-en.html</loc><xhtml:link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/privacy.html"/><xhtml:link rel="alternate" hreflang="en" href="https://truewestadventures.nl/privacy-en.html"/></url>
+  <url><loc>https://truewestadventures.nl/veiligheid.html</loc><xhtml:link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/veiligheid.html"/><xhtml:link rel="alternate" hreflang="en" href="https://truewestadventures.nl/veiligheid-en.html"/></url>
+  <url><loc>https://truewestadventures.nl/veiligheid-en.html</loc><xhtml:link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/veiligheid.html"/><xhtml:link rel="alternate" hreflang="en" href="https://truewestadventures.nl/veiligheid-en.html"/></url>
+  <url><loc>https://truewestadventures.nl/voorwaarden.html</loc><xhtml:link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/voorwaarden.html"/><xhtml:link rel="alternate" hreflang="en" href="https://truewestadventures.nl/voorwaarden-en.html"/></url>
+  <url><loc>https://truewestadventures.nl/voorwaarden-en.html</loc><xhtml:link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/voorwaarden.html"/><xhtml:link rel="alternate" hreflang="en" href="https://truewestadventures.nl/voorwaarden-en.html"/></url>
+  <url><loc>https://truewestadventures.nl/wildlife.html</loc><xhtml:link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/wildlife.html"/><xhtml:link rel="alternate" hreflang="en" href="https://truewestadventures.nl/wildlife-en.html"/></url>
+  <url><loc>https://truewestadventures.nl/wildlife-en.html</loc><xhtml:link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/wildlife.html"/><xhtml:link rel="alternate" hreflang="en" href="https://truewestadventures.nl/wildlife-en.html"/></url>
 </urlset>

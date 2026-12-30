@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Map of West Suriname | True West Adventures</title>
+  <meta name="description" content="Map of Suriname with all adventures, lodges and apartments of True West Adventures. Zoom in and see exactly where you are going.">
+  <link rel="canonical" href="https://truewestadventures.nl/kaart-en.html">
+  <link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/kaart.html">
+  <link rel="alternate" hreflang="en" href="https://truewestadventures.nl/kaart-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://truewestadventures.nl/kaart.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="True West Adventures">
+  <meta property="og:title" content="Map of West Suriname">
+  <meta property="og:description" content="Map of Suriname with all adventures, lodges and apartments of True West Adventures. Zoom in and see exactly where you are going.">
+  <meta property="og:url" content="https://truewestadventures.nl/kaart-en.html">
+  <meta property="og:image" content="https://truewestadventures.nl/assets/img/delen.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#101a14">
+  <link rel="icon" href="./assets/logo/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/logo/apple-touch-icon.png">
+  <link rel="preload" href="./assets/fonts/bitter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/variabelen.css">
+  <link rel="stylesheet" href="./css/stijl.css">
+</head>
+<body>
+  <a class="sla-over" href="#inhoud">Skip to content</a>
+  <header class="kop" data-kop></header>
+
+  <main id="inhoud">
+    <section class="paginakop paginakop-laag">
+      <div class="binnen">
+        <h1>Where are you going?</h1>
+        <p>Choose your adventure and follow the red dotted line from the starting point to your destination.</p>
+      </div>
+    </section>
+
+    <section class="kaartvak">
+      <div class="binnen">
+        <div class="routekeuze" id="routekeuze"></div>
+        <div class="kaart" id="kaart">
+          <canvas aria-hidden="true"></canvas>
+          <div class="kaart-plekken" role="group" tabindex="0" aria-label="Map of Suriname. Move with the arrow keys and zoom with plus and minus. All places are also in the list below."></div>
+          <div class="kaart-zoom"><button type="button" id="inzoomen" aria-label="Zoom in">+</button><button type="button" id="uitzoomen" aria-label="Zoom out">−</button></div>
+          <div class="kaartje" id="kaartje" tabindex="-1" role="region" aria-label="About the selected place" hidden></div>
+        </div>
+        <div class="kaart-balk">
+          <div class="kaart-filter" id="kaartfilter" role="group" aria-label="What would you like to see on the map?"></div>
+          <div class="kaart-beeld"><button type="button" id="west-suriname">West Suriname</button><button type="button" id="heel-suriname">All of Suriname</button></div>
+        </div>
+        <p class="hulp">Move with one finger and zoom with two, or use + and −. Map data: © <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer" target="_blank">OpenStreetMap</a>, <a href="https://overturemaps.org" rel="noopener noreferrer" target="_blank">Overture Maps</a> and Natural Earth. Striped: area where Suriname and a neighboring country disagree about the border.</p>
+        <div class="kaartlijst" id="kaartlijst"></div>
+      </div>
+    </section>
+
+    <section class="sectie groen afsluiter">
+      <div class="binnen">
+        <h2>Know where you want to go?</h2>
+        <p class="gedempt">Tell us what you have chosen and when you are coming. You will get a proposal with a price.</p>
+        <div class="knoppen"><a class="knop" href="contact-en.html">Send a request</a></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="slangenrand" aria-hidden="true"></div>
+  <footer class="voet" data-voet></footer>
+  <noscript><p class="sectie">Zet JavaScript aan om de volledige inhoud te zien.</p></noscript>
+
+  <script src="./data/site.js" defer></script>
+  <script src="./data/tours.js" defer></script>
+  <script src="./data/lodges.js" defer></script>
+  <script src="./data/kaart.js" defer></script>
+  <script src="./data/dierenkaart.js" defer></script>
+  <script src="./data/kaart-lijnen.js" defer></script>
+  <script src="./data/engels.js" defer></script>
+  <script src="./js/onderdelen.js" defer></script>
+  <script src="./js/kaart.js" defer></script>
+  <script src="./js/scrollvlag.js" defer></script>
+</body>
+</html>

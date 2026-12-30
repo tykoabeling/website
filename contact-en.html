@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact and requests | True West Adventures</title>
+  <meta name="description" content="Request an adventure in West Suriname by WhatsApp or email, or call True West Adventures.">
+  <link rel="canonical" href="https://truewestadventures.nl/contact-en.html">
+  <link rel="alternate" hreflang="nl" href="https://truewestadventures.nl/contact.html">
+  <link rel="alternate" hreflang="en" href="https://truewestadventures.nl/contact-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://truewestadventures.nl/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="True West Adventures">
+  <meta property="og:title" content="Contact and requests">
+  <meta property="og:description" content="Request an adventure in West Suriname by WhatsApp or email, or call True West Adventures.">
+  <meta property="og:url" content="https://truewestadventures.nl/contact-en.html">
+  <meta property="og:image" content="https://truewestadventures.nl/assets/img/delen.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#101a14">
+  <link rel="icon" href="./assets/logo/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/logo/apple-touch-icon.png">
+  <link rel="preload" href="./assets/fonts/bitter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/variabelen.css">
+  <link rel="stylesheet" href="./css/stijl.css">
+</head>
+<body>
+  <a class="sla-over" href="#inhoud">Skip to content</a>
+  <header class="kop" data-kop></header>
+
+  <main id="inhoud">
+    <section class="paginakop">
+      <div class="binnen">
+        <h1>When would you like to go?</h1>
+        <p>Fill in what you already know. Your request is free of obligation, and you will get a proposal with a price. If you then book, we ask for a small deposit.</p>
+      </div>
+    </section>
+
+    <section class="sectie licht">
+      <div class="binnen contact">
+        <form class="formulier" id="aanvraag" data-soort="adventure">
+          <div class="veld">
+            <label for="naam">Your name</label>
+            <input id="naam" name="naam" type="text" autocomplete="name" required>
+          </div>
+          <div class="veld">
+            <label for="tour">Which adventure?</label>
+            <select id="tour" name="tour" required>
+              <option value="">Make a choice</option>
+            </select>
+          </div>
+          <fieldset class="veld datums">
+            <legend>When would you like to go?</legend>
+            <div>
+              <label for="van">From</label>
+              <input id="van" name="van" type="date">
+            </div>
+            <div>
+              <label for="tot">Until</label>
+              <input id="tot" name="tot" type="date">
+            </div>
+          </fieldset>
+          <div class="veld">
+            <label for="personen">How many people?</label>
+            <input id="personen" name="personen" type="number" inputmode="numeric" min="1" max="99" required aria-describedby="groephulp">
+            <p class="hulp" id="groephulp" role="status"></p>
+          </div>
+          <div class="veld">
+            <label for="vervoer">How will you get to the starting point?</label>
+            <select id="vervoer" name="vervoer" aria-describedby="vervoerhulp">
+              <option>I don't know yet</option>
+              <option>I will get there myself</option>
+              <option>Please arrange transport from Paramaribo and back</option>
+              <option>Please arrange transport from another place</option>
+              <option>Send me the number of a taxi</option>
+            </select>
+            <p class="hulp" id="vervoerhulp">Basic food, drinks and transport from the starting point are included in your adventure. We can arrange transport to the starting point separately if you like.</p>
+          </div>
+          <div class="veld">
+            <label for="gezondheid">Allergies or medical conditions <span>(also of the people traveling with you)</span></label>
+            <textarea id="gezondheid" name="gezondheid" rows="3" maxlength="600" aria-describedby="gezondheidhulp"></textarea>
+            <p class="hulp" id="gezondheidhulp">For example an allergy to nuts, insect bites or medicines. Prefer not to write it down? Just write “call me”. <a href="veiligheid-en.html">Why we ask this</a></p>
+            <label class="vink" id="toestemmingvak" hidden><input type="checkbox" name="toestemming"> <span>You may use this information to keep the adventure safe. Anyone else I mention here agrees with this too.</span></label>
+          </div>
+          <div class="veld">
+            <label for="opmerkingen">Comments <span>(optional)</span></label>
+            <textarea id="opmerkingen" name="opmerkingen" rows="5" maxlength="1200" aria-describedby="opmerkinghulp"></textarea>
+            <p class="hulp" id="opmerkinghulp">For example what you would like to see, whether children are joining and whether your dates are flexible.</p>
+          </div>
+          <div class="knoppen">
+            <button class="knop" type="submit" value="whatsapp">Continue in WhatsApp</button>
+            <button class="knop knop-tweede" type="submit" value="email">Continue by email</button>
+          </div>
+          <p class="hulp">Your message will be ready for you. You check it and send it yourself. This website does not store your details. <a href="privacy-en.html">Read how we handle your details</a>. If you book, our <a href="voorwaarden-en.html">booking terms</a> apply.</p>
+          <p class="melding" id="melding" role="status" hidden></p>
+        </form>
+
+        <div class="direct">
+          <h2>Prefer to contact us directly?</h2>
+          <dl class="feiten" data-contactgegevens></dl>
+          <p class="ander-formulier">Only need a place to stay? <a href="lodge-aanvraag-en.html">Request a lodge or apartment</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="slangenrand" aria-hidden="true"></div>
+  <footer class="voet" data-voet></footer>
+
+  <script src="./data/site.js" defer></script>
+  <script src="./data/tours.js" defer></script>
+  <script src="./data/engels.js" defer></script>
+  <script src="./js/onderdelen.js" defer></script>
+  <script src="./js/aanvraag.js" defer></script>
+  <script src="./js/scrollvlag.js" defer></script>
+</body>
+</html>

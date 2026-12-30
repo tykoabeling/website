@@ -14,6 +14,8 @@ Een gewone website van HTML, CSS en JavaScript. Er is geen bouwstap: bestand aan
 | Plekken op de kaart | `data/kaart.js` |
 | Dieren op de pagina Wildlife | `data/wildlife.js` |
 | Dieren om af te vinken | `data/dierenkaart.js` |
+| Ervaringen van gasten | `data/ervaringen.js` |
+| **Engelse vertaling** van alle databestanden en knoppen | `data/engels.js` |
 | Kleuren, letters, ruimte | `css/variabelen.css` |
 | Vaste teksten op een pagina | het `.html`-bestand van die pagina |
 
@@ -26,6 +28,31 @@ Bovenaan elk databestand staat uitleg over de velden.
 - Een aanhalingsteken in je tekst? Gebruik `’` in plaats van `"`.
 - Weet je iets niet, laat dan `""` of `[]` staan. Het verschijnt dan niet op de site.
 - Bewaar eerst een kopie. Is een pagina leeg na een wijziging, dan mist er bijna altijd een komma of aanhalingsteken.
+
+## Nederlands en Engels
+
+Elke pagina bestaat twee keer: `adventures.html` is Nederlands, `adventures-en.html` is Engels. De vlaggen bovenaan wisselen tussen die twee.
+
+- Verander je een **vaste tekst** in een pagina? Doe het ook in het bestand met `-en`.
+- Verander je een zin in de map `data`? Pas dan in `data/engels.js` dezelfde zin aan, links Nederlands en rechts Engels. De linkerkant moet letter voor letter gelijk zijn, anders blijft die zin op de Engelse site Nederlands.
+- Prijzen, telefoonnummer en e-mail staan op één plek en gelden voor beide talen.
+
+## Een ervaring van een gast plaatsen
+
+Een gast vult het formulier op `ervaringen.html` in. Het bericht komt bij jullie binnen via WhatsApp of e-mail en staat dus nog **niet** op de site.
+
+1. Lees het bericht en controleer of deze gast echt mee was.
+2. Open `data/ervaringen.js` en kopieer het voorbeeld dat daar staat.
+3. Vul naam, adventure, maand, sterren en tekst in. Verander niets aan de woorden van de gast.
+4. Upload het bestand. De reactie staat nu op Ervaringen, en de nieuwste ook op de homepage.
+
+Plaats ook kritische reacties, en laat alleen beledigingen en reclame weg. Dat staat zo op de site beloofd.
+
+## De boekingsvoorwaarden
+
+Die staan in `voorwaarden.html` en `voorwaarden-en.html`. Dezelfde annuleringsregels staan kort in `adventures.html` en `adventures-en.html`. Verander je een termijn, pas hem dan overal aan, en ook de datum onderaan.
+
+Wat bij elk adventure is inbegrepen staat bovenaan `data/tours.js`, bij `standaardInbegrepen` en `nietInbegrepen`.
 
 ## Een tour toevoegen
 

@@ -2,16 +2,16 @@
    Er wordt niets van een ander bedrijf geladen: de kaart staat helemaal op deze website. */
 (function () {
   "use strict";
-  var v = TWA.veilig, L = TWA.kaartlijnen;
+  var v = TWA.veilig, T = TWA.t, L = TWA.kaartlijnen;
   var vak = document.getElementById("kaart"), doek = vak.querySelector("canvas"), laag = vak.querySelector(".kaart-plekken");
   var kaartje = document.getElementById("kaartje"), lijst = document.getElementById("kaartlijst");
   var ctx = doek.getContext("2d");
   var rustig = matchMedia("(prefers-reduced-motion: reduce)");
   var soorten = {
-    trip: { naam: "Adventures", enkel: "Adventure", teken: "otter" },
-    lodge: { naam: "Lodges", enkel: "Lodge", teken: "hut" },
-    appartement: { naam: "Appartementen", enkel: "Appartement", teken: "huis" },
-    info: { naam: "Informatie", enkel: "Informatiecentrum", teken: "info" }
+    trip: { naam: T("Adventures"), enkel: T("Adventure"), teken: "otter" },
+    lodge: { naam: T("Lodges"), enkel: T("Lodge"), teken: "hut" },
+    appartement: { naam: T("Appartementen"), enkel: T("Appartement"), teken: "huis" },
+    info: { naam: T("Informatie"), enkel: T("Informatiecentrum"), teken: "info" }
   };
 
   // Eenheden: 0,0001 graad vanaf 59 graden west en 7 graden noord.
@@ -145,7 +145,7 @@
       bezet.push([op1[0] - 10, op1[1] - 18, op1[0] + 18 + breed, op1[1] + 18]);
     }
     if (start) {
-      var st = scherm(start[0], start[1]), woord = "Start: " + gekozen.bron.vertrek;
+      var st = scherm(start[0], start[1]), woord = T("Start:") + " " + gekozen.bron.vertrek;
       ctx.font = "700 15px 'Source Sans 3', sans-serif";
       var sw = ctx.measureText(woord).width + 20, opties = [[st[0] - sw / 2, st[1] - 46], [st[0] + 16, st[1] - 14], [st[0] - 16 - sw, st[1] - 14], [st[0] - sw / 2, st[1] + 20], [st[0] + 34, st[1] - 14], [st[0] - 34 - sw, st[1] - 14], [st[0] - sw / 2, st[1] - 64], [st[0] - sw / 2, st[1] + 34]].map(function (q) { return [klem(q[0], 6, b - sw - 6), q[1]]; });
       var gek = opties.filter(function (q) { return q[1] > 4 && vrij([q[0], q[1], q[0] + sw, q[1] + 28]); })[0] || opties[0];
@@ -342,14 +342,14 @@
     var map = trip ? "adventures" : "lodges";
     var dieren = trip ? TWA.dierenkaart.filter(function (d) { return d.plekken.indexOf(t.id) >= 0; }).slice(0, 6) : [];
     kaartje.classList.toggle("kaartje-kort", !!p.route);
-    kaartje.innerHTML = '<button class="kaartje-dicht" type="button" aria-label="Sluiten">×</button>' +
+    kaartje.innerHTML = '<button class="kaartje-dicht" type="button" aria-label="' + T("Sluiten") + '">×</button>' +
       (t.foto ? '<img class="kaartje-foto" src="./assets/img/' + map + "/" + v(t.foto) + '" width="1200" height="900" alt="">' : '<span class="kaartje-foto kaartje-teken plek-' + p.soort + '">' + icoon(p.k.teken) + "</span>") +
-      '<div><p class="kaartje-soort">' + v(info ? soorten.info.enkel : trip ? soorten.trip.enkel + ", " + t.duur.charAt(0).toLowerCase() + t.duur.slice(1) : t.soort + ", alleen overnachting") + "</p>" +
+      '<div><p class="kaartje-soort">' + v(info ? soorten.info.enkel : trip ? soorten.trip.enkel + ", " + t.duur.charAt(0).toLowerCase() + t.duur.slice(1) : T(t.soort) + T(", alleen overnachting")) + "</p>" +
       "<h2>" + v(t.naam) + "</h2><p>" + v(p.k.route || p.k.ligging) + "</p>" +
-      (p.route ? '<p class="kaartje-route">Volg de rode stippellijn vanaf ' + v(t.vertrek) + "</p>" : "") +
-      (dieren.length ? '<a class="kaartje-dieren" href="dierenkaart.html#' + v(t.id) + '"><span>Dieren die je hier vaak ziet</span>' + dieren.map(function (d) { return '<img src="./assets/img/kaart/' + v(d.teken) + '.svg" width="48" height="48" alt="' + v(d.naam.replace(/\u00AD/g, "")) + '">'; }).join("") + "</a>" : "") +
-      (info ? '<a class="knop" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=' + p.k.plek.join("%2C") + '">Open in Google Maps</a>' : '<a class="knop" href="' + (trip ? "adventures.html#" : "lodges.html#") + v(t.id) + '">' + (trip ? "Bekijk dit adventure" : "Bekijk dit verblijf") + "</a>") +
-      (p.k.ongeveer ? '<p class="hulp">De plek op de kaart is bij benadering.</p>' : "") + "</div>";
+      (p.route ? '<p class="kaartje-route">' + T("Volg de rode stippellijn vanaf {p}", { p: v(t.vertrek) }) + "</p>" : "") +
+      (dieren.length ? '<a class="kaartje-dieren" href="' + TWA.pagina("dierenkaart.html") + '#' + v(t.id) + '"><span>' + T("Dieren die je hier vaak ziet") + '</span>' + dieren.map(function (d) { return '<img src="./assets/img/kaart/' + v(d.teken) + '.svg" width="48" height="48" alt="' + v(d.naam.replace(/\u00AD/g, "")) + '">'; }).join("") + "</a>" : "") +
+      (info ? '<a class="knop" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=' + p.k.plek.join("%2C") + '">' + T("Open in Google Maps") + '</a>' : '<a class="knop" href="' + TWA.pagina(trip ? "adventures.html" : "lodges.html") + "#" + v(t.id) + '">' + (trip ? T("Bekijk dit adventure") : T("Bekijk dit verblijf")) + "</a>") +
+      (p.k.ongeveer ? '<p class="hulp">' + T("De plek op de kaart is bij benadering.") + '</p>' : "") + "</div>";
     kaartje.hidden = false;
     kaartje.querySelector("button").addEventListener("click", sluit);
     markeer();
@@ -374,10 +374,10 @@
     knoppen.appendChild(k);
 
     var deel = document.createElement("section");
-    deel.innerHTML = "<h2>" + soorten[s].naam + "</h2>" + (s === "trip" || s === "info" ? "" : '<p class="gedempt">Alleen overnachting</p>') + "<ul></ul>";
+    deel.innerHTML = "<h2>" + soorten[s].naam + "</h2>" + (s === "trip" || s === "info" ? "" : '<p class="gedempt">' + T("Alleen overnachting") + '</p>') + "<ul></ul>";
     plekken.filter(function (p) { return p.soort === s; }).forEach(function (p) {
       var li = document.createElement("li");
-      li.innerHTML = '<button type="button"><span class="plek plek-' + s + '">' + icoon(p.k.teken) + "</span><span><strong>" + v(p.bron.naam) + "</strong><small>" + v(s === "trip" ? p.bron.duur + ", vanaf " + p.bron.vertrek : p.bron.plaats) + "</small></span></button>";
+      li.innerHTML = '<button type="button"><span class="plek plek-' + s + '">' + icoon(p.k.teken) + "</span><span><strong>" + v(p.bron.naam) + "</strong><small>" + v(s === "trip" ? p.bron.duur + T(", vanaf {p}", { p: p.bron.vertrek }) : p.bron.plaats) + "</small></span></button>";
       p.regel = li.firstChild;
       p.regel.addEventListener("click", function () { kies(p, true); });
       deel.lastChild.appendChild(li);
@@ -390,8 +390,8 @@
   plekken.forEach(function (p) { if (p.route && starts.indexOf(p.bron.vertrek) < 0) starts.push(p.bron.vertrek); });
   starts.forEach(function (plaats) {
     var groep = document.createElement("div");
-    groep.setAttribute("role", "group"); groep.setAttribute("aria-label", "Adventures vanaf " + plaats);
-    groep.innerHTML = "<h2>Start in " + v(plaats) + "</h2><div></div>";
+    groep.setAttribute("role", "group"); groep.setAttribute("aria-label", T("Adventures vanaf {p}", { p: plaats }));
+    groep.innerHTML = "<h2>" + T("Start in {p}", { p: v(plaats) }) + "</h2><div></div>";
     plekken.forEach(function (p) {
       if (!p.route || p.bron.vertrek !== plaats) return;
       p.keuze = document.createElement("button");
