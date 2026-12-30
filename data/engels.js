@@ -7,6 +7,13 @@
 window.TWA = window.TWA || {};
 
 TWA.engels = {
+  "Stuur een e-mail": "Send an email",
+  "Bijdrage voor Post Utrecht": "Contribution for Post Utrecht",
+  "Vraag het via WhatsApp": "Ask us on WhatsApp",
+  "Hallo True West Adventures, ik wil graag iets bijdragen aan Lokono Shikuabana (Post Utrecht). Hoe kan dat?": "Hello True West Adventures, I would like to contribute to Lokono Shikuabana (Post Utrecht). How can I do that?",
+  "Een deel van onze inkomsten gaat rechtstreeks naar de kas van dit dorp.": "Part of our income goes straight to the fund of this village.",
+  "Van alles wat we verdienen, gaat {n}% rechtstreeks naar de kas van dit dorp.": "Of everything we earn, {n}% goes straight to the fund of this village.",
+  "Voor de dorpen": "For the villages",
   "Zwemmen vlak bij het kamp": "Swimming right by the camp",
   "Brede boomstam over de kreek, met een zwemmer in het water en het kamp erachter": "Wide tree trunk across the creek, with a swimmer in the water and the camp behind it",
   "De rivier bij volle maan": "The river under a full moon",

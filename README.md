@@ -48,6 +48,10 @@ Een gast vult het formulier op `ervaringen.html` in. Het bericht komt bij jullie
 
 Plaats ook kritische reacties, en laat alleen beledigingen en reclame weg. Dat staat zo op de site beloofd.
 
+## De pagina Voor de dorpen
+
+De tekst staat in `dorpen.html` en `dorpen-en.html`. Het percentage dat jullie zelf aan Post Utrecht geven vul je één keer in, bij `dorpProcent` in `data/site.js`. Laat je dat leeg, dan staat er "een deel van onze inkomsten".
+
 ## De boekingsvoorwaarden
 
 Die staan in `voorwaarden.html` en `voorwaarden-en.html`. Dezelfde annuleringsregels staan kort in `adventures.html` en `adventures-en.html`. Verander je een termijn, pas hem dan overal aan, en ook de datum onderaan.

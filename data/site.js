@@ -17,6 +17,9 @@ TWA.site = {
     instagram: ""                  // alleen de naam, zonder @
   },
 
+  // Hoeveel van jullie inkomsten gaat naar de kas van Post Utrecht? Vul alleen het getal in, bijvoorbeeld "5". Leeg = "een deel".
+  dorpProcent: "",
+
   // De volgorde hier is de volgorde in het menu.
   menu: [
     { tekst: "Home", link: "index.html" },
@@ -33,6 +36,7 @@ TWA.site = {
 
   // Extra links onderaan elke pagina.
   voetmenu: [
+    { tekst: "Voor de dorpen", link: "dorpen.html" },
     { tekst: "Maratakka", link: "maratakka.html" },
     { tekst: "Boekingsvoorwaarden", link: "voorwaarden.html" },
     { tekst: "Privacy", link: "privacy.html" }

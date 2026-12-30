@@ -135,6 +135,16 @@
   }
 
   var tonen = {
+    // De pagina Voor de dorpen.
+    "dorp-deel": function () {
+      var p = TWA.site.dorpProcent;
+      return p ? T("Van alles wat we verdienen, gaat {n}% rechtstreeks naar de kas van dit dorp.", { n: p }) : T("Een deel van onze inkomsten gaat rechtstreeks naar de kas van dit dorp.");
+    },
+    "dorp-knoppen": function () {
+      var c = TWA.site.contact, vraag = T("Hallo True West Adventures, ik wil graag iets bijdragen aan Lokono Shikuabana (Post Utrecht). Hoe kan dat?");
+      return (c.whatsapp ? '<a class="knop" href="https://wa.me/' + c.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(vraag) + '" target="_blank" rel="noopener noreferrer">' + T("Vraag het via WhatsApp") + "</a>" : "") +
+        (c.email ? '<a class="verder" href="mailto:' + v(c.email) + "?subject=" + encodeURIComponent(T("Bijdrage voor Post Utrecht")) + "&body=" + encodeURIComponent(vraag) + '">' + T("Stuur een e-mail") + "</a>" : "");
+    },
     "ervaringen-alle": function () {
       return TWA.ervaringen.length ? '<div class="reacties">' + TWA.ervaringen.map(reactie).join("") + "</div>" : '<p class="reacties-leeg">' + T("Er staan hier nog geen reacties. Was jij met ons mee? Dan kun jij de eerste zijn.") + '</p>';
     },
