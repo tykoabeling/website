@@ -58,7 +58,7 @@
       (t.hoogtepunten.length ? "<h4>Hoogtepunten</h4>" + punten(t.hoogtepunten) : "") +
       (t.dieren ? "<h4>Dieren die je kunt zien</h4>" + punten(t.dieren) + (t.dierenGeluk ? '<p class="geluk"><strong>Met geluk:</strong> ' + v(t.dierenGeluk.join(", ").toLowerCase()) + ".</p>" : "") + '<p class="geluk"><a class="verder" href="dierenkaart.html#' + v(t.id) + '">Vink deze dieren af</a></p>' : "") +
       (t.slapen ? "<h4>" + (t.slapen.length > 1 ? "Overnachten kan op " + t.slapen.length + " manieren" : "Overnachten") + "</h4>" + '<ol class="slapen">' + t.slapen.map(function (s) { return "<li>" + (s.teken ? teken(s.teken) : "") + "<div><strong>" + v(s.naam) + "</strong>" + v(s.tekst) + "</div></li>"; }).join("") + "</ol>" : "") +
-      (t.inbegrepen.length ? "<h4>Inbegrepen</h4>" + punten(t.inbegrepen) : "") +
+      (t.soort === "op-maat" ? "" : "<h4>Inbegrepen</h4>" + punten(t.inbegrepen.length ? t.inbegrepen : TWA.standaardInbegrepen) + '<div class="niet-erbij"><h4>Niet inbegrepen</h4>' + punten(TWA.nietInbegrepen) + "</div>") +
       (lijsten.length ? '<details class="inpak"><summary>Inpaklijst</summary>' + lijsten.map(function (l) { return "<h5>" + v(l.titel) + "</h5>" + punten(l.items); }).join("") + "</details>" : "") +
       '<a class="knop" href="contact.html?tour=' + encodeURIComponent(t.id) + '">Vraag dit adventure aan</a>' + (t.id === "op-maat" ? "" : '<a class="verder" href="kaart.html#' + v(t.id) + '">Volg de route op de kaart</a>') + '<p class="hulp">Allergie of medische klachten? <a href="veiligheid.html">Lees dit eerst</a>.</p></div>' + beeld + "</div></details>";
   }
@@ -101,7 +101,18 @@
     document.querySelectorAll(".soort").forEach(function (s) { s.hidden = !!id && s.id !== id; });
   }
 
+  // Reacties van gasten uit data/ervaringen.js.
+  function reactie(r) {
+    return '<figure class="reactie"><blockquote>' + v(r.tekst) + "</blockquote><figcaption>" +
+      (r.sterren ? '<span class="sterren" role="img" aria-label="' + r.sterren + ' van de 5 sterren">' + "★★★★★".slice(0, r.sterren) + "<i>" + "★★★★★".slice(r.sterren) + "</i></span>" : "") +
+      "<strong>" + v(r.naam) + "</strong><span>" + v([r.bezocht, r.wanneer].filter(Boolean).join(", ")) + "</span></figcaption></figure>";
+  }
+
   var tonen = {
+    "ervaringen-alle": function () {
+      return TWA.ervaringen.length ? '<div class="reacties">' + TWA.ervaringen.map(reactie).join("") + "</div>" : '<p class="reacties-leeg">Er staan hier nog geen reacties. Was jij met ons mee? Dan kun jij de eerste zijn.</p>';
+    },
+    "ervaringen-home": function () { return TWA.ervaringen.length ? '<div class="reacties">' + TWA.ervaringen.slice(0, 3).map(reactie).join("") + "</div>" : ""; },
     "lodges-alle": function () {
       return verblijven.map(function (s) {
         var rij = TWA.lodges.filter(function (l) { return l.soort === s.soort; });

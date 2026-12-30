@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ervaringen van gasten | True West Adventures</title>
+  <meta name="description" content="Lees wat gasten vonden van hun adventure of verblijf in West-Suriname, of deel je eigen ervaring met True West Adventures.">
+  <link rel="canonical" href="https://truewestadventures.nl/ervaringen.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:site_name" content="True West Adventures">
+  <meta property="og:title" content="Ervaringen van gasten">
+  <meta property="og:description" content="Lees wat gasten vonden van hun adventure of verblijf in West-Suriname, of deel je eigen ervaring met True West Adventures.">
+  <meta property="og:url" content="https://truewestadventures.nl/ervaringen.html">
+  <meta property="og:image" content="https://truewestadventures.nl/assets/img/delen.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#101a14">
+  <link rel="icon" href="./assets/logo/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/logo/apple-touch-icon.png">
+  <link rel="preload" href="./assets/fonts/bitter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/variabelen.css">
+  <link rel="stylesheet" href="./css/stijl.css">
+</head>
+<body>
+  <a class="sla-over" href="#inhoud">Naar de inhoud</a>
+  <header class="kop" data-kop></header>
+
+  <main id="inhoud">
+    <section class="paginakop">
+      <div class="binnen">
+        <h1>Ervaringen van gasten</h1>
+        <p>Wat vonden anderen van hun adventure of verblijf? En hoe was het voor jou?</p>
+      </div>
+    </section>
+
+    <section class="sectie licht">
+      <div class="binnen">
+        <div data-toon="ervaringen-alle"></div>
+      </div>
+    </section>
+
+    <section class="sectie licht ervaring-vak" id="deel">
+      <div class="binnen contact">
+        <form class="formulier" id="aanvraag" data-soort="ervaring">
+          <h2>Deel jouw ervaring</h2>
+          <div class="veld">
+            <label for="naam">Je voornaam</label>
+            <input id="naam" name="naam" type="text" autocomplete="given-name" maxlength="40" required>
+          </div>
+          <div class="veld">
+            <label for="bezocht">Wat heb je gedaan?</label>
+            <select id="bezocht" name="bezocht" required>
+              <option value="">Maak een keuze</option>
+            </select>
+          </div>
+          <div class="veld">
+            <label for="wanneer">Wanneer was dat?</label>
+            <input id="wanneer" name="wanneer" type="text" maxlength="40" autocomplete="off" placeholder="Bijvoorbeeld maart 2027" required>
+          </div>
+          <div class="veld">
+            <label for="sterren">Hoeveel sterren geef je?</label>
+            <select id="sterren" name="sterren" required>
+              <option value="">Maak een keuze</option>
+              <option value="5">5, heel goed</option>
+              <option value="4">4, goed</option>
+              <option value="3">3, gewoon</option>
+              <option value="2">2, matig</option>
+              <option value="1">1, slecht</option>
+            </select>
+          </div>
+          <div class="veld">
+            <label for="reactie">Hoe was het?</label>
+            <textarea id="reactie" name="reactie" rows="6" maxlength="800" required></textarea>
+          </div>
+          <label class="vink"><input type="checkbox" name="toestemming" required> <span>Jullie mogen mijn voornaam en reactie op deze website plaatsen.</span></label>
+          <div class="knoppen">
+            <button class="knop" type="submit" value="whatsapp">Verder in WhatsApp</button>
+            <button class="knop knop-tweede" type="submit" value="email">Verder per e-mail</button>
+          </div>
+          <p class="hulp">Je bericht staat dan klaar. Je leest het na en verstuurt het zelf. Deze website bewaart je gegevens niet. <a href="privacy.html">Lees hoe wij met je gegevens omgaan</a>.</p>
+          <p class="melding" id="melding" role="status" hidden></p>
+        </form>
+
+        <div class="direct">
+          <h2>Zo werkt het</h2>
+          <ul class="punten"><li>Je reactie komt eerst bij ons team. Hij staat dus niet meteen op de site.</li><li>We controleren of je echt met ons mee was of bij ons hebt geslapen.</li><li>Ook een kritische reactie plaatsen we. Beledigingen en reclame niet.</li><li>We veranderen niets aan je woorden.</li><li>Wil je je reactie later weghalen? Stuur ons een bericht.</li></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="slangenrand" aria-hidden="true"></div>
+  <footer class="voet" data-voet></footer>
+
+  <script src="./data/site.js" defer></script>
+  <script src="./data/tours.js" defer></script>
+  <script src="./data/lodges.js" defer></script>
+  <script src="./data/ervaringen.js" defer></script>
+  <script src="./js/onderdelen.js" defer></script>
+  <script src="./js/paginas.js" defer></script>
+  <script src="./js/aanvraag.js" defer></script>
+  <script src="./js/scrollvlag.js" defer></script>
+</body>
+</html>

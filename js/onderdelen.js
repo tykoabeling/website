@@ -66,7 +66,7 @@
   document.querySelector("[data-voet]").innerHTML = '<div class="binnen voet-binnen">' +
     '<img src="./assets/logo/logo-merch.webp" width="600" height="600" loading="lazy" decoding="async" alt="">' +
     "<div><strong>" + v(site.naam) + "</strong><small>" + v(site.label) + "</small>" + (site.motto ? '<small class="motto" lang="en">' + v(site.motto) + "</small>" : "") + "<small>© " + new Date().getFullYear() + " " + v(site.naam) + "</small></div>" +
-    '<nav aria-label="Voetmenu">' + lijst(site.menu.concat({ tekst: "Privacy", link: "privacy.html" })) + (links.length ? lijst(links) : "") + "</nav></div>";
+    '<nav aria-label="Voetmenu">' + lijst(site.menu.concat(site.voetmenu)) + (links.length ? lijst(links) : "") + "</nav></div>";
 
   var balk = document.createElement("nav");
   balk.className = "actiebalk";

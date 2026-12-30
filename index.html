@@ -22,6 +22,22 @@
   <link rel="preload" href="./assets/fonts/bitter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./css/variabelen.css">
   <link rel="stylesheet" href="./css/stijl.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TravelAgency",
+    "name": "True West Adventures",
+    "alternateName": ["TWA", "Westside Expeditions"],
+    "url": "https://truewestadventures.nl/",
+    "logo": "https://truewestadventures.nl/assets/logo/logo-embleem.webp",
+    "image": "https://truewestadventures.nl/assets/img/delen.jpg",
+    "description": "Kleinschalige adventures en expedities in West-Suriname: Maratakka, Stondansi, Wonotobo, Bigi Pan en Nickerie.",
+    "telephone": "+31619671553",
+    "email": "info@truewestadventures.nl",
+    "areaServed": ["West-Suriname", "Nickerie", "Maratakka", "Wageningen, Suriname", "Apoera"],
+    "knowsLanguage": ["nl", "en"]
+  }
+  </script>
 </head>
 <body>
   <a class="sla-over" href="#inhoud">Naar de inhoud</a>
@@ -49,7 +65,7 @@
           <h2>Thuis in Lokono Shikuabana</h2>
           <p>Onze uitvalsbasis is een inheems dorp aan de Nickerierivier, tegenover Wageningen. Hier staat ook onze eigen lodge. Tot 2013 heette het dorp officieel Post Utrecht, en zo noemen veel mensen het nog.</p>
           <p>Hiervandaan varen we door heel West-Suriname. We varen met onze eigen boten, motoren en uitrusting, en met gidsen die de rivier kennen.</p>
-          <a class="verder" href="lodges.html">Bekijk waar je kunt slapen</a>
+          <a class="verder" href="over-ons.html">Lees wie wij zijn</a>
         </div>
         <img class="embleem" src="./assets/logo/logo-embleem.webp" width="800" height="800" loading="lazy" decoding="async" alt="Embleem van True West Adventures met reuzenotter, blauwgele ara en slang">
       </div>
@@ -148,6 +164,18 @@
       </div>
     </section>
 
+    <section class="sectie">
+      <div class="binnen">
+        <div class="sectiekop">
+          <h2>Ervaringen van gasten</h2>
+          <a class="verder" href="ervaringen.html">Alle ervaringen</a>
+        </div>
+        <div data-toon="ervaringen-home"></div>
+        <p class="gedempt">Was je met ons mee, of sliep je in een van de lodges? Vertel hoe het was.</p>
+        <div class="knoppen"><a class="knop" href="ervaringen.html#deel">Deel jouw ervaring</a></div>
+      </div>
+    </section>
+
     <figure class="sfeer" data-video>
       <video muted loop playsinline preload="none" width="1280" height="720" poster="./assets/video/wonotobo-poster.webp" src="./assets/video/wonotobo.mp4" aria-label="Watervallen bij Wonotobo in de avond"></video>
       <figcaption>Wonotobovallen</figcaption>
@@ -170,6 +198,7 @@
   <script src="./data/site.js" defer></script>
   <script src="./data/tours.js" defer></script>
   <script src="./data/lodges.js" defer></script>
+  <script src="./data/ervaringen.js" defer></script>
   <script src="./data/wildlife.js" defer></script>
   <script src="./js/onderdelen.js" defer></script>
   <script src="./js/paginas.js" defer></script>

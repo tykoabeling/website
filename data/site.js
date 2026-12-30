@@ -25,7 +25,16 @@ TWA.site = {
     { tekst: "Kaart", link: "kaart.html" },
     { tekst: "Wildlife", link: "wildlife.html" },
     { tekst: "Dierenkaart", link: "dierenkaart.html", teken: "otter" },
+    { tekst: "Over ons", link: "over-ons.html" },
     { tekst: "Veiligheid", link: "veiligheid.html" },
     { tekst: "Contact", link: "contact.html" }
+  ],
+
+  // Extra links onderaan elke pagina.
+  voetmenu: [
+    { tekst: "Maratakka", link: "maratakka.html" },
+    { tekst: "Ervaringen", link: "ervaringen.html" },
+    { tekst: "Boekingsvoorwaarden", link: "voorwaarden.html" },
+    { tekst: "Privacy", link: "privacy.html" }
   ]
 };

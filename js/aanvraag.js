@@ -1,4 +1,4 @@
-/* De twee aanvraagformulieren: contact.html (adventure) en lodge-aanvraag.html (verblijf).
+/* De formulieren: contact.html (adventure), lodge-aanvraag.html (verblijf) en ervaringen.html (reactie van een gast).
    De antwoorden worden een WhatsApp-bericht of e-mail. Er wordt niets opgeslagen of door de website zelf verstuurd. */
 (function () {
   "use strict";
@@ -19,9 +19,11 @@
   var vandaag = nu.getFullYear() + "-" + ("0" + (nu.getMonth() + 1)).slice(-2) + "-" + ("0" + nu.getDate()).slice(-2);
   var nacht = form.dataset.soort === "verblijf" ? 1 : 0;
   function grens() { velden.tot.min = dagErna(velden.van.value || vandaag, nacht); }
-  velden.van.min = vandaag;
-  velden.van.addEventListener("change", grens);
-  grens();
+  if (velden.van) {
+    velden.van.min = vandaag;
+    velden.van.addEventListener("change", grens);
+    grens();
+  }
 
   // Elk formulier geeft een onderwerp en de regels van het bericht terug.
   var formulieren = {
@@ -57,7 +59,8 @@
           "Naam: " + tekstVan(velden.naam),
           "Adventure: " + (t ? t.naam : "weet ik nog niet"),
           "Periode: " + (van && tot ? van + " tot en met " + tot : van ? "vanaf " + van : tot ? "tot en met " + tot : "nog niet bekend"),
-          "Aantal personen: " + velden.personen.value];
+          "Aantal personen: " + velden.personen.value,
+          "Vervoer naar de startplaats: " + velden.vervoer.value.toLowerCase()];
         if (tekstVan(velden.gezondheid)) r.push("Allergieën of medisch: " + tekstVan(velden.gezondheid), "Toestemming om dit te gebruiken: ja");
         return { onderwerp: "Aanvraag" + (t ? ": " + t.naam : ""), regels: r };
       };
@@ -115,6 +118,19 @@
         if (tekstVan(velden.telefoon)) r.push("Telefoon: " + tekstVan(velden.telefoon));
         return { onderwerp: "Verblijf huren: " + l.naam, regels: r };
       };
+    },
+
+    ervaring: function () {
+      vul(velden.bezocht, TWA.tours.filter(function (t) { return t.id !== "op-maat"; }).concat(TWA.lodges));
+      return function () {
+        return { onderwerp: "Ervaring van een gast", regels: ["Dit is mijn ervaring voor op de website.", "",
+          "Naam: " + tekstVan(velden.naam),
+          "Bezocht: " + velden.bezocht.selectedOptions[0].text,
+          "Wanneer: " + tekstVan(velden.wanneer),
+          "Sterren: " + velden.sterren.value + " van de 5", "",
+          tekstVan(velden.reactie), "",
+          "Jullie mogen mijn naam en reactie op de website plaatsen: ja"] };
+      };
     }
   };
   var maak = formulieren[form.dataset.soort]();
@@ -124,10 +140,10 @@
     var mail = e.submitter && e.submitter.value === "email";
     var b = maak(), link;
     var regels = ["Hallo " + TWA.site.naam + ",", ""].concat(b.regels);
-    if (tekstVan(velden.opmerkingen)) regels.push("", "Opmerkingen:", tekstVan(velden.opmerkingen));
+    if (velden.opmerkingen && tekstVan(velden.opmerkingen)) regels.push("", "Opmerkingen:", tekstVan(velden.opmerkingen));
     var tekst = regels.join("\n");
     if (mail) {
-      link = "mailto:" + (c.emailBoekingen || c.email) + "?subject=" + encodeURIComponent(b.onderwerp) + "&body=" + encodeURIComponent(tekst.replace(/\n/g, "\r\n"));
+      link = "mailto:" + (form.dataset.soort === "ervaring" ? c.email : c.emailBoekingen || c.email) + "?subject=" + encodeURIComponent(b.onderwerp) + "&body=" + encodeURIComponent(tekst.replace(/\n/g, "\r\n"));
       location.href = link;
     } else {
       link = "https://wa.me/" + c.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(tekst);
@@ -141,7 +157,8 @@
   function rij(naam, link, tekst, extern) {
     return "<div><dt>" + naam + '</dt><dd><a href="' + v(link) + '"' + (extern ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" + v(tekst) + "</a></dd></div>";
   }
-  document.querySelector("[data-contactgegevens]").innerHTML =
+  var gegevens = document.querySelector("[data-contactgegevens]");
+  if (gegevens) gegevens.innerHTML =
     (c.whatsapp ? rij("WhatsApp", "https://wa.me/" + c.whatsapp.replace(/\D/g, ""), c.telefoon || "+" + c.whatsapp, true) : "") +
     (c.telefoon ? rij("Telefoon", "tel:" + c.telefoon.replace(/[^+\d]/g, ""), c.telefoon) : "") +
     (c.emailBoekingen ? rij("Boekingen", "mailto:" + c.emailBoekingen, c.emailBoekingen) : "") +

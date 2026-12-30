@@ -20,6 +20,10 @@
    - inpaklijst   namen van lijsten uit data/inpaklijsten.js */
 window.TWA = window.TWA || {};
 
+// Geldt voor elk adventure waar "inbegrepen" leeg is (behalve op maat).
+TWA.standaardInbegrepen = ["Basis eten en drinken", "Vervoer vanaf de startplaats"];
+TWA.nietInbegrepen = ["Vervoer naar de startplaats. Dat kunnen we apart voor je regelen."];
+
 TWA.tours = [
   {
     id: "maratakka",
@@ -35,7 +39,7 @@ TWA.tours = [
     slapen: [
       { teken: "huis", naam: "Appartement in Wageningen", tekst: "Met airco en bedden, op 5 minuten lopen van de rivier. ’s Morgens en ’s avonds vaar je uit om dieren te zoeken." },
       { teken: "hut", naam: "Onze lodge in het inheemse dorp", tekst: "In Lokono Shikuabana, dat veel mensen kennen als Post Utrecht. Je slaapt aan de Nickerierivier." },
-      { teken: "hangmat", naam: "Back to basic in het bos", tekst: "In een hangmat onder een zeil, midden in het bos aan de Maratakka." }
+      { teken: "hangmat", naam: "Back to basic in het bos", tekst: "In een hangmat onder een zeil, midden in het bos aan de Maratakka. Er is geen toilet of badkamer: je graaft een gaatje en doucht in de rivier, op een plek die de gids aanwijst." }
     ],
     dierenGeluk: ["Lamantijn (zeekoe)"],
     uitvoering: "eigen",
@@ -67,6 +71,9 @@ TWA.tours = [
     ],
     dieren: ["Reuzenotters", "Ara’s en papegaaien", "Rode brulapen", "Brilkaaimannen", "Slangen, zoals de anaconda"],
     dierenGeluk: ["Lamantijn (zeekoe)"],
+    slapen: [
+      { teken: "hangmat", naam: "Back to basic in het bos", tekst: "Je slaapt in een hangmat. Er is geen toilet of badkamer: je graaft een gaatje en doucht in de rivier, op een plek die de gids aanwijst." }
+    ],
     uitvoering: "eigen",
     soort: "meerdaags",
     duur: "Meestal 4 of 5 dagen", niveau: "Moeilijk begaanbaar", groep: "",
@@ -91,6 +98,9 @@ TWA.tours = [
     ],
     dieren: ["Reuzenotters", "Reigers en ijsvogels", "Papegaaien en ara’s", "Apen langs de oever", "Kaaimannen"],
     dierenGeluk: ["Toekans"],
+    slapen: [
+      { teken: "hangmat", naam: "Back to basic in het bos", tekst: "Je slaapt in een hangmat. Er is geen toilet of badkamer: je graaft een gaatje en doucht in de rivier, op een plek die de gids aanwijst." }
+    ],
     uitvoering: "eigen",
     soort: "meerdaags",
     duur: "3 tot 5 dagen", niveau: "", groep: "",
@@ -143,6 +153,9 @@ TWA.tours = [
     ],
     dieren: ["Reuzenotters", "Reigers en ijsvogels", "Papegaaien en ara’s", "Apen langs de oever", "Kaaimannen"],
     dierenGeluk: ["Lamantijn (zeekoe)"],
+    slapen: [
+      { teken: "hangmat", naam: "Back to basic in het bos", tekst: "Je slaapt in een hangmat. Er is geen toilet of badkamer: je graaft een gaatje en doucht in de rivier, op een plek die de gids aanwijst." }
+    ],
     uitvoering: "eigen",
     soort: "meerdaags",
     duur: "2 tot 5 dagen", niveau: "", groep: "2 tot 5 personen",
