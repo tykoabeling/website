@@ -180,7 +180,7 @@ TWA.tours = [
     max: 6,
     kort: "Watervallen in de Corantijnrivier, diep in het binnenland van West-Suriname. Dit is ons zwaarste adventure.",
     meer: [
-      "Waarom is het zwaar? De reis is lang, je slaapt eenvoudig en bij de vallen loop je over rotsen.",
+      "Waarom is het zwaar? De reis is lang, je slaapt eenvoudig en er zijn veel rotsen onderweg.",
       "Eerst reis je van Nieuw Nickerie naar Apoera. Dat kan met de auto of met de boot. In Apoera stap je op de boot naar Wonotobo.",
       "Het is niet één waterval. Bij de grens met Guyana splitst de rivier zich in tientallen stromen, tussen zwarte rotsen en beboste eilanden. Met een boot kom je er niet overheen.",
       "In de buurt zijn oude rotstekeningen gevonden, van ver voor de komst van de Europeanen."
