@@ -7,6 +7,7 @@
 window.TWA = window.TWA || {};
 
 TWA.engels = {
+  "In aanbouw": "Under construction",
   "Home": "Home",
   "Adventures": "Adventures",
   "Lodges": "Lodges",
@@ -36,7 +37,7 @@ TWA.engels = {
   "Appartement in Wageningen": "Apartment in Wageningen",
   "Met airco en bedden, op 5 minuten lopen van de rivier. ’s Morgens en ’s avonds vaar je uit om dieren te zoeken.": "With air conditioning and beds, a 5-minute walk from the river. In the morning and evening you go out by boat to look for animals.",
   "Onze lodge in het inheemse dorp": "Our lodge in the Indigenous village",
-  "In Lokono Shikuabana, dat veel mensen kennen als Post Utrecht. Je slaapt aan de Nickerierivier.": "In Lokono Shikuabana, which many people know as Post Utrecht. You sleep beside the Nickerie River.",
+  "In Lokono Shikuabana, dat veel mensen kennen als Post Utrecht, aan de Nickerierivier. De lodge is nog in aanbouw.": "In Lokono Shikuabana, which many people know as Post Utrecht, on the Nickerie River. The lodge is still being built.",
   "Back to basic in het bos": "Back to basic in the forest",
   "In een hangmat onder een zeil, midden in het bos aan de Maratakka. Er is geen toilet of badkamer: je graaft een gaatje en doucht in de rivier, op een plek die de gids aanwijst.": "In a hammock under a tarp, in the middle of the forest by the Maratakka. There is no toilet or bathroom: you dig a small hole and wash in the river, at a spot chosen by the guide.",
   "Lamantijn (zeekoe)": "Manatee",

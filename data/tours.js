@@ -38,7 +38,7 @@ TWA.tours = [
     dieren: ["Reuzenotters", "Blauwgele ara’s", "Luiaards", "Rode brulapen", "Toekans", "Brilkaaimannen", "Konkoni’s", "Slangen, zoals de anaconda"],
     slapen: [
       { teken: "huis", naam: "Appartement in Wageningen", tekst: "Met airco en bedden, op 5 minuten lopen van de rivier. ’s Morgens en ’s avonds vaar je uit om dieren te zoeken." },
-      { teken: "hut", naam: "Onze lodge in het inheemse dorp", tekst: "In Lokono Shikuabana, dat veel mensen kennen als Post Utrecht. Je slaapt aan de Nickerierivier." },
+      { teken: "hut", naam: "Onze lodge in het inheemse dorp", tekst: "In Lokono Shikuabana, dat veel mensen kennen als Post Utrecht, aan de Nickerierivier. De lodge is nog in aanbouw." },
       { teken: "hangmat", naam: "Back to basic in het bos", tekst: "In een hangmat onder een zeil, midden in het bos aan de Maratakka. Er is geen toilet of badkamer: je graaft een gaatje en doucht in de rivier, op een plek die de gids aanwijst." }
     ],
     dierenGeluk: ["Lamantijn (zeekoe)"],
