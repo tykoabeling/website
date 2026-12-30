@@ -81,6 +81,12 @@ Die staat in `privacy.html`. Pas hem aan als je iets anders doet dan er staat, b
 
 Pas de regels aan in `data/inpaklijsten.js`. Bij een tour kies je welke lijsten erbij horen: `inpaklijst: ["basis", "kamp"]`.
 
+## Foto's van een lodge
+
+Zet de foto in `assets/img/lodges/` en voeg hem toe aan `galerij` in `data/lodges.js`. Met `deel: "verblijf"` komt hij onder "De lodge" of "Het appartement", met `deel: "omgeving"` onder "De omgeving". Liggende foto's (3 bij 2) passen het best. De eerste foto (`foto`) staat ook op de kaart en bij de aanvraag.
+
+De zin "Foto's van de lodge zelf volgen nog" verdwijnt vanzelf bij de eerste foto met `deel: "verblijf"`.
+
 ## Een lodge toevoegen of openen
 
 Kopieer een blok in `data/lodges.js`. Is een lodge tijdelijk dicht? Zet dan bij `status` een korte tekst, bijvoorbeeld `"In aanbouw"`. De aanvraagknop verdwijnt dan vanzelf.

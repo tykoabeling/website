@@ -52,7 +52,13 @@
 
     <section class="sectie groen">
       <div class="binnen verhaal">
-        <h2>Why only the west?</h2>
+        <div>
+          <h2>Why only the west?</h2>
+          <div class="vlag-film" data-video>
+            <video muted loop playsinline preload="none" width="720" height="540" poster="./assets/video/bigi-pan-vlag-poster.webp" src="./assets/video/bigi-pan-vlag.mp4" aria-label="Surinamese flag waving slowly in the wind at Bigi Pan"></video>
+            <button class="videoknop" type="button" hidden>Play video</button>
+          </div>
+        </div>
         <div class="stapel">
           <p>Many travelers get no further than Paramaribo and the forest south of it. They skip the west. That is a pity, because it is quiet here and full of wildlife.</p>
           <p>We know this part of Suriname very well, because it is where we come from. We know where the Maratakka narrows, when you hear the howler monkeys and who you greet first when you enter the village. That is why we chose to do one region well, instead of the whole country a little.</p>
@@ -79,6 +85,12 @@
       </div>
     </section>
 
+    <figure class="sfeer" data-video>
+      <video muted loop playsinline preload="none" width="1280" height="720" poster="./assets/video/wonotobo-poster.webp" src="./assets/video/wonotobo.mp4" aria-label="Waterfalls at Wonotobo in the evening"></video>
+      <figcaption>Wonotobo Falls</figcaption>
+      <button class="videoknop" type="button" hidden>Play video</button>
+    </figure>
+
     <section class="sectie groen afsluiter">
       <div class="binnen">
         <h2>Will you join us?</h2>
@@ -94,6 +106,7 @@
   <script src="./data/site.js" defer></script>
   <script src="./data/engels.js" defer></script>
   <script src="./js/onderdelen.js" defer></script>
+  <script src="./js/film.js" defer></script>
   <script src="./js/scrollvlag.js" defer></script>
 </body>
 </html>

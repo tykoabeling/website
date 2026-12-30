@@ -52,7 +52,13 @@
 
     <section class="sectie groen">
       <div class="binnen verhaal">
-        <h2>Waarom alleen het westen?</h2>
+        <div>
+          <h2>Waarom alleen het westen?</h2>
+          <div class="vlag-film" data-video>
+            <video muted loop playsinline preload="none" width="720" height="540" poster="./assets/video/bigi-pan-vlag-poster.webp" src="./assets/video/bigi-pan-vlag.mp4" aria-label="Surinaamse vlag wappert langzaam in de wind bij Bigi Pan"></video>
+            <button class="videoknop" type="button" hidden>Video afspelen</button>
+          </div>
+        </div>
         <div class="stapel">
           <p>Veel reizigers komen niet verder dan Paramaribo en het bos ten zuiden daarvan. Het westen slaan ze over. Jammer, want juist hier is het stil en leven er veel dieren.</p>
           <p>Wij kennen dit stuk van Suriname heel goed, want we komen er vandaan. We weten waar de Maratakka smal wordt, wanneer je de brulapen hoort en bij wie je in het dorp eerst even gedag zegt. Daarom kozen we ervoor om één gebied goed te doen, in plaats van het hele land een beetje.</p>
@@ -79,6 +85,12 @@
       </div>
     </section>
 
+    <figure class="sfeer" data-video>
+      <video muted loop playsinline preload="none" width="1280" height="720" poster="./assets/video/wonotobo-poster.webp" src="./assets/video/wonotobo.mp4" aria-label="Watervallen bij Wonotobo in de avond"></video>
+      <figcaption>Wonotobovallen</figcaption>
+      <button class="videoknop" type="button" hidden>Video afspelen</button>
+    </figure>
+
     <section class="sectie groen afsluiter">
       <div class="binnen">
         <h2>Ga je met ons mee?</h2>
@@ -93,6 +105,7 @@
 
   <script src="./data/site.js" defer></script>
   <script src="./js/onderdelen.js" defer></script>
+  <script src="./js/film.js" defer></script>
   <script src="./js/scrollvlag.js" defer></script>
 </body>
 </html>

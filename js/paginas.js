@@ -69,12 +69,31 @@
     { id: "appartementen", soort: "Appartement", naam: T("Appartementen"), uitleg: T("Slapen in een woonplaats, met voorzieningen in de buurt."), teken: "huis" }
   ];
   function teken(naam) { return '<img src="./assets/img/kaart/' + v(naam) + '.svg" alt="" width="48" height="48" loading="lazy" decoding="async">'; }
+  // De fotogalerij: een rij die je opzij veegt, met pijlen en kleine foto's per groep. De knoppen werken via js/galerij.js.
+  function galerij(l, s) {
+    var beelden = (l.foto ? [l] : []).concat(l.galerij || []);
+    if (!beelden.length) return '<div class="verblijf-teken">' + teken(s.teken) + "<span>" + T("Foto volgt") + "</span></div>";
+    var groepen = { verblijf: l.soort === "Lodge" ? T("De lodge") : T("Het appartement"), omgeving: T("De omgeving") };
+    function img(b, alt) { return '<img src="./assets/img/' + v(b.map || "lodges") + "/" + v(b.foto) + '" alt="' + (alt ? v(b.alt) : "") + '" width="1200" height="800" loading="lazy" decoding="async">'; }
+    var dia = beelden.map(function (b) { return { deel: b.deel || "verblijf", tekst: b.bijschrift || b.alt, beeld: b }; });
+    if (l.video) dia.splice(dia.filter(function (d) { return d.deel === "verblijf"; }).length, 0, { deel: "verblijf", tekst: T("Video van de lodge") });
+    var mini = Object.keys(groepen).map(function (g) {
+      var knoppen = dia.map(function (d, i) {
+        return d.deel !== g ? "" : '<button type="button" data-dia="' + i + '" aria-label="' + v(T("Toon: {n}", { n: d.tekst })) + '">' + (d.beeld ? img(d.beeld) : '<img src="./assets/video/' + v(l.video) + '-poster.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="speelteken" aria-hidden="true"></span>') + "</button>";
+      }).join("");
+      return knoppen ? '<div class="mini-groep"><h4>' + groepen[g] + "</h4><div>" + knoppen + "</div></div>" : "";
+    }).join("");
+    var zonder = !dia.some(function (d) { return d.deel === "verblijf"; });
+    return '<div class="galerij" data-galerij><div class="galerij-kader"><ul class="galerij-rij" tabindex="0" aria-label="' + v(T("Foto’s van {n}", { n: l.naam })) + '">' + dia.map(function (d) {
+      return "<li>" + (d.beeld ? '<button class="galerij-foto" type="button" aria-label="' + v(T("Vergroot foto: {n}", { n: d.tekst })) + '">' + img(d.beeld, true) + "</button>" : film(l, 960, 540)) +
+        '<p class="galerij-tekst"><strong>' + groepen[d.deel] + "</strong> " + v(d.tekst) + "</p></li>";
+    }).join("") + "</ul></div>" + '<div class="galerij-mini">' + mini + "</div>" + (zonder ? '<p class="galerij-nota">' + (l.soort === "Lodge" ? T("Foto’s van de lodge zelf volgen nog.") : T("Foto’s van het appartement zelf volgen nog.")) + "</p>" : "") + "</div>";
+  }
   function lodgeBlok(l) {
     var s = verblijven.filter(function (x) { return x.soort === l.soort; })[0] || verblijven[0];
     var feiten = [[T("Plaats"), l.plaats], [T("Van"), l.van === "partner" ? T("Een van onze partners") : l.van === "eigen" ? "True West Adventures" : ""], [T("Slaapplaatsen"), l.slaapplaatsen], [T("Status"), l.status], [T("Prijs"), l.status ? "" : TWA.prijs(l.id) ? T("{p} per nacht, voor het hele verblijf", { p: TWA.euro(TWA.prijs(l.id)) }) : T("Op aanvraag")]].concat(l.status ? [] : TWA.verblijfRegels).filter(function (f) { return f[1]; });
     return '<article class="verblijf" id="' + v(l.id) + '">' +
-      (l.foto ? "<figure>" + foto("lodges", l, 1200, 900) + (l.bijschrift ? "<figcaption>" + v(l.bijschrift) + "</figcaption>" : "") + "</figure>" : '<div class="verblijf-teken">' + teken(s.teken) + "<span>" + T("Foto volgt") + "</span></div>") +
-      (l.galerij ? '<div class="verblijf-extra">' + l.galerij.map(function (g) { return "<figure>" + foto("lodges", g, 1200, 900) + "<figcaption>" + v(g.bijschrift) + "</figcaption></figure>"; }).join("") + "</div>" : "") + film(l, 960, 540) +
+      galerij(l, s) +
       '<div class="verblijf-tekst"><h3>' + v(l.naam) + "</h3><p>" + v(l.kort) + "</p>" +
       '<dl class="feiten">' + feiten.map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + v(f[1]) + "</dd></div>"; }).join("") + "</dl>" +
       (l.voorzieningen.length ? "<h4>" + T("Voorzieningen") + "</h4>" + punten(l.voorzieningen) : "") +
@@ -184,18 +203,4 @@
   });
   naarAnker();
   addEventListener("hashchange", naarAnker);
-
-  // Video: speelt alleen in beeld, en niet vanzelf bij "minder beweging".
-  document.querySelectorAll("[data-video]").forEach(function (vak) {
-    var film = vak.querySelector("video"), knop = vak.querySelector("button");
-    var wil = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function label() { knop.textContent = film.paused ? T("Video afspelen") : T("Video pauzeren"); }
-    function speel() { var p = film.play(); if (p) p.catch(label); }
-    film.addEventListener("play", label);
-    film.addEventListener("pause", label);
-    knop.hidden = false;
-    label();
-    knop.addEventListener("click", function () { wil = film.paused; if (wil) speel(); else film.pause(); });
-    new IntersectionObserver(function (e) { if (e[e.length - 1].isIntersecting) { if (wil) speel(); } else film.pause(); }, { threshold: 0.25 }).observe(vak);
-  });
 })();

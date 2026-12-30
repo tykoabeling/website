@@ -22,7 +22,7 @@
   // Zelfde pagina in de gekozen taal: "contact.html?tour=x" wordt "contact-en.html?tour=x".
   TWA.pagina = function (link) { return engels ? link.replace(/^([a-z-]+?)(-en)?\.html/, "$1-en.html") : link; };
   // Deze velden zijn namen voor de code en worden nooit vertaald.
-  var nietVertalen = ["id", "foto", "soort", "van", "uitvoering", "teken", "video", "latijn", "trip", "verblijf", "info", "leeft", "plekken", "inpaklijst", "link", "whatsapp", "email", "emailBoekingen", "telefoon"];
+  var nietVertalen = ["id", "deel", "map", "foto", "soort", "van", "uitvoering", "teken", "video", "latijn", "trip", "verblijf", "info", "leeft", "plekken", "inpaklijst", "link", "whatsapp", "email", "emailBoekingen", "telefoon"];
   function vertaal(x) {
     Object.keys(x).forEach(function (k) {
       if (typeof x[k] === "string") { if (nietVertalen.indexOf(k) < 0) x[k] = TWA.t(x[k]); }
