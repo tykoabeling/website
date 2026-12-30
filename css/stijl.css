@@ -373,6 +373,18 @@ ul { padding: 0; list-style: none; }
 .veld input[type="number"] { max-width: 8rem; }
 .datums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
 .datums label { font-weight: 400; }
+.datums .hulp { grid-column: 1 / -1; }
+.veld legend span { font-weight: 400; color: var(--tekst-gedempt); }
+.formulier h2 { font-size: var(--kop-3); }
+.formulier .veld ~ h2, .formulier .vink ~ h2 { margin-top: 1rem; padding-top: 1.75rem; border-top: 1px solid #cfcabb; }
+.formulier .vink, .veld .vink { display: flex; align-items: center; gap: .7rem; min-height: 2.75rem; margin: 0; font-weight: 400; cursor: pointer; }
+.formulier .vink input { flex: none; width: 1.4rem; height: 1.4rem; min-height: 0; margin: 0; accent-color: var(--blad); }
+.gekozen { display: grid; grid-template-columns: clamp(6rem, 24vw, 11rem) minmax(0, 1fr); gap: 1rem; align-items: start; padding: .8rem; border-radius: var(--hoek); background: #e4ecdb; }
+.gekozen[hidden] { display: none; }
+.gekozen img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--hoek); }
+.gekozen img[src$=".svg"] { object-fit: contain; padding: 1rem; background: var(--jungle); }
+.gekozen p { margin-top: .25rem; font-size: 1.02rem; line-height: 1.4; }
+.ander-formulier { margin-top: 1.75rem; }
 .hulp { margin-top: .4rem; font-size: 1.02rem; line-height: 1.5; color: var(--tekst-gedempt); }
 .formulier .knop { font-family: inherit; font-size: inherit; cursor: pointer; }
 .licht .knop.knop-tweede { background: transparent; color: var(--blad); }
@@ -541,4 +553,10 @@ ul { padding: 0; list-style: none; }
   .menu, .menu::before, .stempel { animation: none !important; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
+}
+
+/* Heel smalle telefoons: alle drie de knoppen blijven in beeld */
+@media (max-width: 359px) {
+  .actiebalk div { gap: .3rem; padding-inline: .3rem; }
+  .actiebalk a { padding-inline: .45rem; gap: .3rem; font-size: .95rem; }
 }

@@ -74,7 +74,7 @@
       '<dl class="feiten">' + feiten.map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + v(f[1]) + "</dd></div>"; }).join("") + "</dl>" +
       (l.voorzieningen.length ? "<h4>Voorzieningen</h4>" + punten(l.voorzieningen) : "") +
       '<p class="verblijf-alleen">Alleen overnachting</p>' +
-      '<div class="verblijf-knoppen">' + (l.status ? "" : '<a class="knop" href="contact.html?verblijf=' + encodeURIComponent(l.id) + '">Vraag overnachting aan</a>') +
+      '<div class="verblijf-knoppen">' + (l.status ? "" : '<a class="knop" href="lodge-aanvraag.html?verblijf=' + encodeURIComponent(l.id) + '">Vraag dit verblijf aan</a>') +
       '<a class="verder" href="kaart.html#' + v(l.id) + '">Bekijk op de kaart</a></div></div></article>';
   }
 

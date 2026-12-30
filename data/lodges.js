@@ -6,6 +6,7 @@
    bijschrift = tekst onder de foto (mag je weglaten)
    galerij = extra foto’s onder de grote foto (mag je weglaten)
    video = bestandsnaam zonder .mp4 in assets/video/, met een naam-poster.webp ernaast (mag je weglaten)
+   hangmat: true = gasten slapen in een hangmat; het formulier vraagt dan of ze er zelf een meenemen (mag je weglaten)
    voorzieningen: [] = nog niet bekend */
 window.TWA = window.TWA || {};
 
@@ -21,5 +22,5 @@ TWA.lodges = [
   { id: "apoera", naam: "Lodge in Apoera", plaats: "Apoera, aan de Corantijn", soort: "Lodge", van: "partner", status: "", kort: "In een inheems dorp aan de Corantijnrivier, op de grens met Guyana.", foto: "apoera-1.webp", bijschrift: "De lodge van boven", alt: "Twee houten gebouwen met metalen daken tussen hoge bomen, gezien van boven", galerij: [
       { foto: "apoera-kreek.webp", alt: "Kreek met palmbladeren en zonlicht op het water", bijschrift: "Het water bij de lodge" },
       { foto: "apoera-bar.webp", alt: "Bar van ronde houten palen met palmblad en Surinaamse vlaggetjes", bijschrift: "Bar in Apoera" }
-    ], video: "apoera", slaapplaatsen: "In hangmatten, verdeeld over 2 kampen", voorzieningen: ["Keuken", "Bad en toilet", "Kampvuur aan het water", "Zwemmen in de kreek"] }
+    ], video: "apoera", hangmat: true, slaapplaatsen: "In hangmatten, verdeeld over 2 kampen", voorzieningen: ["Keuken", "Bad en toilet", "Kampvuur aan het water", "Zwemmen in de kreek"] }
 ];

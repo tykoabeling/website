@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lodge of appartement huren | True West Adventures</title>
+  <meta name="description" content="Vraag een lodge of appartement in West-Suriname aan: kies je verblijf, je nachten en met hoeveel personen je komt.">
+  <link rel="canonical" href="https://truewestadventures.nl/lodge-aanvraag.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:site_name" content="True West Adventures">
+  <meta property="og:title" content="Lodge of appartement huren">
+  <meta property="og:description" content="Vraag een lodge of appartement in West-Suriname aan: kies je verblijf, je nachten en met hoeveel personen je komt.">
+  <meta property="og:url" content="https://truewestadventures.nl/lodge-aanvraag.html">
+  <meta property="og:image" content="https://truewestadventures.nl/assets/img/delen.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#101a14">
+  <link rel="icon" href="./assets/logo/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/logo/apple-touch-icon.png">
+  <link rel="preload" href="./assets/fonts/bitter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/variabelen.css">
+  <link rel="stylesheet" href="./css/stijl.css">
+</head>
+<body>
+  <a class="sla-over" href="#inhoud">Naar de inhoud</a>
+  <header class="kop" data-kop></header>
+
+  <main id="inhoud">
+    <section class="paginakop">
+      <div class="binnen">
+        <h1>Huur een lodge of appartement</h1>
+        <p>Je aanvraag is vrijblijvend. We laten weten of het verblijf vrij is en wat het kost.</p>
+      </div>
+    </section>
+
+    <section class="sectie licht">
+      <div class="binnen contact">
+        <form class="formulier" id="aanvraag" data-soort="verblijf">
+          <h2>Waar en wanneer</h2>
+          <div class="veld">
+            <label for="verblijf">Welke lodge of welk appartement?</label>
+            <select id="verblijf" name="verblijf" required>
+              <option value="">Maak een keuze</option>
+            </select>
+          </div>
+          <div class="gekozen" id="gekozen" hidden></div>
+          <fieldset class="veld datums">
+            <legend>Welke nachten?</legend>
+            <div>
+              <label for="van">Aankomst</label>
+              <input id="van" name="van" type="date" required>
+            </div>
+            <div>
+              <label for="tot">Vertrek</label>
+              <input id="tot" name="tot" type="date" required>
+            </div>
+            <p class="hulp" id="nachten" role="status"></p>
+          </fieldset>
+          <label class="vink"><input type="checkbox" name="flexibel"> Mijn data kunnen ook iets schuiven</label>
+
+          <h2>Met wie</h2>
+          <div class="veld datums">
+            <div>
+              <label for="volwassenen">Volwassenen</label>
+              <input id="volwassenen" name="volwassenen" type="number" inputmode="numeric" min="1" max="99" required>
+            </div>
+            <div>
+              <label for="kinderen">Kinderen</label>
+              <input id="kinderen" name="kinderen" type="number" inputmode="numeric" min="0" max="99" value="0">
+            </div>
+          </div>
+          <div class="veld" id="leeftijdvak" hidden>
+            <label for="leeftijden">Hoe oud zijn de kinderen?</label>
+            <input id="leeftijden" name="leeftijden" type="text" maxlength="80" autocomplete="off" placeholder="Bijvoorbeeld 4 en 9 jaar">
+          </div>
+          <div class="veld" id="beddenvak">
+            <label for="bedden">Welke slaapplaatsen heb je nodig? <span>(niet verplicht)</span></label>
+            <input id="bedden" name="bedden" type="text" maxlength="160" autocomplete="off" placeholder="Bijvoorbeeld 1 tweepersoonsbed en 2 losse bedden">
+          </div>
+          <div class="veld" id="hangmatvak" hidden>
+            <label for="hangmat">Je slaapt hier in een hangmat. Neem je er zelf een mee?</label>
+            <select id="hangmat" name="hangmat">
+              <option>Weet ik nog niet</option>
+              <option>Ja, voor iedereen</option>
+              <option>Nee, we hebben hangmatten nodig</option>
+            </select>
+          </div>
+          <div class="veld">
+            <label for="delen">Wil je het verblijf voor jezelf?</label>
+            <select id="delen" name="delen">
+              <option>Maakt niet uit</option>
+              <option>Ja, het liefst alleen onze groep</option>
+              <option>Andere gasten erbij is goed</option>
+            </select>
+          </div>
+
+          <h2>Je aankomst</h2>
+          <div class="veld">
+            <label for="tijd">Hoe laat kom je ongeveer aan?</label>
+            <select id="tijd" name="tijd">
+              <option>Weet ik nog niet</option>
+              <option>In de ochtend</option>
+              <option>In de middag</option>
+              <option>In de avond</option>
+            </select>
+          </div>
+          <div class="veld">
+            <label for="vervoer">Hoe kom je naar het verblijf?</label>
+            <select id="vervoer" name="vervoer">
+              <option>Weet ik nog niet, denk graag mee</option>
+              <option>Met eigen of gehuurde auto</option>
+              <option>Met taxi of bus</option>
+              <option>Met een boot</option>
+            </select>
+          </div>
+          <fieldset class="veld">
+            <legend>Wil je hier meer over weten? <span>(niet verplicht)</span></legend>
+            <label class="vink"><input type="checkbox" name="info" value="Zelf koken"> Zelf koken</label>
+            <label class="vink"><input type="checkbox" name="info" value="Beddengoed en handdoeken"> Beddengoed en handdoeken</label>
+            <label class="vink"><input type="checkbox" name="info" value="Vervoer"> Vervoer</label>
+            <label class="vink"><input type="checkbox" name="info" value="Een adventure erbij"> Een adventure erbij</label>
+            <p class="hulp">Je huurt alleen het verblijf. Vervoer, eten, drinken en adventures horen er niet bij.</p>
+          </fieldset>
+
+          <h2>Jouw gegevens</h2>
+          <div class="veld">
+            <label for="naam">Je naam</label>
+            <input id="naam" name="naam" type="text" autocomplete="name" required>
+          </div>
+          <div class="veld">
+            <label for="telefoon">Telefoonnummer <span>(niet verplicht)</span></label>
+            <input id="telefoon" name="telefoon" type="tel" autocomplete="tel" maxlength="30">
+            <p class="hulp">Handig als je mailt, of als je op de dag van aankomst een ander nummer hebt.</p>
+          </div>
+          <div class="veld">
+            <label for="opmerkingen">Opmerkingen <span>(niet verplicht)</span></label>
+            <textarea id="opmerkingen" name="opmerkingen" rows="4" maxlength="1200" aria-describedby="opmerkinghulp"></textarea>
+            <p class="hulp" id="opmerkinghulp">Bijvoorbeeld een allergie, iemand die moeilijk loopt of een huisdier dat meekomt.</p>
+          </div>
+          <div class="knoppen">
+            <button class="knop" type="submit" value="whatsapp">Verder in WhatsApp</button>
+            <button class="knop knop-tweede" type="submit" value="email">Verder per e-mail</button>
+          </div>
+          <p class="hulp">Je bericht staat dan klaar. Je leest het na en verstuurt het zelf. Deze website bewaart je gegevens niet.</p>
+          <p class="melding" id="melding" role="status" hidden></p>
+        </form>
+
+        <div class="direct">
+          <h2>Liever direct contact?</h2>
+          <dl class="feiten" data-contactgegevens></dl>
+          <p class="ander-formulier">Wil je op avontuur? <a href="contact.html">Vraag een adventure aan</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="slangenrand" aria-hidden="true"></div>
+  <footer class="voet" data-voet></footer>
+
+  <script src="./data/site.js" defer></script>
+  <script src="./data/lodges.js" defer></script>
+  <script src="./js/onderdelen.js" defer></script>
+  <script src="./js/aanvraag.js" defer></script>
+  <script src="./js/scrollvlag.js" defer></script>
+</body>
+</html>

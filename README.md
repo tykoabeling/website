@@ -49,6 +49,8 @@ Pas de regels aan in `data/inpaklijsten.js`. Bij een tour kies je welke lijsten 
 
 Kopieer een blok in `data/lodges.js`. Is een lodge tijdelijk dicht? Zet dan bij `status` een korte tekst, bijvoorbeeld `"In aanbouw"`. De aanvraagknop verdwijnt dan vanzelf.
 
+Er zijn twee formulieren: `contact.html` voor adventures en `lodge-aanvraag.html` voor lodges en appartementen. Een nieuwe lodge staat vanzelf in het formulier. Slapen gasten er in een hangmat? Zet dan `hangmat: true` bij de lodge.
+
 ## De kaart
 
 In `data/kaart.js` staat per plek waar hij ligt en welk plaatje erbij hoort. Klopt een plek niet? Open Google Maps, houd je vinger op de juiste plek en neem de twee getallen over bij `plek`. Weet je een plek niet zeker, zet er dan `ongeveer: true` bij.

@@ -73,7 +73,7 @@
     "Bellen": "M6 3.500 9 3l1.700 4.200-2.100 1.700a12 12 0 0 0 6.500 6.500l1.700-2.100L21 15l-.5 3c-.2 1.500-1.300 2.500-2.800 2.400A15.500 15.500 0 0 1 3.600 6.300C3.500 4.800 4.500 3.700 6 3.500z",
     "Aanvraag": "M5 5h14v15H5zM5 9.500h14M9 3v4M15 3v4M8.500 14.500l2.300 2.200 4.500-4.400"
   };
-  balk.innerHTML = "<div>" + links.slice(0, 2).concat({ tekst: "Aanvraag", link: "contact.html" }).map(function (l) {
+  balk.innerHTML = "<div>" + links.slice(0, 2).concat({ tekst: "Aanvraag", link: /^lodge/.test(hier) ? "lodge-aanvraag.html" : "contact.html" }).map(function (l) {
     return a(l).replace(">", '><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="' + tekens[l.tekst] + '"/></svg>');
   }).join("") + "</div>";
   document.body.appendChild(balk);

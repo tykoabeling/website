@@ -1,65 +1,118 @@
-/* Aanvraagformulier: zet de antwoorden om in een WhatsApp-bericht of e-mail.
-   Er wordt niets opgeslagen of door de website zelf verstuurd. */
+/* De twee aanvraagformulieren: contact.html (adventure) en lodge-aanvraag.html (verblijf).
+   De antwoorden worden een WhatsApp-bericht of e-mail. Er wordt niets opgeslagen of door de website zelf verstuurd. */
 (function () {
   "use strict";
   var c = TWA.site.contact, v = TWA.veilig;
   var form = document.getElementById("aanvraag");
   var velden = form.elements;
-  var hulp = document.getElementById("groephulp");
   var melding = document.getElementById("melding");
+  var vraag = new URLSearchParams(location.search);
 
   function zoek(lijst, id) { return lijst.filter(function (x) { return x.id === id; })[0]; }
   function vul(select, lijst) { lijst.forEach(function (x) { select.add(new Option(x.naam, x.id)); }); }
-  vul(velden.tour, TWA.tours);
-  velden.tour.add(new Option("Geen adventure, alleen overnachten", "geen"));
-  velden.tour.add(new Option("Weet ik nog niet", "onbekend"));
-  vul(velden.verblijf, TWA.lodges.filter(function (l) { return !l.status; }));
+  function datum(d) { return d ? d.split("-").reverse().join("-") : ""; }
+  function dagErna(d, n) { var x = new Date(d + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); }
+  function tekstVan(veld) { return veld.value.trim(); }
 
-  // Keuze overnemen van bijv. contact.html?tour=stondansi
-  var vraag = new URLSearchParams(location.search);
-  if (zoek(TWA.tours, vraag.get("tour"))) velden.tour.value = vraag.get("tour");
-  if (zoek(TWA.lodges, vraag.get("verblijf"))) {
-    velden.verblijf.value = vraag.get("verblijf");
-    if (!velden.tour.value) velden.tour.value = "geen";
-  }
-
-  // Datums: niet in het verleden, en de einddatum niet voor de begindatum.
+  // Datums: niet in het verleden, en de einddatum niet voor de begindatum. Bij een verblijf is het minstens een nacht.
   var nu = new Date();
   var vandaag = nu.getFullYear() + "-" + ("0" + (nu.getMonth() + 1)).slice(-2) + "-" + ("0" + nu.getDate()).slice(-2);
-  velden.van.min = velden.tot.min = vandaag;
-  velden.van.addEventListener("change", function () { velden.tot.min = velden.van.value || vandaag; });
+  var nacht = form.dataset.soort === "verblijf" ? 1 : 0;
+  function grens() { velden.tot.min = dagErna(velden.van.value || vandaag, nacht); }
+  velden.van.min = vandaag;
+  velden.van.addEventListener("change", grens);
+  grens();
 
-  function groep() {
-    var t = zoek(TWA.tours, velden.tour.value), n = Number(velden.personen.value);
-    hulp.textContent = !t || !t.max ? "" :
-      n > t.max ? "Bij dit adventure gaan normaal maximaal " + t.max + " personen mee. Stuur je aanvraag gerust, dan kijken we wat er kan." :
-      "Bij dit adventure gaan maximaal " + t.max + " personen mee.";
-  }
-  velden.tour.addEventListener("change", groep);
-  velden.personen.addEventListener("input", groep);
-  groep();
+  // Elk formulier geeft een onderwerp en de regels van het bericht terug.
+  var formulieren = {
+    adventure: function () {
+      var hulp = document.getElementById("groephulp");
+      vul(velden.tour, TWA.tours);
+      velden.tour.add(new Option("Weet ik nog niet", "onbekend"));
+      // Keuze overnemen van bijv. contact.html?tour=stondansi
+      if (zoek(TWA.tours, vraag.get("tour"))) velden.tour.value = vraag.get("tour");
 
-  function datum(d) { return d ? d.split("-").reverse().join("-") : ""; }
-  function bericht() {
-    var t = zoek(TWA.tours, velden.tour.value), l = zoek(TWA.lodges, velden.verblijf.value);
-    var van = datum(velden.van.value), tot = datum(velden.tot.value);
-    var r = ["Hallo " + TWA.site.naam + ",", "", "Ik wil graag een aanvraag doen.", "",
-      "Naam: " + velden.naam.value.trim(),
-      "Adventure: " + (t ? t.naam : velden.tour.value === "geen" ? "geen, alleen overnachten" : "weet ik nog niet"),
-      "Periode: " + (van && tot ? van + " tot en met " + tot : van ? "vanaf " + van : tot ? "tot en met " + tot : "nog niet bekend"),
-      "Aantal personen: " + velden.personen.value];
-    if (l) r.push("Overnachting: " + l.naam);
-    if (velden.gezondheid.value.trim()) r.push("Allergieën of medisch: " + velden.gezondheid.value.trim());
-    if (velden.opmerkingen.value.trim()) r.push("", "Opmerkingen:", velden.opmerkingen.value.trim());
-    return r.join("\n");
-  }
+      function groep() {
+        var t = zoek(TWA.tours, velden.tour.value), n = Number(velden.personen.value);
+        hulp.textContent = !t || !t.max ? "" :
+          n > t.max ? "Bij dit adventure gaan normaal maximaal " + t.max + " personen mee. Stuur je aanvraag gerust, dan kijken we wat er kan." :
+          "Bij dit adventure gaan maximaal " + t.max + " personen mee.";
+      }
+      velden.tour.addEventListener("change", groep);
+      velden.personen.addEventListener("input", groep);
+      groep();
+
+      return function () {
+        var t = zoek(TWA.tours, velden.tour.value), van = datum(velden.van.value), tot = datum(velden.tot.value);
+        var r = ["Ik wil graag een adventure aanvragen.", "",
+          "Naam: " + tekstVan(velden.naam),
+          "Adventure: " + (t ? t.naam : "weet ik nog niet"),
+          "Periode: " + (van && tot ? van + " tot en met " + tot : van ? "vanaf " + van : tot ? "tot en met " + tot : "nog niet bekend"),
+          "Aantal personen: " + velden.personen.value];
+        if (tekstVan(velden.gezondheid)) r.push("Allergieën of medisch: " + tekstVan(velden.gezondheid));
+        return { onderwerp: "Aanvraag" + (t ? ": " + t.naam : ""), regels: r };
+      };
+    },
+
+    verblijf: function () {
+      var kaartje = document.getElementById("gekozen"), hulp = document.getElementById("nachten");
+      vul(velden.verblijf, TWA.lodges.filter(function (l) { return !l.status; }));
+      // Keuze overnemen van bijv. lodge-aanvraag.html?verblijf=apoera
+      var gevraagd = zoek(TWA.lodges, vraag.get("verblijf"));
+      if (gevraagd && !gevraagd.status) velden.verblijf.value = gevraagd.id;
+
+      function gekozen() { return zoek(TWA.lodges, velden.verblijf.value); }
+      function aantalNachten() { return Math.round((Date.parse(velden.tot.value) - Date.parse(velden.van.value)) / 864e5) || 0; }
+      function nachten(n) { return n + (n === 1 ? " nacht" : " nachten"); }
+      function toon() {
+        var l = gekozen(), n = aantalNachten();
+        kaartje.hidden = !l;
+        if (l) kaartje.innerHTML = '<img src="./assets/img/' + (l.foto ? "lodges/" + v(l.foto) : "kaart/" + (l.soort === "Lodge" ? "hut" : "huis") + ".svg") + '" width="1200" height="900" alt="' + v(l.foto ? l.alt : "") + '">' +
+          "<div><strong>" + v(l.naam) + "</strong><p>" + v(l.plaats) + "</p>" + (l.bijschrift ? "<p>Foto: " + v(l.bijschrift.charAt(0).toLowerCase() + l.bijschrift.slice(1)) + "</p>" : "") +
+          (l.slaapplaatsen ? "<p>Slapen: " + v(l.slaapplaatsen.charAt(0).toLowerCase() + l.slaapplaatsen.slice(1)) + "</p>" : "") +
+          (l.voorzieningen.length ? "<p>Aanwezig: " + v(l.voorzieningen.join(", ").toLowerCase()) + "</p>" : "") + "</div>";
+        document.getElementById("hangmatvak").hidden = !(l && l.hangmat);
+        document.getElementById("beddenvak").hidden = !!(l && l.hangmat);
+        document.getElementById("leeftijdvak").hidden = !(Number(velden.kinderen.value) > 0);
+        hulp.textContent = n > 0 ? "Dat is " + nachten(n) + "." : "";
+      }
+      form.addEventListener("input", toon);
+      form.addEventListener("change", toon);
+      toon();
+
+      return function () {
+        var l = gekozen(), kinderen = Number(velden.kinderen.value);
+        var info = [].filter.call(velden.info, function (x) { return x.checked; }).map(function (x) { return x.value.toLowerCase(); });
+        var r = ["Ik wil graag een verblijf huren.", "",
+          "Verblijf: " + l.naam,
+          "Aankomst: " + datum(velden.van.value),
+          "Vertrek: " + datum(velden.tot.value) + " (" + nachten(aantalNachten()) + ")"];
+        if (velden.flexibel.checked) r.push("Data: kunnen iets schuiven");
+        r.push("", "Volwassenen: " + velden.volwassenen.value);
+        r.push("Kinderen: " + (kinderen > 0 ? kinderen + (tekstVan(velden.leeftijden) ? " (" + tekstVan(velden.leeftijden) + ")" : "") : "geen"));
+        if (l.hangmat) r.push("Zelf een hangmat mee: " + velden.hangmat.value.toLowerCase());
+        else if (tekstVan(velden.bedden)) r.push("Slaapplaatsen: " + tekstVan(velden.bedden));
+        r.push("Verblijf voor onszelf: " + velden.delen.value.toLowerCase(), "",
+          "Aankomsttijd: " + velden.tijd.value.toLowerCase(),
+          "Vervoer: " + velden.vervoer.value.toLowerCase());
+        if (info.length) r.push("Meer weten over: " + info.join(", "));
+        r.push("", "Naam: " + tekstVan(velden.naam));
+        if (tekstVan(velden.telefoon)) r.push("Telefoon: " + tekstVan(velden.telefoon));
+        return { onderwerp: "Verblijf huren: " + l.naam, regels: r };
+      };
+    }
+  };
+  var maak = formulieren[form.dataset.soort]();
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var mail = e.submitter && e.submitter.value === "email";
-    var tekst = bericht(), t = zoek(TWA.tours, velden.tour.value), link;
+    var b = maak(), link;
+    var regels = ["Hallo " + TWA.site.naam + ",", ""].concat(b.regels);
+    if (tekstVan(velden.opmerkingen)) regels.push("", "Opmerkingen:", tekstVan(velden.opmerkingen));
+    var tekst = regels.join("\n");
     if (mail) {
-      link = "mailto:" + (c.emailBoekingen || c.email) + "?subject=" + encodeURIComponent("Aanvraag" + (t ? ": " + t.naam : "")) + "&body=" + encodeURIComponent(tekst.replace(/\n/g, "\r\n"));
+      link = "mailto:" + (c.emailBoekingen || c.email) + "?subject=" + encodeURIComponent(b.onderwerp) + "&body=" + encodeURIComponent(tekst.replace(/\n/g, "\r\n"));
       location.href = link;
     } else {
       link = "https://wa.me/" + c.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(tekst);
