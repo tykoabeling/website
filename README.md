@@ -49,6 +49,8 @@ Pas de regels aan in `data/inpaklijsten.js`. Bij een tour kies je welke lijsten 
 
 Kopieer een blok in `data/lodges.js`. Is een lodge tijdelijk dicht? Zet dan bij `status` een korte tekst, bijvoorbeeld `"In aanbouw"`. De aanvraagknop verdwijnt dan vanzelf.
 
+De regels over aankomst, huisdieren en aanbetaling staan bovenaan `data/lodges.js`, bij `verblijfRegels`. Ze gelden voor alle verblijven. Dezelfde afspraken staan ook in de tekst van `lodge-aanvraag.html`, `contact.html` en `adventures.html`.
+
 Er zijn twee formulieren: `contact.html` voor adventures en `lodge-aanvraag.html` voor lodges en appartementen. Een nieuwe lodge staat vanzelf in het formulier. Slapen gasten er in een hangmat? Zet dan `hangmat: true` bij de lodge.
 
 ## De kaart

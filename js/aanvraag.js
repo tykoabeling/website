@@ -92,6 +92,7 @@
         r.push("Kinderen: " + (kinderen > 0 ? kinderen + (tekstVan(velden.leeftijden) ? " (" + tekstVan(velden.leeftijden) + ")" : "") : "geen"));
         if (l.hangmat) r.push("Zelf een hangmat mee: " + velden.hangmat.value.toLowerCase());
         else if (tekstVan(velden.bedden)) r.push("Slaapplaatsen: " + tekstVan(velden.bedden));
+        if (tekstVan(velden.huisdier)) r.push("Huisdier: " + tekstVan(velden.huisdier));
         r.push("Verblijf voor onszelf: " + velden.delen.value.toLowerCase(), "",
           "Aankomsttijd: " + velden.tijd.value.toLowerCase(),
           "Vervoer: " + velden.vervoer.value.toLowerCase());

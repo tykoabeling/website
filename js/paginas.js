@@ -66,7 +66,7 @@
   function teken(naam) { return '<img src="./assets/img/kaart/' + v(naam) + '.svg" alt="" width="48" height="48" loading="lazy" decoding="async">'; }
   function lodgeBlok(l) {
     var s = verblijven.filter(function (x) { return x.soort === l.soort; })[0] || verblijven[0];
-    var feiten = [["Plaats", l.plaats], ["Van", l.van === "partner" ? "Een van onze partners" : l.van === "eigen" ? "True West Adventures" : ""], ["Slaapplaatsen", l.slaapplaatsen], ["Status", l.status], ["Prijs", l.status ? "" : "Op aanvraag, per verblijf"]].filter(function (f) { return f[1]; });
+    var feiten = [["Plaats", l.plaats], ["Van", l.van === "partner" ? "Een van onze partners" : l.van === "eigen" ? "True West Adventures" : ""], ["Slaapplaatsen", l.slaapplaatsen], ["Status", l.status], ["Prijs", l.status ? "" : "Op aanvraag, per verblijf"]].concat(l.status ? [] : TWA.verblijfRegels).filter(function (f) { return f[1]; });
     return '<article class="verblijf" id="' + v(l.id) + '">' +
       (l.foto ? "<figure>" + foto("lodges", l, 1200, 900) + (l.bijschrift ? "<figcaption>" + v(l.bijschrift) + "</figcaption>" : "") + "</figure>" : '<div class="verblijf-teken">' + teken(s.teken) + "<span>Foto volgt</span></div>") +
       (l.galerij ? '<div class="verblijf-extra">' + l.galerij.map(function (g) { return "<figure>" + foto("lodges", g, 1200, 900) + "<figcaption>" + v(g.bijschrift) + "</figcaption></figure>"; }).join("") + "</div>" : "") + film(l, 960, 540) +

@@ -31,7 +31,7 @@
     <section class="paginakop">
       <div class="binnen">
         <h1>Huur een lodge of appartement</h1>
-        <p>Je aanvraag is vrijblijvend. We laten weten of het verblijf vrij is en wat het kost.</p>
+        <p>Je aanvraag is vrijblijvend. We laten weten of het verblijf vrij is en wat het kost. Een aanbetaling is niet nodig.</p>
       </div>
     </section>
 
@@ -96,15 +96,22 @@
             </select>
           </div>
 
+          <div class="veld">
+            <label for="huisdier">Neem je een huisdier mee? <span>(niet verplicht)</span></label>
+            <input id="huisdier" name="huisdier" type="text" maxlength="80" autocomplete="off" placeholder="Bijvoorbeeld 1 kleine hond" aria-describedby="huisdierhulp">
+            <p class="hulp" id="huisdierhulp">Huisdieren zijn welkom in overleg.</p>
+          </div>
+
           <h2>Je aankomst</h2>
           <div class="veld">
             <label for="tijd">Hoe laat kom je ongeveer aan?</label>
-            <select id="tijd" name="tijd">
+            <select id="tijd" name="tijd" aria-describedby="tijdhulp">
               <option>Weet ik nog niet</option>
               <option>In de ochtend</option>
               <option>In de middag</option>
               <option>In de avond</option>
             </select>
+            <p class="hulp" id="tijdhulp">De tijden van aankomst en vertrek spreken we samen af.</p>
           </div>
           <div class="veld">
             <label for="vervoer">Hoe kom je naar het verblijf?</label>
@@ -137,7 +144,7 @@
           <div class="veld">
             <label for="opmerkingen">Opmerkingen <span>(niet verplicht)</span></label>
             <textarea id="opmerkingen" name="opmerkingen" rows="4" maxlength="1200" aria-describedby="opmerkinghulp"></textarea>
-            <p class="hulp" id="opmerkinghulp">Bijvoorbeeld een allergie, iemand die moeilijk loopt of een huisdier dat meekomt.</p>
+            <p class="hulp" id="opmerkinghulp">Bijvoorbeeld een allergie of iemand die moeilijk loopt.</p>
           </div>
           <div class="knoppen">
             <button class="knop" type="submit" value="whatsapp">Verder in WhatsApp</button>

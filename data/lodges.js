@@ -10,6 +10,13 @@
    voorzieningen: [] = nog niet bekend */
 window.TWA = window.TWA || {};
 
+// Geldt voor alle verblijven. Een regel weg = hij staat niet meer op de site.
+TWA.verblijfRegels = [
+  ["Aankomst en vertrek", "Tijden in overleg"],
+  ["Huisdieren", "Welkom in overleg"],
+  ["Aanbetaling", "Niet nodig"]
+];
+
 TWA.lodges = [
   { id: "post-utrecht", naam: "Lodge Lokono Shikuabana", plaats: "Voorheen Post Utrecht, tegenover Wageningen", soort: "Lodge", van: "eigen", status: "", kort: "Onze eigen lodge, in het inheemse dorp aan de Nickerierivier. Veel mensen kennen het dorp nog als Post Utrecht.", foto: "post-utrecht-dorp.webp", bijschrift: "Het dorp van boven. Foto van de lodge volgt.", alt: "Huizen tussen de bomen aan de Nickerierivier, met steigers en een boot, gezien van boven", slaapplaatsen: "", voorzieningen: [] },
   { id: "wageningen", naam: "Appartement Wageningen", plaats: "Wageningen, Nickerie", soort: "Appartement", van: "partner", status: "", kort: "Een appartement met bedden en airco, op 5 minuten lopen van de Nickerierivier.", foto: "wageningen-1.webp", bijschrift: "Wageningen van boven", alt: "Wageningen van boven, met huizen tussen het groen en bos aan de horizon", galerij: [
