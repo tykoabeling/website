@@ -26,5 +26,8 @@ TWA.dierenkaart = [
   { id: "steltkluut", naam: "Steltkluut", leeft: "moeras", teken: "steltkluut", foto: "", tip: "Zwart en wit, op heel lange roze poten.", plekken: ["bigi-pan"] },
   { id: "kaaiman", naam: "Brilkaaiman", leeft: "rivier", teken: "kaaiman", foto: "kaaiman.webp", tip: "In het donker lichten zijn ogen op.", plekken: ["maratakka", "maratakka-expeditie", "bigi-pan", "stondansi", "donderskamp", "wonotobo", "tapoeripa"] },
   { id: "leguaan", naam: "Groene leguaan", leeft: "rivier", teken: "leguaan", foto: "leguaan.webp", tip: "Ligt te zonnen op takken boven de rivier.", plekken: ["wonotobo", "bigi-pan"] },
-  { id: "slang", naam: "Slang", leeft: "rivier", teken: "slang", foto: "slang.webp", tip: "Elke soort telt. Kijk van een afstand.", plekken: ["maratakka", "maratakka-expeditie", "tapoeripa"] }
+  { id: "slang", naam: "Slang", leeft: "rivier", teken: "slang", foto: "slang.webp", tip: "Elke soort telt. Kijk van een afstand.", plekken: ["maratakka", "maratakka-expeditie", "tapoeripa"] },
+  { id: "tijgerreiger", naam: "Tijger\u00ADreiger", leeft: "rivier", teken: "tijgerreiger", foto: "tijgerreiger.webp", tip: "Oranje met zwarte strepen. Staat doodstil langs de oever.", plekken: ["maratakka", "maratakka-expeditie", "stondansi", "donderskamp", "tapoeripa"] },
+  { id: "konkoni", naam: "Konkoni", leeft: "rivier", teken: "konkoni", foto: "konkoni.webp", tip: "Kijk op de grond, aan de rand van het bos. Hij rent snel weg.", plekken: ["maratakka"] },
+  { id: "wasbeer", naam: "Krabben\u00ADetende wasbeer", leeft: "moeras", teken: "wasbeer", foto: "wasbeer.webp", tip: "Zoek naar zijn zwarte masker. Overdag slaapt hij vaak in een boom.", plekken: ["nickerie"] }
 ];

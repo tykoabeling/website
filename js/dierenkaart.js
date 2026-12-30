@@ -43,7 +43,7 @@
       d.tipvak = document.createElement("details");
       d.tipvak.innerHTML = '<summary><img src="./assets/img/kaart/' + v(d.teken) + '.svg" width="48" height="48" alt="">' + v(d.naam) + '</summary><div class="tip">' +
         (d.foto ? '<img src="./assets/img/wildlife/' + v(d.foto) + '" width="1000" height="1000" loading="lazy" decoding="async" alt="">' : "") +
-        "<div><p>" + v(d.tip) + "</p><p><strong>Vaak te zien bij:</strong> " + v(d.plekken.map(kort).filter(Boolean).join(", ")) + '</p><p class="gezien-op"></p></div></div>';
+        "<div><p>" + v(d.tip) + "</p><p><strong>Te zien bij:</strong> " + v(d.plekken.map(kort).filter(Boolean).join(", ")) + '</p><p class="gezien-op"></p></div></div>';
       tips.appendChild(d.tipvak);
     });
   });

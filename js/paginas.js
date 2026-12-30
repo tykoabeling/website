@@ -13,7 +13,7 @@
   function metFoto(x) { return x.foto; }
 
   var uitvoering = {
-    "eigen": { kort: "Eigen adventure", lang: "Door True West Adventures" },
+    "eigen": { kort: "TWA adventures", lang: "Door True West Adventures" },
     "partner-gids": { kort: "Altijd met onze gids", lang: "Door een andere organisatie, altijd met onze gids" },
     "partner": { kort: "Onze gids kan mee", lang: "Door een andere organisatie, onze gids kan mee" }
   };
