@@ -348,7 +348,7 @@
       "<h2>" + v(t.naam) + "</h2><p>" + v(p.k.route || p.k.ligging) + "</p>" +
       (p.route ? '<p class="kaartje-route">Volg de rode stippellijn vanaf ' + v(t.vertrek) + "</p>" : "") +
       (dieren.length ? '<a class="kaartje-dieren" href="dierenkaart.html#' + v(t.id) + '"><span>Dieren die je hier vaak ziet</span>' + dieren.map(function (d) { return '<img src="./assets/img/kaart/' + v(d.teken) + '.svg" width="48" height="48" alt="' + v(d.naam.replace(/\u00AD/g, "")) + '">'; }).join("") + "</a>" : "") +
-      (info ? '<a class="knop" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=' + p.k.plek.join("%2C") + '">Open in Google Maps</a>' : '<a class="knop" href="' + (trip ? "adventures.html#" : "lodges.html#") + v(t.id) + '">' + (trip ? "Bekijk deze trip" : "Bekijk dit verblijf") + "</a>") +
+      (info ? '<a class="knop" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=' + p.k.plek.join("%2C") + '">Open in Google Maps</a>' : '<a class="knop" href="' + (trip ? "adventures.html#" : "lodges.html#") + v(t.id) + '">' + (trip ? "Bekijk dit adventure" : "Bekijk dit verblijf") + "</a>") +
       (p.k.ongeveer ? '<p class="hulp">De plek op de kaart is bij benadering.</p>' : "") + "</div>";
     kaartje.hidden = false;
     kaartje.querySelector("button").addEventListener("click", sluit);
@@ -390,7 +390,7 @@
   plekken.forEach(function (p) { if (p.route && starts.indexOf(p.bron.vertrek) < 0) starts.push(p.bron.vertrek); });
   starts.forEach(function (plaats) {
     var groep = document.createElement("div");
-    groep.setAttribute("role", "group"); groep.setAttribute("aria-label", "Trips vanaf " + plaats);
+    groep.setAttribute("role", "group"); groep.setAttribute("aria-label", "Adventures vanaf " + plaats);
     groep.innerHTML = "<h2>Start in " + v(plaats) + "</h2><div></div>";
     plekken.forEach(function (p) {
       if (!p.route || p.bron.vertrek !== plaats) return;

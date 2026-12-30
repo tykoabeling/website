@@ -24,7 +24,7 @@ TWA.kaart = [
     route: "Met de boot over de Nickerierivier, langs Tapoeripa." },
   { trip: "donderskamp", label: "Donderskamp", plek: [5.3507, -56.3667], teken: "ara", ligging: "Aan de Wayomborivier, voorbij Tapoeripa.",
     route: "Met de boot langs Tapoeripa en dan de Wayombo op." },
-  { trip: "tapoeripa", label: "Tapoeripa", plek: [5.3753, -56.5537], teken: "ijsvogel", ligging: "Aan de Nickerierivier.",
+  { trip: "tapoeripa", label: "Tapoeripa", plek: [5.3753, -56.5537], teken: "ijsvogel", ligging: "Inheems dorp aan de Nickerierivier.",
     route: "Ongeveer 2 tot 4 uur varen over de Nickerierivier." },
   { trip: "waterloo", label: "Waterloo", plek: [5.935, -56.9626], teken: "aap", ligging: "Aan de Nickerierivier, vlak bij Nieuw Nickerie.",
     route: "Over de weg langs de Nickerierivier. Het is vlakbij." },

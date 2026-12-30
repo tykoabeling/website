@@ -9,6 +9,7 @@
                   ""             = nog niet bekend, er wordt niets getoond
    - soort        onder welk kopje de tour staat op de pagina Adventures:
                   "dag", "dag-of-langer", "meerdaags" of "op-maat"
+   - teken        plaatje uit assets/img/kaart/ als er nog geen foto is
    - foto         bestandsnaam in assets/img/adventures/ ("" = nog geen foto)
    - galerij      extra foto's: [{ foto: "naam.webp", alt: "wat je ziet", bijschrift: "tekst eronder" }]
    - video        bestandsnaam zonder .mp4 in assets/video/ (met een naam-poster.webp ernaast)
@@ -25,10 +26,10 @@ TWA.tours = [
     vertrek: "Wageningen",
     naam: "Maratakkarivier",
     max: 6,
-    kort: "Varen over donker, stil water, met aan beide kanten bos. Blijf je slapen, dan kies je uit een appartement, een lodge of een hangmat in het bos.",
+    kort: "Varen over een stille zijrivier van de Nickerierivier, op zoek naar reuzenotters, ara’s en brulapen. Voor een dag, of met overnachting.",
     meer: [
-      "De Maratakka is een stille zijrivier van de Nickerierivier. Het water is donker en het bos staat tot aan de oever. Je vaart rustig, zodat je dieren hoort en ziet voordat ze weg zijn.",
-      "Dieren zijn vroeg in de ochtend en tegen de avond het actiefst. Daarom gaan we vooral dan het water op om ze te zoeken."
+      "Het water is donker en het bos staat tot aan de oever. We varen rustig, zodat je dieren hoort en ziet voordat ze weg zijn.",
+      "Dieren zijn vroeg in de ochtend en tegen de avond het actiefst. Daarom gaan we vooral dan het water op."
     ],
     dieren: ["Reuzenotters", "Blauwgele ara’s", "Luiaards", "Rode brulapen", "Toekans", "Brilkaaimannen", "Slangen, zoals de anaconda"],
     slapen: [
@@ -39,7 +40,7 @@ TWA.tours = [
     dierenGeluk: ["Lamantijn (zeekoe)"],
     uitvoering: "eigen",
     soort: "dag-of-langer",
-    duur: "Dagtrip tot 4 dagen", niveau: "", groep: "1 tot 6 personen, grotere groepen met 2 boten",
+    duur: "1 tot 4 dagen", niveau: "", groep: "1 tot 6 personen, grotere groepen met 2 boten",
     foto: "maratakka-1.webp",
     alt: "Kamp met zeilen en een hangmat tussen de bomen, direct aan het water van de Maratakka",
     galerij: [
@@ -47,7 +48,7 @@ TWA.tours = [
       { foto: "maratakka-3.webp", alt: "Gids zit op de oever van de Maratakka, met de boot in het water", bijschrift: "Pauze met onze gids langs de Maratakka" }
     ],
     video: "maratakka",
-    hoogtepunten: ["Varen door dicht regenwoud", "Kans om reuzenotters en ara’s te zien", "’s Morgens en ’s avonds dieren zoeken"],
+    hoogtepunten: ["Stil varen door dicht regenwoud", "Slapen in een appartement, lodge of hangmat", "Met onze eigen boot en gids"],
     inbegrepen: [],
     inpaklijst: ["basis", "kamp"]
   },
@@ -56,7 +57,7 @@ TWA.tours = [
     vertrek: "Wageningen",
     naam: "Expeditie einde Maratakka",
     max: 4,
-    kort: "Naar het einde van de Maratakkarivier. De route is moeilijk begaanbaar, omdat er veel omgevallen bomen in het water liggen.",
+    kort: "Tot aan het einde van de Maratakkarivier. Dit is het zwaarste adventure dat we varen.",
     meer: [
       "Hoe verder je de rivier op gaat, hoe smaller hij wordt. Hij kronkelt door moeras, palmen en hoog bos. Hier komen maar weinig mensen.",
       "Omgevallen bomen versperren soms de weg. Dan moet de boot eromheen, eroverheen of eronderdoor. Reken erop dat je nat wordt, meehelpt en eenvoudig slaapt."
@@ -70,7 +71,7 @@ TWA.tours = [
     galerij: [
       { foto: "expeditie-maratakka-1.webp", alt: "Uitzicht over de punt van een rood met witte houten boot op de Maratakka, met bos aan beide oevers", bijschrift: "Per boot verder de rivier op" }
     ], video: "",
-    hoogtepunten: ["Varen tot het einde van de rivier", "Omgevallen bomen passeren", "Kamperen onderweg"],
+    hoogtepunten: ["Varen tot het einde van de rivier", "Zelf meehelpen onderweg", "Kamperen in het bos"],
     inbegrepen: [],
     inpaklijst: ["basis", "kamp"]
   },
@@ -79,9 +80,9 @@ TWA.tours = [
     vertrek: "Wageningen",
     naam: "Stondansi",
     max: 6,
-    kort: "Een bebost eiland midden in de rivier, omringd door rotsen en stroomversnellingen. Onderweg kom je langs Tapoeripa.",
+    kort: "Een bebost eiland midden in de Nickerierivier, tussen rotsen en stroomversnellingen.",
     meer: [
-      "Je vaart de Nickerierivier op. Bij Stondansi verandert het water: rotsen, stroomversnellingen en eilandjes vol bomen.",
+      "Onderweg kom je langs het inheemse dorp Tapoeripa. Daarna wordt de rivier steeds ruiger, met kleine eilanden vol bomen.",
       "In de jaren zestig was hier een stuwmeer gepland. Dat is er nooit gekomen, dus de rivier stroomt nog vrij."
     ],
     dieren: ["Reigers en ijsvogels", "Papegaaien en ara’s", "Apen langs de oever", "Kaaimannen"],
@@ -100,7 +101,7 @@ TWA.tours = [
       { foto: "stondansi-6.webp", alt: "Boot tussen de rotsen, met zeilen onder de bomen op de oever", bijschrift: "Aangelegd bij Stondansi" }
     ],
     video: "",
-    hoogtepunten: ["Stondansi-eiland", "Langs Tapoeripa varen", "Rotsen en stroomversnellingen", "Varen met onze eigen boot en gids"],
+    hoogtepunten: ["Varen door stroomversnellingen", "Aanleggen bij Stondansi-eiland", "Met onze eigen boot en gids"],
     inbegrepen: [],
     inpaklijst: ["basis", "kamp"]
   },
@@ -109,11 +110,10 @@ TWA.tours = [
     vertrek: "Wageningen",
     naam: "Tapoeripa",
     max: 6,
-    kort: "Met de boot over de Nickerierivier naar het inheemse dorp Tapoeripa. Je blijft 1 tot 3 nachten.",
+    kort: "Met de boot naar het inheemse dorp Tapoeripa, waar je 1 tot 3 nachten blijft.",
     meer: [
-      "Vanaf Wageningen is het ongeveer 2 tot 4 uur varen. Tapoeripa ligt op de route naar Stondansi en Donderskamp.",
-      "In het dorp maak je kennis met de inheemse cultuur. Je bent er te gast, dus vraag altijd toestemming voordat je iemand op de foto zet.",
-      "Als het donker is, ga je met de gids op zoek naar slangen en kaaimannen."
+      "Vanaf Wageningen is het ongeveer 2 tot 4 uur varen over de Nickerierivier.",
+      "Je bent te gast in het dorp. Vraag daarom altijd toestemming voordat je iemand op de foto zet."
     ],
     dieren: ["Reuzenotters", "Slangen", "Kaaimannen", "Vogels langs de rivier"],
     slapen: [
@@ -123,7 +123,7 @@ TWA.tours = [
     soort: "meerdaags",
     duur: "2 tot 4 dagen", niveau: "", groep: "2 tot 6 personen",
     foto: "tapoeripa.webp", alt: "Bord met de tekst Welkom in Tapoeripa", galerij: [], video: "",
-    hoogtepunten: ["Het inheemse dorp bezoeken", "Kennismaken met de cultuur", "’s Avonds slangen en kaaimannen zoeken"],
+    hoogtepunten: ["Kennismaken met de inheemse cultuur", "’s Avonds slangen en kaaimannen zoeken", "Slapen in een hangmat"],
     inbegrepen: [],
     inpaklijst: ["basis", "kamp"]
   },
@@ -132,10 +132,10 @@ TWA.tours = [
     vertrek: "Wageningen",
     naam: "Donderskamp",
     max: 5,
-    kort: "Per boot naar een inheems dorp aan de Wayomborivier. Onderweg kom je langs Tapoeripa.",
+    kort: "Per boot naar een inheems dorp aan de Wayomborivier.",
     meer: [
-      "Donderskamp is een dorp van de Kalina, die het zelf Konomerume noemen. Je komt er alleen per boot of met een klein vliegtuig.",
-      "De Wayomborivier loopt door laag, nat bos. Je bent te gast in een dorp waar mensen wonen. Vraag daarom altijd toestemming voordat je iemand op de foto zet."
+      "Donderskamp is een dorp van de Kalina, die het zelf Konomerume noemen. Je komt er alleen per boot of met een klein vliegtuig. Onderweg vaar je langs Tapoeripa.",
+      "De Wayombo loopt door laag, nat bos. In het dorp ben je te gast. Vraag daarom altijd toestemming voordat je iemand op de foto zet."
     ],
     dieren: ["Reigers en ijsvogels", "Papegaaien en ara’s", "Apen langs de oever", "Kaaimannen"],
     dierenGeluk: ["Reuzenotters", "Lamantijn (zeekoe)"],
@@ -148,7 +148,7 @@ TWA.tours = [
       { foto: "tapoeripa.webp", alt: "Bord met de tekst Welkom in Tapoeripa", bijschrift: "Onderweg langs Tapoeripa" }
     ],
     video: "",
-    hoogtepunten: ["Inheems dorp Donderskamp", "Langs Tapoeripa varen", "Kamp in het bos"],
+    hoogtepunten: ["Het dorp Donderskamp bezoeken", "Varen over twee rivieren", "Slapen in een kamp in het bos"],
     inbegrepen: [],
     inpaklijst: ["basis", "kamp"]
   },
@@ -157,19 +157,19 @@ TWA.tours = [
     vertrek: "Nieuw Nickerie",
     naam: "Waterloo",
     max: 10,
-    kort: "Wandelen door het bos van een oude plantage. Tussen de bomen liggen nog machines, waterwerken en resten van gebouwen.",
+    kort: "Wandelen over een oude suikerplantage, waar het bos het heeft overgenomen.",
     meer: [
-      "Waterloo was een suikerplantage aan de Nickerierivier. Later werden hier ook kokospalmen geplant. Het bos heeft het terrein weer overgenomen.",
-      "Er zijn door de jaren heen machines weggehaald, maar een aantal ligt er nog. Ook zie je de oude waterwerken en wat er over is van de gebouwen.",
-      "Het Rijksmuseum in Amsterdam bewaart foto’s van de gebouwen van rond 1905. Onderweg vertelt de gids wat hier stond."
+      "Na de suiker werden hier kokospalmen geplant. Later raakte de plantage verlaten.",
+      "In de loop van de jaren zijn er machines weggehaald, maar een aantal staat er nog. De gids vertelt wat je ziet en hoe het vroeger werkte.",
+      "Het Rijksmuseum in Amsterdam bewaart foto’s van de gebouwen van rond 1905."
     ],
     dieren: ["Doodshoofdaapjes", "Papegaaien", "Vogels van bos en rivier"],
     dierenGeluk: ["Andere apensoorten"],
     uitvoering: "eigen",
     soort: "dag",
-    duur: "Dagtrip", niveau: "", groep: "",
+    duur: "1 dag", niveau: "", groep: "",
     foto: "waterloo-1.webp", alt: "Doodshoofdaapje op een tak tussen de bomen bij Waterloo", galerij: [], video: "",
-    hoogtepunten: ["Oude machines in het bos", "Waterwerken van de plantage", "Resten van de gebouwen", "Veel apen"],
+    hoogtepunten: ["Oude machines en waterwerken", "Resten van de gebouwen", "Veel apen"],
     inbegrepen: [],
     inpaklijst: ["basis", "wandelen"]
   },
@@ -181,8 +181,8 @@ TWA.tours = [
     kort: "Watervallen in de Corantijnrivier, diep in het binnenland van West-Suriname.",
     meer: [
       "Eerst reis je van Nieuw Nickerie naar Apoera. Dat kan met de auto of met de boot. In Apoera stap je op de boot naar Wonotobo.",
-      "De Wonotobovallen liggen in de Corantijn, bij de grens met Guyana. Het is niet één waterval: de rivier splitst zich in tientallen stromen tussen zwarte rotsen en beboste eilanden.",
-      "Met een boot kom je de vallen niet over. In de buurt zijn oude rotstekeningen gevonden, van ver voor de komst van de Europeanen."
+      "Het is niet één waterval. Bij de grens met Guyana splitst de rivier zich in tientallen stromen, tussen zwarte rotsen en beboste eilanden. Met een boot kom je er niet overheen.",
+      "In de buurt zijn oude rotstekeningen gevonden, van ver voor de komst van de Europeanen."
     ],
     dieren: ["Ara’s en papegaaien", "Toekans", "Apen", "Kaaimannen"],
     dierenGeluk: ["Reuzenotters", "Tapir"],
@@ -203,21 +203,22 @@ TWA.tours = [
     vertrek: "Nieuw Nickerie",
     naam: "Bigi Pan",
     max: 12,
-    kort: "Een uitgestrekt moerasgebied met ondiep water, bekend om zijn vele vogels. Blijf je slapen, dan kan dat in een lodge boven het water, ook in een slaapkamer met bedden.",
+    kort: "Ondiep water, slik en mangrove vol vogels. Voor een dag, of met een nacht in een lodge boven het water.",
     meer: [
-      "Bigi Pan is sinds 1987 een beschermd beheersgebied aan de kust: ondiep water, slik en mangrove. Elk jaar komen hier honderdduizenden steltlopers eten. Een deel van hen komt uit Noord-Amerika.",
-      "Tegen zonsondergang zoeken de rode ibissen hun slaapbomen op."
+      "Bigi Pan is sinds 1987 een beschermd beheersgebied. Elk jaar komen hier honderdduizenden steltlopers eten, een deel van hen uit Noord-Amerika.",
+      "Tegen zonsondergang zoeken de rode ibissen hun slaapbomen op.",
+      "Blijf je slapen? In de lodge kun je ook kiezen voor een slaapkamer met bedden."
     ],
     dieren: ["Rode ibissen", "Steltlopers", "Reigers", "Roofvogels", "Kaaimannen"],
     dierenGeluk: ["Flamingo’s"],
     uitvoering: "partner",
     soort: "dag-of-langer",
-    duur: "Dagtrip tot 3 dagen", niveau: "", groep: "",
+    duur: "1 tot 3 dagen", niveau: "", groep: "",
     foto: "bigi-pan-1.webp", alt: "Twee steltlopers en een groep rode ibissen in het ondiepe water van Bigi Pan",
     galerij: [
       { foto: "bigi-pan-2.webp", alt: "Houten lodge op palen boven het water van Bigi Pan, met de zon er vlak achter", bijschrift: "Een van de lodges bij Bigi Pan" }
     ], video: "",
-    hoogtepunten: ["Kans om rode ibissen te zien"],
+    hoogtepunten: ["Rode ibissen bij zonsondergang", "Varen door het Jamaerkanaal", "Slapen boven het water"],
     inbegrepen: [],
     inpaklijst: ["basis"]
   },
@@ -226,30 +227,30 @@ TWA.tours = [
     vertrek: "Nieuw Nickerie",
     naam: "Heel Nickerie",
     max: 5,
-    kort: "Een rondleiding langs alles wat er in Nickerie te zien is, van de markt tot de rijstvelden in de polders, met een korte stop bij Waterloo.",
+    kort: "Een rondleiding langs alles wat er in Nickerie te zien is.",
     meer: [
-      "Nickerie is het rijstdistrict van Suriname. Je rijdt langs polders en sluizen, loopt over de markt en ziet hoe mensen hier wonen en werken.",
+      "Nickerie is het rijstdistrict van Suriname. Onderweg zie je hoe de mensen hier wonen en werken.",
       "Op zondag is de markt meestal dicht. Kies dus liever een andere dag."
     ],
     dieren: ["Reigers in de rijstvelden", "Slakkenwouwen", "Doodshoofdaapjes bij Waterloo"],
     dierenGeluk: ["Rode ibissen"],
     uitvoering: "eigen",
     soort: "dag",
-    duur: "Hele dag", niveau: "", groep: "",
-    foto: "", alt: "", galerij: [], video: "",
-    hoogtepunten: ["De markt", "Polders en rijstvelden", "Korte stop bij de oude plantage Waterloo"],
+    duur: "1 dag", niveau: "", groep: "",
+    foto: "", teken: "reiger", alt: "", galerij: [], video: "",
+    hoogtepunten: ["De markt van Nieuw Nickerie", "Polders, sluizen en rijstvelden", "Een korte stop bij Waterloo"],
     inbegrepen: [],
     inpaklijst: ["basis"]
   },
   {
     id: "op-maat",
-    naam: "Trip op maat",
+    naam: "Adventure op maat",
     max: 0,
     kort: "Vertel ons wat je wilt zien en hoeveel tijd je hebt. Dan maken we samen een route.",
     uitvoering: "",
     soort: "op-maat",
     duur: "In overleg", niveau: "", groep: "",
-    foto: "", alt: "", galerij: [], video: "",
+    foto: "", teken: "kompas", alt: "", galerij: [], video: "",
     hoogtepunten: [],
     inbegrepen: [],
     inpaklijst: ["basis"]

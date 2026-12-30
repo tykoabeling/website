@@ -81,6 +81,8 @@ Kopieer een regel in `data/wildlife.js`. Dieren met een foto komen als kaart bov
 - Bestandsnamen: kleine letters, geen spaties, bijvoorbeeld `waterloo-1.webp`.
 - Houd een foto onder ongeveer 300 kB. AVIF mag ook en is vaak kleiner.
 - Vervang je een foto, geef de nieuwe dan een **andere naam**. Browsers bewaren oude beelden 30 dagen.
+- Nog geen foto van een tour? Zet dan bij `teken` een plaatje uit `assets/img/kaart/`, bijvoorbeeld `"reiger"`.
+- Verandert de kaart of de dierenkaart flink? De twee voorbeelden op de homepage zijn gewone beelden: `kaart-voorbeeld.webp` en `dierenkaart-voorbeeld.webp`.
 - Extra foto’s bij een tour zet je in `galerij`. Met `bijschrift` zet je er tekst onder.
 
 ## Uploaden bij mijn.host
@@ -97,7 +99,7 @@ Daarna: meld `https://truewestadventures.nl/sitemap.xml` aan in Google Search Co
 
 ## Nog controleren
 
-- Dierenkaart: klopt de lijst per trip? Zie `plekken` in `data/dierenkaart.js`.
+- Dierenkaart: klopt de lijst per adventure? Zie `plekken` in `data/dierenkaart.js`.
 - Inpaklijsten: voorstel, laten nakijken door een gids.
 - Dieren per tour (`dieren` in `data/tours.js`) en de pagina `veiligheid.html`: laten nakijken door een gids.
 - Soorten laten bevestigen: rode buizerd en papegaaislang. Zie `controleren: true` in `data/wildlife.js`.

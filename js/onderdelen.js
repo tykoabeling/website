@@ -62,7 +62,7 @@
   var links = TWA.contactlinks();
   document.querySelector("[data-voet]").innerHTML = '<div class="binnen voet-binnen">' +
     '<img src="./assets/logo/logo-merch.webp" width="600" height="600" loading="lazy" decoding="async" alt="">' +
-    "<div><strong>" + v(site.naam) + "</strong><small>" + v(site.label) + "</small><small>© " + new Date().getFullYear() + " " + v(site.naam) + "</small></div>" +
+    "<div><strong>" + v(site.naam) + "</strong><small>" + v(site.label) + "</small>" + (site.motto ? '<small class="motto" lang="en">' + v(site.motto) + "</small>" : "") + "<small>© " + new Date().getFullYear() + " " + v(site.naam) + "</small></div>" +
     '<nav aria-label="Voetmenu">' + lijst(site.menu) + (links.length ? lijst(links) : "") + "</nav></div>";
 
   var balk = document.createElement("nav");
@@ -77,4 +77,13 @@
     return a(l).replace(">", '><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="' + tekens[l.tekst] + '"/></svg>');
   }).join("") + "</div>";
   document.body.appendChild(balk);
+
+  // Hoogte van de kop en de actiebalk, zodat er nooit tekst achter blijft hangen.
+  function meet() {
+    var w = document.documentElement.style;
+    w.setProperty("--kop-hoog", kop.offsetHeight + "px");
+    w.setProperty("--balk-hoog", balk.offsetHeight + "px");
+  }
+  new ResizeObserver(meet).observe(kop);
+  new ResizeObserver(meet).observe(balk);
 })();

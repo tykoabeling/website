@@ -7,6 +7,7 @@ TWA.site = {
   naam: "True West Adventures",
   label: "Westside Expeditions",
   slogan: "Kleine boot, groot verhaal",
+  motto: "The river shows the way.", // Engels, staat klein in de voet
 
   contact: {
     whatsapp: "31619671553",       // internationaal, alleen cijfers

@@ -11,7 +11,7 @@
   function zoek(lijst, id) { return lijst.filter(function (x) { return x.id === id; })[0]; }
   function vul(select, lijst) { lijst.forEach(function (x) { select.add(new Option(x.naam, x.id)); }); }
   vul(velden.tour, TWA.tours);
-  velden.tour.add(new Option("Geen trip, alleen overnachten", "geen"));
+  velden.tour.add(new Option("Geen adventure, alleen overnachten", "geen"));
   velden.tour.add(new Option("Weet ik nog niet", "onbekend"));
   vul(velden.verblijf, TWA.lodges.filter(function (l) { return !l.status; }));
 
@@ -32,8 +32,8 @@
   function groep() {
     var t = zoek(TWA.tours, velden.tour.value), n = Number(velden.personen.value);
     hulp.textContent = !t || !t.max ? "" :
-      n > t.max ? "Bij deze trip gaan normaal maximaal " + t.max + " personen mee. Stuur je aanvraag gerust, dan kijken we wat er kan." :
-      "Bij deze trip gaan maximaal " + t.max + " personen mee.";
+      n > t.max ? "Bij dit adventure gaan normaal maximaal " + t.max + " personen mee. Stuur je aanvraag gerust, dan kijken we wat er kan." :
+      "Bij dit adventure gaan maximaal " + t.max + " personen mee.";
   }
   velden.tour.addEventListener("change", groep);
   velden.personen.addEventListener("input", groep);
@@ -45,7 +45,7 @@
     var van = datum(velden.van.value), tot = datum(velden.tot.value);
     var r = ["Hallo " + TWA.site.naam + ",", "", "Ik wil graag een aanvraag doen.", "",
       "Naam: " + velden.naam.value.trim(),
-      "Trip: " + (t ? t.naam : velden.tour.value === "geen" ? "geen, alleen overnachten" : "weet ik nog niet"),
+      "Adventure: " + (t ? t.naam : velden.tour.value === "geen" ? "geen, alleen overnachten" : "weet ik nog niet"),
       "Periode: " + (van && tot ? van + " tot en met " + tot : van ? "vanaf " + van : tot ? "tot en met " + tot : "nog niet bekend"),
       "Aantal personen: " + velden.personen.value];
     if (l) r.push("Overnachting: " + l.naam);
