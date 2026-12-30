@@ -226,7 +226,7 @@ TWA.tours = [
       { foto: "wonotobo-rots-2.webp", alt: "Grote rots met vage, uitgesleten lijnen van een oude tekening", bijschrift: "Oude rotstekening bij Wonotobo" },
       { foto: "wonotobo-rots-1.webp", alt: "Grote ronde rots aan het water, met bos erachter", bijschrift: "Kijk goed: de lijnen zijn vaag" },
       { foto: "wonotobo-gids.webp", alt: "Gids met krullen kijkt uit over het snelle water en de rotsen bij Wonotobo", bijschrift: "Met een gids bij de vallen" }
-    ], video: "wonotobo",
+    ], video: "wonotobo-lucht",
     hoogtepunten: [],
     inbegrepen: [],
     inpaklijst: ["basis", "kamp"]

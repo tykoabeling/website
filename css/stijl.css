@@ -129,6 +129,8 @@ ul { padding: 0; list-style: none; }
 .blok:first-child { border-top: 0; }
 .blok-beeld { grid-row: 1 / span 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-content: start; }
 .blok-beeld > :first-child, .blok-beeld > :last-child:nth-child(even) { grid-column: 1 / -1; }
+.blok-beeld > .blok-video, .blok-beeld > .blok-video ~ :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.blok-beeld > .blok-video ~ :last-child:nth-child(even) { grid-column: auto; }
 .blok-beeld figcaption { margin-top: .4rem; font-size: 1rem; color: var(--tekst-gedempt); }
 .blok-beeld img, .blok-beeld video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--hoek); }
 .blok-video { position: relative; align-self: start; }

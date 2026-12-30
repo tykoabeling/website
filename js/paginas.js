@@ -45,8 +45,7 @@
   function tourBlok(t) {
     var feiten = [[T("Duur"), t.duur], [T("Vertrek"), t.vertrek && T("Vanaf {p}", { p: t.vertrek })], [T("Niveau"), t.niveau], [T("Groep"), t.groep || (t.max ? T("Maximaal {n} personen", { n: t.max }) : "")], [T("Uitvoering"), (uitvoering[t.uitvoering] || {}).lang], [T("Prijs"), tourPrijs(t)]]
       .filter(function (f) { return f[1]; });
-    var beeld = !t.foto ? "" : '<div class="blok-beeld">' + beeldMetTekst(t, "adventures") + t.galerij.map(function (g) { return beeldMetTekst(g, "adventures"); }).join("") +
-      film(t, 960, 720) + "</div>";
+    var beeld = !t.foto ? "" : '<div class="blok-beeld">' + beeldMetTekst(t, "adventures") + film(t, 960, 720) + t.galerij.map(function (g) { return beeldMetTekst(g, "adventures"); }).join("") + "</div>";
     var lijsten = t.inpaklijst.map(function (n) { return TWA.inpaklijsten[n]; }).filter(Boolean);
     return '<details class="trip" id="' + v(t.id) + '"><summary>' +
       '<span class="trip-foto">' + (t.foto ? foto("adventures", { foto: t.foto, alt: "" }, 1200, 900) : teken(t.teken || "kompas")) + "</span>" +
@@ -75,17 +74,17 @@
     if (!beelden.length) return '<div class="verblijf-teken">' + teken(s.teken) + "<span>" + T("Foto volgt") + "</span></div>";
     var groepen = { verblijf: l.soort === "Lodge" ? T("De lodge") : T("Het appartement"), omgeving: T("De omgeving") };
     function img(b, alt) { return '<img src="./assets/img/' + v(b.map || "lodges") + "/" + v(b.foto) + '" alt="' + (alt ? v(b.alt) : "") + '"' + (b.stand == null ? "" : ' data-stand="' + v(b.stand) + '"') + ' width="1200" height="800" loading="lazy" decoding="async">'; }
-    var dia = beelden.map(function (b) { return { deel: b.deel || "verblijf", tekst: b.bijschrift || b.alt, beeld: b }; });
-    if (l.video) dia.splice(dia.filter(function (d) { return d.deel === "verblijf"; }).length, 0, { deel: "verblijf", tekst: T("Video van de lodge") });
+    var dia = beelden.map(function (b) { return { deel: b.deel || "verblijf", tekst: b.bijschrift || b.alt, beeld: b.video && b !== l ? null : b, video: b.video, naam: b.bijschrift }; });
+    if (l.video) dia.splice(dia.filter(function (d) { return d.deel === "verblijf"; }).length, 0, { deel: "verblijf", tekst: T("Video van de lodge"), video: l.video, naam: l.naam });
     var mini = Object.keys(groepen).map(function (g) {
       var knoppen = dia.map(function (d, i) {
-        return d.deel !== g ? "" : '<button type="button" data-dia="' + i + '" aria-label="' + v(T("Toon: {n}", { n: d.tekst })) + '">' + (d.beeld ? img(d.beeld) : '<img src="./assets/video/' + v(l.video) + '-poster.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="speelteken" aria-hidden="true"></span>') + "</button>";
+        return d.deel !== g ? "" : '<button type="button" data-dia="' + i + '" aria-label="' + v(T("Toon: {n}", { n: d.tekst })) + '">' + (d.beeld ? img(d.beeld) : '<img src="./assets/video/' + v(d.video) + '-poster.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="speelteken" aria-hidden="true"></span>') + "</button>";
       }).join("");
       return knoppen ? '<div class="mini-groep"><h4>' + groepen[g] + "</h4><div>" + knoppen + "</div></div>" : "";
     }).join("");
     var zonder = !dia.some(function (d) { return d.deel === "verblijf"; });
     return '<div class="galerij" data-galerij><div class="galerij-kader"><ul class="galerij-rij" tabindex="0" aria-label="' + v(T("Foto’s van {n}", { n: l.naam })) + '">' + dia.map(function (d) {
-      return "<li>" + (d.beeld ? '<button class="galerij-foto" type="button" aria-label="' + v(T("Vergroot foto: {n}", { n: d.tekst })) + '">' + img(d.beeld, true) + "</button>" : film(l, 960, 540)) +
+      return "<li>" + (d.beeld ? '<button class="galerij-foto" type="button" aria-label="' + v(T("Vergroot foto: {n}", { n: d.tekst })) + '">' + img(d.beeld, true) + "</button>" : film(d, 960, 540)) +
         '<p class="galerij-tekst"><strong>' + groepen[d.deel] + "</strong> " + v(d.tekst) + "</p></li>";
     }).join("") + "</ul></div>" + '<div class="galerij-mini">' + mini + "</div>" + (zonder ? '<p class="galerij-nota">' + (l.soort === "Lodge" ? T("Foto’s van de lodge zelf volgen nog.") : T("Foto’s van het appartement zelf volgen nog.")) + "</p>" : "") + "</div>";
   }

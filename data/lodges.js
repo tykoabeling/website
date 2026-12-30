@@ -10,6 +10,7 @@
    stand: 0 tot 100 = welk deel je van een staande foto ziet in de galerij (0 = bovenkant, 100 = onderkant). Op het hele scherm zie je altijd de hele foto.
    galerij = de andere foto’s, op volgorde (mag je weglaten). Staat een foto in een andere map? Zet er dan map: "adventures" bij.
    video = bestandsnaam zonder .mp4 in assets/video/, met een naam-poster.webp ernaast (mag je weglaten)
+   Nog een video? Zet in galerij een regel met video: "naam" in plaats van foto, met een deel en een bijschrift.
    hangmat: true = gasten slapen in een hangmat; het formulier vraagt dan of ze er zelf een meenemen (mag je weglaten)
    voorzieningen: [] = nog niet bekend */
 window.TWA = window.TWA || {};
@@ -49,6 +50,7 @@ TWA.lodges = [
       { deel: "verblijf", foto: "apoera-bar.webp", alt: "Bar van ronde houten palen met palmblad en Surinaamse vlaggetjes", bijschrift: "Bar in Apoera" },
       { deel: "verblijf", foto: "apoera-kampvuur.webp", alt: "Rook van een kampvuur tussen de bomen, vlak bij de kreek", bijschrift: "Kampvuur aan het water" },
       { deel: "verblijf", foto: "apoera-1.webp", alt: "Twee houten gebouwen met metalen daken tussen hoge bomen, gezien van boven", bijschrift: "De lodge van boven" },
+      { deel: "omgeving", video: "apoera-kabalebo", bijschrift: "Apoera en de Corantijn van boven" },
       { deel: "omgeving", foto: "apoera-poort.webp", alt: "Houten poort voor een pad het bos in", bijschrift: "De poort" },
       { deel: "omgeving", foto: "apoera-pad.webp", alt: "Zandpad tussen dichte groene struiken en bomen", bijschrift: "Het pad naar de lodge" },
       { deel: "omgeving", foto: "apoera-boomstam.webp", alt: "Brede boomstam over de kreek, met een zwemmer in het water en het kamp erachter", bijschrift: "Zwemmen vlak bij het kamp" },
