@@ -18,7 +18,7 @@ TWA.site = {
   },
 
   // Hoeveel van jullie inkomsten gaat naar de kas van Post Utrecht? Vul alleen het getal in, bijvoorbeeld "5". Leeg = "een deel".
-  dorpProcent: "",
+  dorpProcent: "5",
 
   // De volgorde hier is de volgorde in het menu.
   menu: [
