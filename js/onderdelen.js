@@ -24,7 +24,7 @@
   };
   function a(l) {
     return '<a href="' + v(l.link) + '"' + (l.extern ? ' target="_blank" rel="noopener noreferrer"' : "") +
-      (l.link === hier ? ' aria-current="page"' : "") + ">" + v(l.tekst) + "</a>";
+      (l.link === hier ? ' aria-current="page"' : "") + ">" + (l.teken ? '<img class="menu-teken" src="./assets/img/kaart/' + v(l.teken) + '.svg" width="48" height="48" alt="">' : "") + v(l.tekst) + "</a>";
   }
   function lijst(items) { return "<ul>" + items.map(function (l) { return "<li>" + a(l) + "</li>"; }).join("") + "</ul>"; }
 

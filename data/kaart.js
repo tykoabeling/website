@@ -10,18 +10,29 @@
    - label              korte naam op de kaart
    - ligging            korte uitleg over de plek
    - ongeveer: true     de plek is een schatting; dat staat er dan bij
-   Heeft een trip een vaarroute in data/kaart-lijnen.js, dan verschijnt die als je de trip aanklikt. */
+   - route              hoe je er komt, in een korte zin
+   De rode stippellijnen staan in data/kaart-lijnen.js. De startplaats is "vertrek" in data/tours.js. */
 window.TWA = window.TWA || {};
 
 TWA.kaart = [
-  { trip: "maratakka", label: "Maratakka", plek: [5.4357, -56.7307], teken: "otter", ligging: "De Maratakka komt bij Wageningen uit in de Nickerierivier." },
-  { trip: "maratakka-expeditie", label: "Einde Maratakka", plek: [5.115, -56.9527], teken: "slang", ligging: "Aan het einde van de Maratakka, diep in het bos." },
-  { trip: "stondansi", label: "Stondansi", plek: [5.115, -56.5167], teken: "kaaiman", ligging: "Ver stroomopwaarts in de Nickerierivier, voorbij Tapoeripa." },
-  { trip: "donderskamp", label: "Donderskamp", plek: [5.3507, -56.3667], teken: "ara", ligging: "Aan de Wayomborivier, voorbij Tapoeripa." },
-  { trip: "waterloo", label: "Waterloo", plek: [5.935, -56.9626], teken: "aap", ligging: "Aan de Nickerierivier, vlak bij Nieuw Nickerie." },
-  { trip: "nickerie", label: "Heel Nickerie", plek: [5.9467, -56.9922], teken: "reiger", ligging: "Je begint op de markt van Nieuw Nickerie en rijdt daarna de polders in." },
-  { trip: "bigi-pan", label: "Bigi Pan", plek: [5.9573, -56.8627], teken: "ibis", ligging: "Tussen Nieuw Nickerie en de zee, ten oosten van de stad." },
-  { trip: "wonotobo", label: "Wonotobo", plek: [4.37, -57.95], teken: "toekan", ligging: "In de Corantijnrivier, op de grens met Guyana." },
+  { trip: "maratakka", label: "Maratakka", plek: [5.4357, -56.7307], teken: "otter", ligging: "De Maratakka komt bij Wageningen uit in de Nickerierivier.",
+    route: "Met de boot over de Nickerierivier en dan de Maratakka op." },
+  { trip: "maratakka-expeditie", label: "Einde Maratakka", plek: [5.115, -56.9527], teken: "slang", ligging: "Aan het einde van de Maratakka, diep in het bos.",
+    route: "Met de boot de Maratakka op, tot aan het einde." },
+  { trip: "stondansi", label: "Stondansi", plek: [5.115, -56.5167], teken: "kaaiman", ligging: "Ver stroomopwaarts in de Nickerierivier, voorbij Tapoeripa.",
+    route: "Met de boot over de Nickerierivier, langs Tapoeripa." },
+  { trip: "donderskamp", label: "Donderskamp", plek: [5.3507, -56.3667], teken: "ara", ligging: "Aan de Wayomborivier, voorbij Tapoeripa.",
+    route: "Met de boot langs Tapoeripa en dan de Wayombo op." },
+  { trip: "op-maat", id: "tapoeripa", naam: "Tapoeripa", vertrek: "Wageningen", foto: "tapoeripa.webp", label: "Tapoeripa", plek: [5.3753, -56.5537], teken: "ijsvogel", ligging: "Aan de Nickerierivier.",
+    route: "Met de boot over de Nickerierivier." },
+  { trip: "waterloo", label: "Waterloo", plek: [5.935, -56.9626], teken: "aap", ligging: "Aan de Nickerierivier, vlak bij Nieuw Nickerie.",
+    route: "Over de weg langs de Nickerierivier. Het is vlakbij." },
+  { trip: "nickerie", label: "Heel Nickerie", plek: [5.9467, -56.9922], teken: "reiger", ligging: "Je begint op de markt van Nieuw Nickerie en rijdt daarna de polders in.",
+    route: "Een rondje over de weg, langs Waterloo en door de polders." },
+  { trip: "bigi-pan", label: "Bigi Pan", plek: [5.9573, -56.8627], teken: "ibis", ligging: "Tussen Nieuw Nickerie en de zee, ten oosten van de stad.",
+    route: "Over de weg naar het Jamaerkanaal en dan met de boot verder." },
+  { trip: "wonotobo", label: "Wonotobo", plek: [4.37, -57.95], teken: "toekan", ligging: "In de Corantijnrivier, op de grens met Guyana.",
+    route: "Met de boot de Corantijn op, langs Apoera." },
   { verblijf: "post-utrecht", label: "Lokono Shikuabana", plek: [5.7655, -56.681], teken: "hut", ligging: "Aan de Nickerierivier, tegenover Wageningen." },
   { verblijf: "apoera", label: "Lodge Apoera", plek: [5.1824, -57.1638], teken: "hut", ligging: "In het dorp Apoera, aan de Corantijnrivier." },
   { verblijf: "wageningen", label: "Wageningen", plek: [5.7711, -56.6877], teken: "huis", ligging: "In Wageningen, op 5 minuten lopen van de rivier." },

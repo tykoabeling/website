@@ -30,8 +30,8 @@
   <main id="inhoud">
     <section class="paginakop paginakop-laag">
       <div class="binnen">
-        <h1>Wat heb jij gezien?</h1>
-        <p>Neem deze dierenkaart mee op je trip. Zie je een dier? Tik erop en het krijgt een stempel.</p>
+        <h1>Dierenkaart</h1>
+        <p>Zie je een dier? Tik erop, dan krijgt het kleur en een stempel.</p>
       </div>
     </section>
 
@@ -42,9 +42,14 @@
           <div class="rivierbaan" aria-hidden="true"><div class="rivierwater" id="water"></div><img id="zwemmer" src="./assets/img/kaart/otter.svg" width="48" height="48" alt=""></div>
         </div>
         <p class="melding-kaart" id="niet-bewaard" hidden>Je browser bewaart hier geen vinkjes. Sluit je de pagina, dan ben je ze kwijt.</p>
-        <div class="dierenfilter" id="dierenfilter" role="group" aria-label="Kies je trip"></div>
-        <h2 class="plaatselijk" id="plaatselijk" aria-live="polite"></h2>
-        <div class="dierenrooster" id="dierenrooster"></div>
+        <div class="vinkkaart">
+          <div class="vinkkaart-kop">
+            <div><label for="van-wie">Deze kaart is van</label><input id="van-wie" type="text" maxlength="30" autocomplete="off" placeholder="Je naam"></div>
+            <div><label for="dierenfilter">Welke trip doe je?</label><select id="dierenfilter"><option value="">Alle trips</option></select></div>
+          </div>
+          <div id="dierenvakken"></div>
+          <div class="slangenrand" aria-hidden="true"></div>
+        </div>
         <div class="alles-gezien" id="alles-gezien" hidden>
           <h2>Alles gezien!</h2>
           <p>Dat lukt bijna niemand. Laat het ons weten, we zijn benieuwd naar je verhaal.</p>
@@ -53,8 +58,10 @@
           <button class="knop" type="button" id="deel">Deel mijn dierenkaart</button>
           <button class="knop knop-rand" type="button" id="wis" hidden>Opnieuw beginnen</button>
         </div>
-        <p class="hulp">Je vinkjes blijven alleen op je eigen telefoon staan. <span id="offline" hidden>Deze pagina is op je telefoon bewaard en werkt nu ook zonder internet.</span></p>
-        <p class="hulp">Hier staan de dieren die je op onze trips vaak kunt tegenkomen. Wilde dieren kunnen we nooit beloven. Houd afstand, raak ze niet aan en voer ze niet.</p>
+        <p class="hulp">Je naam en je vinkjes blijven alleen op je eigen telefoon staan. <span id="offline" hidden>Deze pagina is op je telefoon bewaard en werkt nu ook zonder internet.</span></p>
+        <h2 class="tips-kop">Zo vind je ze</h2>
+        <div class="tips" id="tips"></div>
+        <p class="hulp">Deze dieren kom je op onze trips vaak tegen, maar wilde dieren kunnen we nooit beloven. Houd afstand, raak ze niet aan en voer ze niet.</p>
       </div>
     </section>
   </main>

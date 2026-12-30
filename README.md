@@ -57,7 +57,7 @@ De rivieren en wegen staan in `data/kaart-lijnen.js`. Dat bestand pas je niet me
 
 ## De dierenkaart
 
-Gasten vinken op `dierenkaart.html` af wat ze zien. De dieren staan in `data/dierenkaart.js`. Een foto toevoegen: zet hem vierkant in `assets/img/wildlife/` en vul de bestandsnaam in bij `foto`. Zonder foto zie je de tekening.
+Gasten vinken op `dierenkaart.html` af wat ze zien. De dieren staan in `data/dierenkaart.js`. Een foto toevoegen: zet hem vierkant in `assets/img/wildlife/` en vul de bestandsnaam in bij `foto`. De foto staat bij de tips onder de kaart. Met `leeft` kies je het vak: `bomen`, `rivier` of `moeras`.
 
 De vinkjes staan op de telefoon van de gast. Het bestand `dierenkaart-offline.js` zorgt dat de pagina ook zonder internet werkt.
 
@@ -97,7 +97,7 @@ Daarna: meld `https://truewestadventures.nl/sitemap.xml` aan in Google Search Co
 
 ## Nog controleren
 
-- Kaart: het vertrekpunt van de vaarroutes (nu Wageningen).
+- Kaart: de routes over de weg (Waterloo, Heel Nickerie en het eerste stuk naar Bigi Pan).
 - Dierenkaart: klopt de lijst per trip? Zie `plekken` in `data/dierenkaart.js`.
 - Inpaklijsten: voorstel, laten nakijken door een gids.
 - Dieren per tour (`dieren` in `data/tours.js`) en de pagina `veiligheid.html`: laten nakijken door een gids.

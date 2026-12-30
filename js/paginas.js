@@ -35,7 +35,7 @@
 
   // Een tour op de pagina Adventures: een regel die je openvouwt.
   function tourBlok(t) {
-    var feiten = [["Duur", t.duur], ["Niveau", t.niveau], ["Groep", t.groep || (t.max ? "Maximaal " + t.max + " personen" : "")], ["Uitvoering", (uitvoering[t.uitvoering] || {}).lang], ["Prijs", t.inbegrepen.length ? "Op aanvraag" : "Op aanvraag, met een overzicht van wat inbegrepen is"]]
+    var feiten = [["Duur", t.duur], ["Vertrek", t.vertrek && "Vanaf " + t.vertrek], ["Niveau", t.niveau], ["Groep", t.groep || (t.max ? "Maximaal " + t.max + " personen" : "")], ["Uitvoering", (uitvoering[t.uitvoering] || {}).lang], ["Prijs", t.inbegrepen.length ? "Op aanvraag" : "Op aanvraag, met een overzicht van wat inbegrepen is"]]
       .filter(function (f) { return f[1]; });
     var beeld = !t.foto ? "" : '<div class="blok-beeld">' + beeldMetTekst(t, "adventures") + t.galerij.map(function (g) { return beeldMetTekst(g, "adventures"); }).join("") +
       (t.video ? '<div class="blok-video" data-video><video muted loop playsinline preload="none" width="960" height="720" poster="./assets/video/' + v(t.video) + '-poster.webp" src="./assets/video/' + v(t.video) + '.mp4" aria-label="Video: ' + v(t.naam) + '"></video><button class="videoknop" type="button" hidden>Video afspelen</button></div>' : "") + "</div>";
@@ -48,11 +48,11 @@
       '<span class="trip-knop" aria-hidden="true"></span></summary>' +
       '<div class="trip-inhoud' + (t.foto ? "" : " zonder-beeld") + '"><div class="blok-tekst">' + (t.meer || []).map(function (p) { return "<p>" + v(p) + "</p>"; }).join("") + '<dl class="feiten">' + feiten.map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + v(f[1]) + "</dd></div>"; }).join("") + "</dl>" +
       (t.hoogtepunten.length ? "<h4>Hoogtepunten</h4>" + punten(t.hoogtepunten) : "") +
-      (t.dieren ? "<h4>Dieren die je kunt zien</h4>" + punten(t.dieren) + (t.dierenGeluk ? '<p class="geluk"><strong>Met geluk:</strong> ' + v(t.dierenGeluk.join(", ").toLowerCase()) + ".</p>" : "") + '<p class="geluk"><a class="verder" href="dierenkaart.html#' + v(t.id) + '">Vink ze af op de dierenkaart</a></p>' : "") +
+      (t.dieren ? "<h4>Dieren die je kunt zien</h4>" + punten(t.dieren) + (t.dierenGeluk ? '<p class="geluk"><strong>Met geluk:</strong> ' + v(t.dierenGeluk.join(", ").toLowerCase()) + ".</p>" : "") + '<p class="geluk"><a class="verder" href="dierenkaart.html#' + v(t.id) + '">Vink deze dieren af</a></p>' : "") +
       (t.slapen ? "<h4>Overnachten kan op " + t.slapen.length + " manieren</h4>" + '<ol class="slapen">' + t.slapen.map(function (s) { return "<li>" + (s.teken ? teken(s.teken) : "") + "<div><strong>" + v(s.naam) + "</strong>" + v(s.tekst) + "</div></li>"; }).join("") + "</ol>" : "") +
       (t.inbegrepen.length ? "<h4>Inbegrepen</h4>" + punten(t.inbegrepen) : "") +
       (lijsten.length ? '<details class="inpak"><summary>Inpaklijst</summary>' + lijsten.map(function (l) { return "<h5>" + v(l.titel) + "</h5>" + punten(l.items); }).join("") + "</details>" : "") +
-      '<a class="knop" href="contact.html?tour=' + encodeURIComponent(t.id) + '">Vraag deze trip aan</a>' + (t.id === "op-maat" ? "" : '<a class="verder" href="kaart.html#' + v(t.id) + '">Bekijk op de kaart</a>') + '<p class="hulp">Allergie of medische klachten? <a href="veiligheid.html">Lees dit eerst</a>.</p></div>' + beeld + "</div></details>";
+      '<a class="knop" href="contact.html?tour=' + encodeURIComponent(t.id) + '">Vraag deze trip aan</a>' + (t.id === "op-maat" ? "" : '<a class="verder" href="kaart.html#' + v(t.id) + '">Volg de route op de kaart</a>') + '<p class="hulp">Allergie of medische klachten? <a href="veiligheid.html">Lees dit eerst</a>.</p></div>' + beeld + "</div></details>";
   }
 
   // Een lodge of appartement op de pagina Lodges.

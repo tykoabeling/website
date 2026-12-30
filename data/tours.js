@@ -22,6 +22,7 @@ window.TWA = window.TWA || {};
 TWA.tours = [
   {
     id: "maratakka",
+    vertrek: "Wageningen",
     naam: "Maratakkarivier",
     max: 6,
     kort: "Varen over donker, stil water, met aan beide kanten bos. Blijf je slapen, dan kies je uit een appartement, een lodge of een hangmat in het bos.",
@@ -52,6 +53,7 @@ TWA.tours = [
   },
   {
     id: "maratakka-expeditie",
+    vertrek: "Wageningen",
     naam: "Expeditie einde Maratakka",
     max: 4,
     kort: "Naar het einde van de Maratakkarivier. De route is moeilijk begaanbaar, omdat er veel omgevallen bomen in het water liggen.",
@@ -74,6 +76,7 @@ TWA.tours = [
   },
   {
     id: "stondansi",
+    vertrek: "Wageningen",
     naam: "Stondansi",
     max: 6,
     kort: "Een bebost eiland midden in de rivier, omringd door rotsen en stroomversnellingen. Onderweg kom je langs Tapoeripa.",
@@ -103,6 +106,7 @@ TWA.tours = [
   },
   {
     id: "donderskamp",
+    vertrek: "Wageningen",
     naam: "Donderskamp",
     max: 5,
     kort: "Per boot naar een inheems dorp aan de Wayomborivier. Onderweg kom je langs Tapoeripa.",
@@ -127,6 +131,7 @@ TWA.tours = [
   },
   {
     id: "waterloo",
+    vertrek: "Nieuw Nickerie",
     naam: "Waterloo",
     max: 10,
     kort: "Wandelen door het bos van een oude plantage. Tussen de bomen liggen nog machines, waterwerken en resten van gebouwen.",
@@ -147,6 +152,7 @@ TWA.tours = [
   },
   {
     id: "wonotobo",
+    vertrek: "Nieuw Nickerie",
     naam: "Wonotobovallen",
     max: 6,
     kort: "Watervallen in de Corantijnrivier, diep in het binnenland van West-Suriname.",
@@ -170,6 +176,7 @@ TWA.tours = [
   },
   {
     id: "bigi-pan",
+    vertrek: "Nieuw Nickerie",
     naam: "Bigi Pan",
     max: 12,
     kort: "Een uitgestrekt moerasgebied met ondiep water, bekend om zijn vele vogels. Blijf je slapen, dan kan dat in een lodge boven het water, ook in een slaapkamer met bedden.",
@@ -192,6 +199,7 @@ TWA.tours = [
   },
   {
     id: "nickerie",
+    vertrek: "Nieuw Nickerie",
     naam: "Heel Nickerie",
     max: 5,
     kort: "Een dag lang het district verkennen, van de markt tot de rijstvelden in de polders, met een korte stop bij Waterloo.",

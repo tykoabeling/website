@@ -3,9 +3,9 @@
 (function () {
   "use strict";
   var v = TWA.veilig, SLEUTEL = "twa-dierenkaart", dieren = TWA.dierenkaart;
-  var rooster = document.getElementById("dierenrooster"), filter = document.getElementById("dierenfilter");
-  var teller = document.getElementById("teller"), titel = document.getElementById("titel"), zwemmer = document.getElementById("zwemmer"), water = document.getElementById("water");
-  var plaatselijk = document.getElementById("plaatselijk"), wis = document.getElementById("wis"), klaar = document.getElementById("alles-gezien");
+  var vakken = document.getElementById("dierenvakken"), tips = document.getElementById("tips"), filter = document.getElementById("dierenfilter");
+  var teller = document.getElementById("teller"), titel = document.getElementById("titel"), naam = document.getElementById("van-wie"), zwemmer = document.getElementById("zwemmer"), water = document.getElementById("water");
+  var wis = document.getElementById("wis"), klaar = document.getElementById("alles-gezien");
   var gezien = {}, bewaart = true, plek = "";
 
   try {
@@ -23,23 +23,29 @@
   function datum(t) { return new Date(t).toLocaleDateString("nl-NL", { day: "numeric", month: "short" }); }
   var titels = [[0, "Klaar voor vertrek"], [1, "Eerste spoor gevonden"], [4, "Spoorzoeker"], [8, "Scherpe kijker"], [12, "Junglekenner"], [dieren.length, "Alles gezien!"]];
 
-  dieren.forEach(function (d) {
-    var el = document.createElement("article");
-    el.className = "vinkdier";
-    el.innerHTML = '<button type="button" class="vinkknop">' +
-      '<span class="vinkbeeld">' + (d.foto ? '<img class="vinkfoto" src="./assets/img/wildlife/' + v(d.foto) + '" width="1000" height="1000" loading="lazy" decoding="async" alt="">' : "") +
-      '<img class="' + (d.foto ? "vinkteken" : "vinktekening") + '" src="./assets/img/kaart/' + v(d.teken) + '.svg" width="48" height="48" alt="">' +
-      '<span class="stempel" aria-hidden="true"><b>Gezien</b><i></i></span></span>' +
-      '<span class="vinknaam"><span class="vakje" aria-hidden="true"></span>' + v(d.naam) + "</span></button>" +
-      "<p>" + v(d.tip) + '</p><p class="vinkplek">' + v(d.plekken.map(kort).filter(Boolean).join(", ")) + "</p>";
-    d.el = el;
-    d.knop = el.querySelector("button");
-    d.knop.addEventListener("click", function () {
-      if (gezien[d.id]) delete gezien[d.id];
-      else { gezien[d.id] = Date.now(); blaadjes(el.querySelector(".vinkbeeld")); }
-      bewaar(); toon();
+  [["bomen", "Hoog in de bomen"], ["rivier", "In en langs de rivier"], ["moeras", "In moeras en rijstveld"]].forEach(function (g) {
+    var vak = document.createElement("section");
+    vak.className = "leefplek leefplek-" + g[0];
+    vak.innerHTML = "<h2>" + g[1] + ' <span class="vaktel"></span></h2><div class="vinkrij"></div>';
+    vakken.appendChild(vak);
+    var rij = dieren.filter(function (d) { return d.leeft === g[0]; });
+    vak.rij = rij;
+    rij.forEach(function (d) {
+      d.knop = document.createElement("button");
+      d.knop.type = "button"; d.knop.className = "vinkdier";
+      d.knop.innerHTML = '<span class="vinkbeeld"><img src="./assets/img/kaart/' + v(d.teken) + '.svg" width="48" height="48" alt=""><span class="stempel" aria-hidden="true"></span></span><span class="vinknaam">' + v(d.naam) + "</span>";
+      d.knop.addEventListener("click", function () {
+        if (gezien[d.id]) delete gezien[d.id];
+        else { gezien[d.id] = Date.now(); blaadjes(d.knop.querySelector(".vinkbeeld")); }
+        bewaar(); toon();
+      });
+      vak.lastChild.appendChild(d.knop);
+      d.tipvak = document.createElement("details");
+      d.tipvak.innerHTML = '<summary><img src="./assets/img/kaart/' + v(d.teken) + '.svg" width="48" height="48" alt="">' + v(d.naam) + '</summary><div class="tip">' +
+        (d.foto ? '<img src="./assets/img/wildlife/' + v(d.foto) + '" width="1000" height="1000" loading="lazy" decoding="async" alt="">' : "") +
+        "<div><p>" + v(d.tip) + "</p><p><strong>Vaak te zien bij:</strong> " + v(d.plekken.map(kort).filter(Boolean).join(", ")) + '</p><p class="gezien-op"></p></div></div>';
+      tips.appendChild(d.tipvak);
     });
-    rooster.appendChild(el);
   });
 
   function blaadjes(vak) {
@@ -57,28 +63,34 @@
     var n = aantal(dieren), hier = plek ? dieren.filter(function (d) { return d.plekken.indexOf(plek) >= 0; }) : dieren;
     dieren.forEach(function (d) {
       var ja = !!gezien[d.id];
-      d.el.hidden = hier.indexOf(d) < 0;
-      d.el.classList.toggle("gezien", ja);
+      d.knop.hidden = d.tipvak.hidden = hier.indexOf(d) < 0;
       d.knop.setAttribute("aria-pressed", ja);
-      if (ja) d.el.querySelector(".stempel i").textContent = datum(gezien[d.id]);
+      d.tipvak.querySelector(".gezien-op").textContent = ja ? "Gezien op " + datum(gezien[d.id]) : "";
     });
-    teller.textContent = n + " van " + dieren.length + " gezien";
+    vakken.querySelectorAll(".leefplek").forEach(function (k) {
+      var rij = k.rij.filter(function (d) { return hier.indexOf(d) >= 0; });
+      k.hidden = !rij.length;
+      k.querySelector(".vaktel").textContent = aantal(rij) + " van " + rij.length;
+    });
+    teller.textContent = aantal(hier) + " van " + hier.length + " gezien";
     titel.textContent = titels.filter(function (t) { return n >= t[0]; }).pop()[1];
-    zwemmer.style.left = water.style.width = n / dieren.length * 100 + "%";
-    plaatselijk.textContent = plek ? kort(plek) + ": " + aantal(hier) + " van " + hier.length + " gezien" : "Alle dieren van onze trips";
-    filter.querySelectorAll("button").forEach(function (k) { k.setAttribute("aria-pressed", k.dataset.plek === plek); });
+    zwemmer.style.left = water.style.width = aantal(hier) / hier.length * 100 + "%";
+    filter.value = plek;
     klaar.hidden = n < dieren.length;
     wis.hidden = !n;
     wis.textContent = "Opnieuw beginnen";
     wis.dataset.zeker = "";
   }
 
-  [""].concat(TWA.tours.map(function (t) { return t.id; }).filter(function (id) { return dieren.some(function (d) { return d.plekken.indexOf(id) >= 0; }); })).forEach(function (id) {
-    var k = document.createElement("button");
-    k.type = "button"; k.dataset.plek = id; k.textContent = id ? kort(id) : "Alle dieren";
-    k.addEventListener("click", function () { plek = id; toon(); });
-    filter.appendChild(k);
+  TWA.tours.forEach(function (t) {
+    if (!dieren.some(function (d) { return d.plekken.indexOf(t.id) >= 0; })) return;
+    var o = document.createElement("option");
+    o.value = t.id; o.textContent = kort(t.id);
+    filter.appendChild(o);
   });
+  filter.addEventListener("change", function () { plek = filter.value; toon(); });
+  try { naam.value = localStorage.getItem(SLEUTEL + "-naam") || ""; } catch (e) { /* zonder opslag blijft het veld leeg */ }
+  naam.addEventListener("input", function () { try { localStorage.setItem(SLEUTEL + "-naam", naam.value); } catch (e) { /* idem */ } });
 
   wis.addEventListener("click", function () {
     if (!wis.dataset.zeker) { wis.dataset.zeker = "1"; wis.textContent = "Zeker weten? Tik nog een keer"; return; }
@@ -104,7 +116,7 @@
   // In het bos is geen bereik. Bewaar de pagina daarom op de telefoon na het eerste bezoek.
   if ("serviceWorker" in navigator && window.caches && location.protocol !== "file:") {
     navigator.serviceWorker.register("./dierenkaart-offline.js", { scope: "./dierenkaart.html" }).then(function () {
-      var nodig = ["./dierenkaart.html", "./assets/fonts/bitter.woff2", "./assets/fonts/source-sans-3.woff2", "./assets/img/jungle.svg", "./assets/img/slangenrand.svg", "./assets/img/menu-aap.svg", "./assets/img/menu-slang.svg"];
+      var nodig = ["./dierenkaart.html", "./assets/fonts/bitter.woff2", "./assets/fonts/source-sans-3.woff2", "./assets/img/jungle.svg", "./assets/img/slangenrand.svg", "./assets/img/menu-aap.svg", "./assets/img/menu-slang.svg", "./assets/img/scene-bomen.svg", "./assets/img/scene-rivier.svg", "./assets/img/scene-moeras.svg"];
       document.querySelectorAll("link[rel=stylesheet], script[src], img[src]").forEach(function (e) { nodig.push(e.getAttribute("href") || e.getAttribute("src")); });
       nodig = nodig.filter(function (u, i) { return nodig.indexOf(u) === i; });
       return caches.open("dierenkaart").then(function (c) { return c.addAll(nodig); });

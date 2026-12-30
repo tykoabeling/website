@@ -31,21 +31,22 @@
     <section class="paginakop paginakop-laag">
       <div class="binnen">
         <h1>Waar ga je heen?</h1>
-        <p>Een dier is een trip, een hutje is een lodge en een huis is een appartement. Bij de gele i krijg je informatie. Tik op een plek voor meer uitleg.</p>
+        <p>Kies je trip en volg de rode stippellijn, van de plek waar je start tot de plek waar je heen gaat.</p>
       </div>
     </section>
 
     <section class="kaartvak licht">
       <div class="binnen">
-        <div class="kaart-balk">
-          <div class="kaart-filter" id="kaartfilter" role="group" aria-label="Wat wil je zien op de kaart?"></div>
-          <div class="kaart-beeld"><button type="button" id="west-suriname">West-Suriname</button><button type="button" id="heel-suriname">Heel Suriname</button></div>
-        </div>
+        <div class="routekeuze" id="routekeuze"></div>
         <div class="kaart" id="kaart">
           <canvas aria-hidden="true"></canvas>
           <div class="kaart-plekken" role="group" tabindex="0" aria-label="Kaart van Suriname. Verschuif met de pijltjestoetsen en zoom met plus en min. Alle plekken staan ook in de lijst eronder."></div>
           <div class="kaart-zoom"><button type="button" id="inzoomen" aria-label="Inzoomen">+</button><button type="button" id="uitzoomen" aria-label="Uitzoomen">−</button></div>
           <div class="kaartje" id="kaartje" tabindex="-1" role="region" aria-label="Uitleg over de gekozen plek" hidden></div>
+        </div>
+        <div class="kaart-balk">
+          <div class="kaart-filter" id="kaartfilter" role="group" aria-label="Wat wil je zien op de kaart?"></div>
+          <div class="kaart-beeld"><button type="button" id="west-suriname">West-Suriname</button><button type="button" id="heel-suriname">Heel Suriname</button></div>
         </div>
         <p class="hulp">Schuif met één vinger en zoom met twee vingers, of gebruik + en −. Kaartgegevens: © <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer" target="_blank">OpenStreetMap</a>, <a href="https://overturemaps.org" rel="noopener noreferrer" target="_blank">Overture Maps</a> en Natural Earth. Gestreept: gebied waar Suriname en een buurland het niet eens zijn over de grens.</p>
         <div class="kaartlijst" id="kaartlijst"></div>
