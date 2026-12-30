@@ -199,9 +199,11 @@
       ctx.font = "700 11px 'Source Sans 3', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.fillText("N", 0, -12);
       ctx.restore();
     }
-    ctx.fillStyle = "rgb(255 255 255 / .75)"; ctx.fillRect(sx - lang - 8, sy - 24, lang + 16, 32);
-    ctx.strokeStyle = "#18211b"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(sx, sy - 5); ctx.lineTo(sx, sy); ctx.lineTo(sx - lang, sy); ctx.lineTo(sx - lang, sy - 5); ctx.stroke();
-    tekst(km + " km", sx - lang / 2, sy - 13, "600 13px 'Source Sans 3', sans-serif", "#18211b");
+    if (b > 700 || !gekozen) {
+      ctx.fillStyle = "rgb(255 255 255 / .75)"; ctx.fillRect(sx - lang - 8, sy - 24, lang + 16, 32);
+      ctx.strokeStyle = "#18211b"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(sx, sy - 5); ctx.lineTo(sx, sy); ctx.lineTo(sx - lang, sy); ctx.lineTo(sx - lang, sy - 5); ctx.stroke();
+      tekst(km + " km", sx - lang / 2, sy - 13, "600 13px 'Source Sans 3', sans-serif", "#18211b");
+    }
 
     plekken.forEach(function (p) {
       p.knop.hidden = !telt(p);

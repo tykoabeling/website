@@ -434,11 +434,11 @@ button.hoofdbeeld, .map-beeld { cursor: zoom-in; }
 .veld .vink[hidden] { display: none; }
 .veld .vink { line-height: 1.4; }
 .veld .vink span { color: inherit; }
-.gekozen { display: grid; grid-template-columns: clamp(6rem, 24vw, 11rem) minmax(0, 1fr); gap: 1rem; align-items: start; padding: .8rem; border-radius: var(--hoek); background: #e4ecdb; }
-.gekozen[hidden] { display: none; }
-.gekozen img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--hoek); }
-.gekozen img[src$=".svg"] { object-fit: contain; padding: 1rem; background: var(--jungle); }
-.gekozen p { margin-top: .25rem; font-size: 1.02rem; line-height: 1.4; }
+.verblijf-gekozen { display: grid; grid-template-columns: clamp(6rem, 24vw, 11rem) minmax(0, 1fr); gap: 1rem; align-items: start; padding: .8rem; border-radius: var(--hoek); background: #e4ecdb; }
+.verblijf-gekozen[hidden] { display: none; }
+.verblijf-gekozen img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--hoek); }
+.verblijf-gekozen img[src$=".svg"] { object-fit: contain; padding: 1rem; background: var(--jungle); }
+.verblijf-gekozen p { margin-top: .25rem; font-size: 1.02rem; line-height: 1.4; }
 .ander-formulier { margin-top: 1.75rem; }
 .hulp { margin-top: .4rem; font-size: 1.02rem; line-height: 1.5; color: var(--tekst-gedempt); }
 .formulier .knop { font-family: inherit; font-size: inherit; cursor: pointer; }
