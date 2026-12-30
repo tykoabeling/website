@@ -24,7 +24,7 @@ TWA.dierenkaart = [
   { id: "sokoireiger", naam: "Sokoi\u00ADreiger", leeft: "moeras", teken: "sokoi", foto: "", tip: "Een grote grijze reiger met een zwarte pet.", plekken: ["bigi-pan", "stondansi", "donderskamp", "tapoeripa"] },
   { id: "slakkenwouw", naam: "Slakken\u00ADwouw", leeft: "moeras", teken: "wouw", foto: "slakkenwouw.webp", tip: "Zoekt slakken boven de rijstvelden.", plekken: ["nickerie", "bigi-pan"] },
   { id: "steltkluut", naam: "Steltkluut", leeft: "moeras", teken: "steltkluut", foto: "", tip: "Zwart en wit, op heel lange roze poten.", plekken: ["bigi-pan"] },
-  { id: "kaaiman", naam: "Brilkaaiman", leeft: "rivier", teken: "kaaiman", foto: "kaaiman.webp", tip: "In het donker lichten zijn ogen op.", plekken: ["maratakka", "maratakka-expeditie", "bigi-pan", "stondansi", "donderskamp", "wonotobo", "tapoeripa"] },
+  { id: "kaaiman", naam: "Brilkaaiman", leeft: "rivier", teken: "kaaiman", foto: "kaaiman-nacht.webp", tip: "In het donker lichten zijn ogen op.", plekken: ["maratakka", "maratakka-expeditie", "bigi-pan", "stondansi", "donderskamp", "wonotobo", "tapoeripa"] },
   { id: "leguaan", naam: "Groene leguaan", leeft: "rivier", teken: "leguaan", foto: "leguaan.webp", tip: "Ligt te zonnen op takken boven de rivier.", plekken: ["wonotobo", "bigi-pan"] },
   { id: "slang", naam: "Slang", leeft: "rivier", teken: "slang", foto: "slang.webp", tip: "Elke soort telt. Kijk van een afstand.", plekken: ["maratakka", "maratakka-expeditie", "tapoeripa"] },
   { id: "tijgerreiger", naam: "Tijger\u00ADreiger", leeft: "rivier", teken: "tijgerreiger", foto: "tijgerreiger.webp", tip: "Oranje met zwarte strepen. Staat doodstil langs de oever.", plekken: ["maratakka", "maratakka-expeditie", "stondansi"] },

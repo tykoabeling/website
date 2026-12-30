@@ -79,6 +79,7 @@
   }
 
   document.querySelectorAll("[data-galerij]").forEach(function (g) {
+    g.querySelectorAll("[data-stand]").forEach(function (i) { i.style.objectPosition = "50% " + i.dataset.stand + "%"; });
     var mini = [].slice.call(g.querySelectorAll("[data-dia]"));
     var naar = bedien(g.querySelector(".galerij-rij"), g.querySelector(".galerij-kader"), function (i) {
       mini.forEach(function (m) { if (+m.dataset.dia === i) m.setAttribute("aria-current", "true"); else m.removeAttribute("aria-current"); });

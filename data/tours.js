@@ -136,7 +136,9 @@ TWA.tours = [
     uitvoering: "eigen",
     soort: "meerdaags",
     duur: "2 tot 4 dagen", niveau: "", groep: "2 tot 6 personen",
-    foto: "tapoeripa.webp", alt: "Bord met de tekst Welkom in Tapoeripa", galerij: [], video: "",
+    foto: "tapoeripa.webp", alt: "Bord met de tekst Welkom in Tapoeripa", galerij: [
+      { foto: "tapoeripa-boot.webp", alt: "Aluminium boot met een koelbox en touwen aan een houten steiger", bijschrift: "De boot, geladen voor de reis" }
+    ], video: "",
     hoogtepunten: ["Kennismaken met de inheemse cultuur", "’s Avonds slangen en kaaimannen zoeken", "Slapen in een hangmat"],
     inbegrepen: [],
     inpaklijst: ["basis", "kamp"]
@@ -162,6 +164,7 @@ TWA.tours = [
     foto: "kamp-donderskamp.webp", bijschrift: "Kamp bij Donderskamp",
     alt: "Kamp met zeil, hangmatten en kookspullen tussen de bomen bij Donderskamp",
     galerij: [
+      { foto: "donderskamp-varen.webp", alt: "Varen over een smalle rivier door het bos, met reddingsvesten en bagage in de boot", bijschrift: "Onderweg naar Donderskamp" },
       { foto: "tapoeripa.webp", alt: "Bord met de tekst Welkom in Tapoeripa", bijschrift: "Onderweg langs Tapoeripa" }
     ],
     video: "",
@@ -189,6 +192,7 @@ TWA.tours = [
     galerij: [
       { foto: "waterloo-2.webp", alt: "Lange verroeste ijzeren buis op de bosgrond, bedekt met mos en bladeren", bijschrift: "Wat er van de plantage over is" },
       { foto: "waterloo-4.webp", alt: "Hoog rond bouwwerk van geklonken ijzer, met een boom ertegenaan gegroeid", bijschrift: "Oud bouwwerk, met een boom ertegenaan" },
+      { foto: "waterloo-6.webp", alt: "Betonnen palen tussen jonge bomen en palmen, met rechts een grote roestige buis", bijschrift: "Palen van een oud gebouw, midden in het bos" },
       { foto: "waterloo-3.webp", alt: "Half begraven ronde rand met ribbels, begroeid met jonge palmen", bijschrift: "Het bos groeit over alles heen" },
       { foto: "waterloo-5.webp", alt: "Oude bakstenen muur in het bos, met een grote donkere hagedis erop", bijschrift: "Sapakara op een oude muur" }
     ], video: "",
@@ -271,6 +275,7 @@ TWA.tours = [
     galerij: [
       { foto: "nickerie-ibis.webp", alt: "Rode ibissen zoeken eten in een nat, omgeploegd rijstveld", bijschrift: "Rode ibissen in een rijstveld" },
       { foto: "nickerie-henarbrug.webp", alt: "Weg met palmen en de torens van de Henarbrug tegen een gele avondlucht", bijschrift: "De Henarbrug tegen de avond" },
+      { foto: "nickerie-geiten.webp", alt: "Schapen en geiten op en langs een smalle weg naast een kanaal, gezien vanuit een busje", bijschrift: "Schapen en geiten langs de weg" },
       { foto: "nickerie-aboma.webp", alt: "Jonge anaconda met zwarte vlekken ligt op het asfalt", bijschrift: "Een aboma (anaconda) op de weg" }
     ], video: "",
     hoogtepunten: ["De markt van Nieuw Nickerie", "Polders, sluizen en rijstvelden", "Een korte stop bij Waterloo"],

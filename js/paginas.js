@@ -74,7 +74,7 @@
     var beelden = (l.foto ? [l] : []).concat(l.galerij || []);
     if (!beelden.length) return '<div class="verblijf-teken">' + teken(s.teken) + "<span>" + T("Foto volgt") + "</span></div>";
     var groepen = { verblijf: l.soort === "Lodge" ? T("De lodge") : T("Het appartement"), omgeving: T("De omgeving") };
-    function img(b, alt) { return '<img src="./assets/img/' + v(b.map || "lodges") + "/" + v(b.foto) + '" alt="' + (alt ? v(b.alt) : "") + '" width="1200" height="800" loading="lazy" decoding="async">'; }
+    function img(b, alt) { return '<img src="./assets/img/' + v(b.map || "lodges") + "/" + v(b.foto) + '" alt="' + (alt ? v(b.alt) : "") + '"' + (b.stand == null ? "" : ' data-stand="' + v(b.stand) + '"') + ' width="1200" height="800" loading="lazy" decoding="async">'; }
     var dia = beelden.map(function (b) { return { deel: b.deel || "verblijf", tekst: b.bijschrift || b.alt, beeld: b }; });
     if (l.video) dia.splice(dia.filter(function (d) { return d.deel === "verblijf"; }).length, 0, { deel: "verblijf", tekst: T("Video van de lodge") });
     var mini = Object.keys(groepen).map(function (g) {
