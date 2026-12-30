@@ -43,7 +43,7 @@ Een gast vult het formulier op `ervaringen.html` in. Het bericht komt bij jullie
 
 1. Lees het bericht en controleer of deze gast echt mee was.
 2. Open `data/ervaringen.js` en kopieer het voorbeeld dat daar staat.
-3. Vul naam, adventure, maand, sterren en tekst in. Verander niets aan de woorden van de gast.
+3. Vul naam, adventure, maand, sterren en tekst in. Koos de gast voor anoniem? Laat `naam: ""` leeg. Verander niets aan de woorden van de gast.
 4. Upload het bestand. De reactie staat nu op Ervaringen, en de nieuwste ook op de homepage.
 
 Plaats ook kritische reacties, en laat alleen beledigingen en reclame weg. Dat staat zo op de site beloofd.

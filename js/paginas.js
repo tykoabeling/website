@@ -124,7 +124,7 @@
   function reactie(r) {
     return '<figure class="reactie"><blockquote>' + v(r.tekst) + "</blockquote><figcaption>" +
       (r.sterren ? '<span class="sterren" role="img" aria-label="' + r.sterren + ' ' + T("van de 5 sterren") + '">' + "★★★★★".slice(0, r.sterren) + "<i>" + "★★★★★".slice(r.sterren) + "</i></span>" : "") +
-      "<strong>" + v(r.naam) + "</strong><span>" + v([r.bezocht, r.wanneer].filter(Boolean).join(", ")) + "</span></figcaption></figure>";
+      "<strong>" + v(r.naam || T("Anoniem")) + "</strong><span>" + v([r.bezocht, r.wanneer].filter(Boolean).join(", ")) + "</span></figcaption></figure>";
   }
 
   var tonen = {

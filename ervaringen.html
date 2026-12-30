@@ -77,7 +77,12 @@
             <label for="reactie">Hoe was het?</label>
             <textarea id="reactie" name="reactie" rows="6" maxlength="800" required></textarea>
           </div>
-          <label class="vink"><input type="checkbox" name="toestemming" required> <span>Jullie mogen mijn voornaam en reactie op deze website plaatsen.</span></label>
+          <fieldset class="veld plaatsen">
+            <legend>Hoe mogen we je reactie plaatsen?</legend>
+            <label class="vink"><input type="radio" name="plaatsen" value="naam" required> <span>Jullie mogen mijn voornaam en reactie op de site zetten.</span></label>
+            <label class="vink"><input type="radio" name="plaatsen" value="anoniem"> <span>Mijn reactie mag anoniem worden geplaatst.</span></label>
+            <p class="hulp">Bij anoniem is je naam alleen voor ons team. Hij komt niet op de site.</p>
+          </fieldset>
           <div class="knoppen">
             <button class="knop" type="submit" value="whatsapp">Verder in WhatsApp</button>
             <button class="knop knop-tweede" type="submit" value="email">Verder per e-mail</button>

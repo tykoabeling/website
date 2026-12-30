@@ -126,12 +126,12 @@
       vul(velden.bezocht, TWA.tours.filter(function (t) { return t.id !== "op-maat"; }).concat(TWA.lodges));
       return function () {
         return { onderwerp: T("Ervaring van een gast"), regels: [T("Dit is mijn ervaring voor op de website."), "",
-          T("Naam:") + " " + tekstVan(velden.naam),
+          T("Naam:") + " " + tekstVan(velden.naam) + (velden.plaatsen.value === "anoniem" ? " " + T("(niet op de website)") : ""),
           T("Bezocht:") + " " + velden.bezocht.selectedOptions[0].text,
           T("Wanneer:") + " " + tekstVan(velden.wanneer),
           T("Sterren:") + " " + velden.sterren.value + "/5", "",
           tekstVan(velden.reactie), "",
-          T("Jullie mogen mijn naam en reactie op de website plaatsen: ja")] };
+          velden.plaatsen.value === "anoniem" ? T("Mijn reactie mag anoniem worden geplaatst.") : T("Jullie mogen mijn voornaam en reactie op de site zetten.")] };
       };
     }
   };

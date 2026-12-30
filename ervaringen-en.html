@@ -77,7 +77,12 @@
             <label for="reactie">How was it?</label>
             <textarea id="reactie" name="reactie" rows="6" maxlength="800" required></textarea>
           </div>
-          <label class="vink"><input type="checkbox" name="toestemming" required> <span>You may publish my first name and review on this website.</span></label>
+          <fieldset class="veld plaatsen">
+            <legend>How may we publish your review?</legend>
+            <label class="vink"><input type="radio" name="plaatsen" value="naam" required> <span>You may put my first name and review on the site.</span></label>
+            <label class="vink"><input type="radio" name="plaatsen" value="anoniem"> <span>My review may be published anonymously.</span></label>
+            <p class="hulp">If you choose anonymous, your name is only for our team. It will not appear on the site.</p>
+          </fieldset>
           <div class="knoppen">
             <button class="knop" type="submit" value="whatsapp">Continue in WhatsApp</button>
             <button class="knop knop-tweede" type="submit" value="email">Continue by email</button>
