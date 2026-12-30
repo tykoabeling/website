@@ -93,9 +93,6 @@
   if (matchMedia("(max-width: 860px)").matches) window.addEventListener("load", function () {
     ["menu-aap", "menu-slang"].forEach(function (n) { new Image().src = "./assets/img/" + n + ".svg"; });
   });
-  function vast() { kop.classList.toggle("vast", window.scrollY > 40); }
-  window.addEventListener("scroll", vast, { passive: true });
-  vast();
 
   var links = TWA.contactlinks();
   document.querySelector("[data-voet]").innerHTML = '<div class="binnen voet-binnen">' +

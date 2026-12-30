@@ -1,6 +1,6 @@
 /* 1. BASIS */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding: calc(var(--kop-hoog, 5rem) + 1rem) 0 calc(var(--balk-hoog, 0px) + 1rem); -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding: 1rem 0 calc(var(--balk-hoog, 0px) + 1rem); -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--jungle); color: var(--tekst-licht); font: 400 1.125rem/1.65 var(--lopend); overflow-x: clip; }
 h1, h2, h3, p, ul, figure { margin: 0; }
 h1, h2, h3 { font-family: var(--kop); font-weight: 700; line-height: 1.2; text-wrap: balance; }
@@ -36,8 +36,9 @@ ul { padding: 0; list-style: none; }
 .verder:hover { text-decoration-color: currentColor; }
 
 /* 3. KOP EN MENU */
-.kop { position: fixed; inset: 0 0 auto; z-index: 50; padding: .6rem var(--rand); }
-.kop.vast, .kop.open { background: var(--jungle); }
+/* De kop hoort bij de foto bovenaan en schuift mee weg. Alleen het open menu blijft staan. */
+.kop { position: absolute; inset: 0 0 auto; z-index: 50; padding: .6rem var(--rand); }
+.kop.open { position: fixed; background: var(--jungle); }
 .kop-binnen { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; max-width: var(--breedte); margin-inline: auto; }
 .kop-logo img { width: auto; height: clamp(2.6rem, 4.6vw, 3.9rem); }
 .menu ul { display: flex; gap: clamp(1.1rem, 2.2vw, 2.2rem); }
@@ -201,7 +202,7 @@ ul { padding: 0; list-style: none; }
 .niet .punten li::before { background: var(--vlag-rood); }
 .let-op + [data-toon] > .soort { margin-top: clamp(3rem, 6vw, 5rem); }
 .verblijven { display: grid; gap: clamp(1.75rem, 4vw, 3rem); }
-.verblijf { overflow: hidden; border: 1px solid rgb(24 33 27 / .2); border-radius: var(--hoek); background: var(--wit); scroll-margin-top: 7rem; }
+.verblijf { overflow: hidden; border: 1px solid rgb(24 33 27 / .2); border-radius: var(--hoek); background: var(--wit); scroll-margin-top: 1rem; }
 @media (min-width: 900px) { .verblijf { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; } }
 
 /* Beelden van een verblijf: js/galerij.js */
@@ -341,7 +342,7 @@ button.hoofdbeeld, .map-beeld { cursor: zoom-in; }
 
 /* DIERENKAART */
 .dierenkaart { padding: 0 var(--rand) var(--sectie); }
-.voortgang { position: sticky; top: calc(var(--kop-hoog, 4.9rem) - 1px); z-index: 5; margin-inline: calc(-1 * var(--rand)); padding: .75rem var(--rand) 1rem; background: var(--jungle); border-bottom: 1px solid rgb(244 240 230 / .18); }
+.voortgang { position: sticky; top: 0; z-index: 5; margin-inline: calc(-1 * var(--rand)); padding: .75rem var(--rand) 1rem; background: var(--jungle); border-bottom: 1px solid rgb(244 240 230 / .18); }
 .voortgang p { max-width: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
 .voortgang strong { font: 700 1.2rem/1.4 var(--kop); color: var(--mos-licht); }
 .rivierbaan { position: relative; height: 1rem; margin: 1rem 1.4rem .4rem; border-radius: 1rem; background: rgb(244 240 230 / .16); }
