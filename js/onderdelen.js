@@ -82,7 +82,9 @@
   function meet() {
     var w = document.documentElement.style;
     w.setProperty("--kop-hoog", kop.offsetHeight + "px");
-    w.setProperty("--balk-hoog", balk.offsetHeight + "px");
+    // De bladerrand steekt boven de balk uit en telt dus mee.
+    var rand = balk.offsetHeight ? parseFloat(getComputedStyle(balk, "::before").height) || 0 : 0;
+    w.setProperty("--balk-hoog", balk.offsetHeight + rand + "px");
   }
   new ResizeObserver(meet).observe(kop);
   new ResizeObserver(meet).observe(balk);

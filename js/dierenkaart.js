@@ -116,7 +116,7 @@
   // In het bos is geen bereik. Bewaar de pagina daarom op de telefoon na het eerste bezoek.
   if ("serviceWorker" in navigator && window.caches && location.protocol !== "file:") {
     navigator.serviceWorker.register("./dierenkaart-offline.js", { scope: "./dierenkaart.html" }).then(function () {
-      var nodig = ["./dierenkaart.html", "./assets/fonts/bitter.woff2", "./assets/fonts/source-sans-3.woff2", "./assets/img/jungle.svg", "./assets/img/slangenrand.svg", "./assets/img/menu-aap.svg", "./assets/img/menu-slang.svg", "./assets/img/scene-bomen.svg", "./assets/img/scene-rivier.svg", "./assets/img/scene-moeras.svg"];
+      var nodig = ["./dierenkaart.html", "./assets/fonts/bitter.woff2", "./assets/fonts/source-sans-3.woff2", "./assets/img/jungle.svg", "./assets/img/slangenrand.svg", "./assets/img/bladerrand.svg", "./assets/img/menu-aap.svg", "./assets/img/menu-slang.svg", "./assets/img/scene-bomen.svg", "./assets/img/scene-rivier.svg", "./assets/img/scene-moeras.svg"];
       document.querySelectorAll("link[rel=stylesheet], script[src], img[src]").forEach(function (e) { nodig.push(e.getAttribute("href") || e.getAttribute("src")); });
       nodig = nodig.filter(function (u, i) { return nodig.indexOf(u) === i; });
       return caches.open("dierenkaart").then(function (c) { return c.addAll(nodig); });

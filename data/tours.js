@@ -31,7 +31,7 @@ TWA.tours = [
       "Het water is donker en het bos staat tot aan de oever. We varen rustig, zodat je dieren hoort en ziet voordat ze weg zijn.",
       "Dieren zijn vroeg in de ochtend en tegen de avond het actiefst. Daarom gaan we vooral dan het water op."
     ],
-    dieren: ["Reuzenotters", "Blauwgele ara’s", "Luiaards", "Rode brulapen", "Toekans", "Brilkaaimannen", "Slangen, zoals de anaconda"],
+    dieren: ["Reuzenotters", "Blauwgele ara’s", "Luiaards", "Rode brulapen", "Toekans", "Brilkaaimannen", "Konkoni’s", "Slangen, zoals de anaconda"],
     slapen: [
       { teken: "huis", naam: "Appartement in Wageningen", tekst: "Met airco en bedden, op 5 minuten lopen van de rivier. ’s Morgens en ’s avonds vaar je uit om dieren te zoeken." },
       { teken: "hut", naam: "Onze lodge in het inheemse dorp", tekst: "In Lokono Shikuabana, dat veel mensen kennen als Post Utrecht. Je slaapt aan de Nickerierivier." },
@@ -45,7 +45,9 @@ TWA.tours = [
     alt: "Kamp met zeilen en een hangmat tussen de bomen, direct aan het water van de Maratakka",
     galerij: [
       { foto: "maratakka-2.webp", alt: "Rode brulaap op een tak boven de Maratakka", bijschrift: "Rode brulaap langs de Maratakka" },
-      { foto: "maratakka-3.webp", alt: "Gids zit op de oever van de Maratakka, met de boot in het water", bijschrift: "Pauze met onze gids langs de Maratakka" }
+      { foto: "maratakka-3.webp", alt: "Gids zit op de oever van de Maratakka, met de boot in het water", bijschrift: "Pauze met onze gids langs de Maratakka" },
+      { foto: "maratakka-hangmat.webp", alt: "Blauw met groene hangmatten tussen de bomen, met de boot in het water ernaast", bijschrift: "Hangmatten aan de Maratakka" },
+      { foto: "koken-1.webp", alt: "Zwarte pan met geel gerecht op een houtvuur in het bos, vlak bij het water", bijschrift: "Koken op hout" }
     ],
     video: "maratakka",
     hoogtepunten: ["Stil varen door dicht regenwoud", "Slapen in een appartement, lodge of hangmat", "Met onze eigen boot en gids"],
@@ -69,7 +71,8 @@ TWA.tours = [
     duur: "Meestal 4 of 5 dagen", niveau: "Moeilijk begaanbaar", groep: "",
     foto: "expeditie-maratakka-2.webp", alt: "De smalle Maratakka kronkelt door moeras en bos, gezien van boven",
     galerij: [
-      { foto: "expeditie-maratakka-1.webp", alt: "Uitzicht over de punt van een rood met witte houten boot op de Maratakka, met bos aan beide oevers", bijschrift: "Per boot verder de rivier op" }
+      { foto: "expeditie-maratakka-1.webp", alt: "Uitzicht over de punt van een rood met witte houten boot op de Maratakka, met bos aan beide oevers", bijschrift: "Per boot verder de rivier op" },
+      { foto: "koken-2.webp", alt: "Grote pan op een houtvuur tussen de bladeren", bijschrift: "Koken op hout" }
     ], video: "",
     hoogtepunten: ["Varen tot het einde van de rivier", "Zelf meehelpen onderweg", "Kamperen in het bos"],
     inbegrepen: [],
@@ -193,7 +196,10 @@ TWA.tours = [
     foto: "wonotobo-1.webp", alt: "Wonotobovallen van boven: wit water tussen donkere rotsen en beboste eilandjes",
     galerij: [
       { foto: "wonotobo-2.webp", alt: "Twee watervallen stromen in een donkere rivier bij Wonotobo, met een lichte avondlucht", bijschrift: "Watervallen bij Wonotobo" },
-      { foto: "wonotobo-3.webp", alt: "De Corantijnrivier splitst zich rond beboste eilanden bij Wonotobo", bijschrift: "De rivier splitst zich tussen de eilanden" }
+      { foto: "wonotobo-3.webp", alt: "De Corantijnrivier splitst zich rond beboste eilanden bij Wonotobo", bijschrift: "De rivier splitst zich tussen de eilanden" },
+      { foto: "wonotobo-4.webp", alt: "Wild stromend water tussen grote donkere rotsen en bos bij Wonotobo", bijschrift: "Veel rotsen en snel water" },
+      { foto: "wonotobo-rots-2.webp", alt: "Grote rots met vage, uitgesleten lijnen van een oude tekening", bijschrift: "Oude rotstekening bij Wonotobo" },
+      { foto: "wonotobo-rots-1.webp", alt: "Grote ronde rots aan het water, met bos erachter", bijschrift: "Kijk goed: de lijnen zijn vaag" }
     ], video: "",
     hoogtepunten: [],
     inbegrepen: [],
@@ -233,12 +239,12 @@ TWA.tours = [
       "Nickerie is het rijstdistrict van Suriname. Onderweg zie je hoe de mensen hier wonen en werken.",
       "Op zondag is de markt meestal dicht. Kies dus liever een andere dag."
     ],
-    dieren: ["Reigers in de rijstvelden", "Slakkenwouwen", "Doodshoofdaapjes bij Waterloo"],
-    dierenGeluk: ["Rode ibissen"],
+    dieren: ["Reigers in de rijstvelden", "Slakkenwouwen", "Geelkaptroepialen", "Doodshoofdaapjes bij Waterloo"],
+    dierenGeluk: ["Rode ibissen", "Krabbenetende wasbeer"],
     uitvoering: "eigen",
     soort: "dag",
     duur: "1 dag", niveau: "", groep: "",
-    foto: "", teken: "reiger", alt: "", galerij: [], video: "",
+    foto: "nickerie-1.webp", alt: "Zwarte vogels met gele koppen op een struik naast een rijstveld in Nickerie", galerij: [], video: "",
     hoogtepunten: ["De markt van Nieuw Nickerie", "Polders, sluizen en rijstvelden", "Een korte stop bij Waterloo"],
     inbegrepen: [],
     inpaklijst: ["basis"]

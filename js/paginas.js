@@ -66,6 +66,7 @@
     var feiten = [["Plaats", l.plaats], ["Van", l.van === "partner" ? "Een van onze partners" : l.van === "eigen" ? "True West Adventures" : ""], ["Slaapplaatsen", l.slaapplaatsen], ["Status", l.status], ["Prijs", l.status ? "" : "Op aanvraag, per verblijf"]].filter(function (f) { return f[1]; });
     return '<article class="verblijf" id="' + v(l.id) + '">' +
       (l.foto ? "<figure>" + foto("lodges", l, 1200, 900) + (l.bijschrift ? "<figcaption>" + v(l.bijschrift) + "</figcaption>" : "") + "</figure>" : '<div class="verblijf-teken">' + teken(s.teken) + "<span>Foto volgt</span></div>") +
+      (l.galerij ? '<div class="verblijf-extra">' + l.galerij.map(function (g) { return "<figure>" + foto("lodges", g, 1200, 900) + "<figcaption>" + v(g.bijschrift) + "</figcaption></figure>"; }).join("") + "</div>" : "") +
       '<div class="verblijf-tekst"><h3>' + v(l.naam) + "</h3><p>" + v(l.kort) + "</p>" +
       '<dl class="feiten">' + feiten.map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + v(f[1]) + "</dd></div>"; }).join("") + "</dl>" +
       (l.voorzieningen.length ? "<h4>Voorzieningen</h4>" + punten(l.voorzieningen) : "") +
@@ -134,7 +135,7 @@
       }).join("") + "</ul>";
     },
     "wildlife-home": function () {
-      var rest = TWA.wildlife.filter(function (d) { return d.kort && !d.controleren && TWA.wildlife.filter(metFoto).slice(0, 4).indexOf(d) < 0; }).map(function (d) { return d.naam.toLowerCase(); });
+      var rest = TWA.wildlife.filter(function (d) { return d.kort && !d.controleren && TWA.wildlife.filter(metFoto).slice(0, 4).indexOf(d) < 0; }).slice(0, 8).map(function (d) { return d.naam.toLowerCase(); }).concat("nog meer dieren");
       return '<div class="dieren">' + TWA.wildlife.filter(metFoto).slice(0, 4).map(function (d) {
         return '<article class="dier">' + foto("wildlife", d, 1000, 1000) + "<h3>" + v(d.naam) + "</h3><p class=\"gedempt\">" + v(d.kort) + "</p></article>";
       }).join("") + "</div>" + (rest.length > 1 ? '<p class="dieren-ook gedempt">Ook in de gids: ' + v(rest.slice(0, -1).join(", ") + " en " + rest[rest.length - 1]) + ".</p>" : "");
