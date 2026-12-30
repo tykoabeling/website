@@ -138,11 +138,11 @@
     // De pagina Voor de dorpen.
     "dorp-deel": function () {
       var p = TWA.site.dorpProcent;
-      return p ? T("Van onze inkomsten gaat {n}% rechtstreeks naar de kas van dit dorp.", { n: p }) : T("Een deel van onze inkomsten gaat rechtstreeks naar de kas van dit dorp.");
+      return p ? T("Van onze winst gaat {n}% rechtstreeks naar de kas van dit dorp.", { n: p }) : T("Een deel van onze winst gaat rechtstreeks naar de kas van dit dorp.");
     },
     "dorp-home": function () {
       var p = TWA.site.dorpProcent;
-      return p ? T("Van onze inkomsten gaat {n}% rechtstreeks naar de kas van Post Utrecht, het dorp waar we thuis zijn.", { n: p }) : T("Een deel van onze inkomsten gaat rechtstreeks naar de kas van Post Utrecht, het dorp waar we thuis zijn.");
+      return p ? T("Van onze winst gaat {n}% rechtstreeks naar de kas van Post Utrecht, het dorp waar we thuis zijn.", { n: p }) : T("Een deel van onze winst gaat rechtstreeks naar de kas van Post Utrecht, het dorp waar we thuis zijn.");
     },
     "dorp-knoppen": function () {
       var c = TWA.site.contact, vraag = T("Hallo True West Adventures, ik wil graag iets bijdragen aan Lokono Shikuabana (Post Utrecht). Hoe kan dat?");

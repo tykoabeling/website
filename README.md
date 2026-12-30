@@ -50,7 +50,7 @@ Plaats ook kritische reacties, en laat alleen beledigingen en reclame weg. Dat s
 
 ## De pagina Voor de dorpen
 
-De tekst staat in `dorpen.html` en `dorpen-en.html`. Het percentage dat jullie zelf aan Post Utrecht geven vul je één keer in, bij `dorpProcent` in `data/site.js`. Laat je dat leeg, dan staat er "een deel van onze inkomsten".
+De tekst staat in `dorpen.html` en `dorpen-en.html`. Het percentage dat jullie zelf aan Post Utrecht geven vul je één keer in, bij `dorpProcent` in `data/site.js`. Laat je dat leeg, dan staat er "een deel van onze winst".
 
 ## De boekingsvoorwaarden
 

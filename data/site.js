@@ -17,7 +17,7 @@ TWA.site = {
     instagram: ""                  // alleen de naam, zonder @
   },
 
-  // Hoeveel van jullie inkomsten gaat naar de kas van Post Utrecht? Vul alleen het getal in, bijvoorbeeld "5". Leeg = "een deel".
+  // Hoeveel van jullie winst (na aftrek van de kosten) gaat naar de kas van Post Utrecht? Vul alleen het getal in, bijvoorbeeld "5". Leeg = "een deel".
   dorpProcent: "5",
 
   // De volgorde hier is de volgorde in het menu.
