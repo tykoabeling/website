@@ -14,7 +14,7 @@ TWA.dierenkaart = [
   { id: "brulaap", naam: "Rode brulaap", leeft: "bomen", teken: "brulaap", foto: "brulapen.webp", tip: "Je hoort hem vaak al voordat het licht wordt.", plekken: ["maratakka", "maratakka-expeditie", "stondansi", "donderskamp", "wonotobo"] },
   { id: "doodshoofdaapje", naam: "Doods\u00ADhoofd\u00ADaapje", leeft: "bomen", teken: "aap", foto: "doodshoofdaapje.webp", tip: "Zie je er één? Dan zijn er meer.", plekken: ["waterloo", "nickerie", "maratakka", "donderskamp", "wonotobo"] },
   { id: "kapucijnaap", naam: "Bruine kapucijnaap", leeft: "bomen", teken: "kapucijn", foto: "kapucijnaap.webp", tip: "Kijk in palmen met rijpe vruchten.", plekken: ["maratakka", "maratakka-expeditie", "stondansi", "donderskamp", "wonotobo"] },
-  { id: "luiaard", naam: "Luiaard", leeft: "bomen", teken: "luiaard", foto: "", tip: "Lijkt op een bol mos, hoog in de boom.", plekken: ["maratakka"] },
+  { id: "luiaard", naam: "Luiaard", leeft: "bomen", teken: "luiaard", foto: "luiaard.webp", tip: "Lijkt op een bol mos, hoog in de boom.", plekken: ["maratakka"] },
   { id: "blauwgele-ara", naam: "Blauwgele ara", leeft: "bomen", teken: "ara", foto: "blauwgele-ara.webp", tip: "Vliegt met zijn tweeën en roept hard.", plekken: ["maratakka", "maratakka-expeditie", "stondansi", "donderskamp", "wonotobo", "tapoeripa"] },
   { id: "papegaai", naam: "Amazone\u00ADpapegaai", leeft: "bomen", teken: "papegaai", foto: "amazonepapegaai.webp", tip: "Groen, luidruchtig en vroeg wakker.", plekken: ["maratakka", "maratakka-expeditie", "stondansi", "donderskamp", "waterloo", "wonotobo", "tapoeripa"] },
   { id: "toekan", naam: "Toekan", leeft: "bomen", teken: "toekan", foto: "toekan.webp", tip: "Zit graag in de top van een hoge boom.", plekken: ["maratakka", "wonotobo"] },

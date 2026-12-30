@@ -5,15 +5,19 @@
    foto = bestandsnaam in assets/img/lodges/ ("" = nog geen foto)
    bijschrift = tekst onder de foto (mag je weglaten)
    galerij = extra foto’s onder de grote foto (mag je weglaten)
+   video = bestandsnaam zonder .mp4 in assets/video/, met een naam-poster.webp ernaast (mag je weglaten)
    voorzieningen: [] = nog niet bekend */
 window.TWA = window.TWA || {};
 
 TWA.lodges = [
   { id: "post-utrecht", naam: "Lodge Lokono Shikuabana", plaats: "Voorheen Post Utrecht, tegenover Wageningen", soort: "Lodge", van: "eigen", status: "", kort: "Onze eigen lodge, in het inheemse dorp aan de Nickerierivier. Veel mensen kennen het dorp nog als Post Utrecht.", foto: "", alt: "", slaapplaatsen: "", voorzieningen: [] },
-  { id: "wageningen", naam: "Appartement Wageningen", plaats: "Wageningen, Nickerie", soort: "Appartement", van: "partner", status: "", kort: "Een appartement met bedden en airco, op 5 minuten lopen van de Nickerierivier.", foto: "wageningen-1.webp", bijschrift: "Wageningen van boven", alt: "Wageningen van boven, met huizen tussen het groen en bos aan de horizon", slaapplaatsen: "", voorzieningen: [] },
+  { id: "wageningen", naam: "Appartement Wageningen", plaats: "Wageningen, Nickerie", soort: "Appartement", van: "partner", status: "", kort: "Een appartement met bedden en airco, op 5 minuten lopen van de Nickerierivier.", foto: "wageningen-1.webp", bijschrift: "Wageningen van boven", alt: "Wageningen van boven, met huizen tussen het groen en bos aan de horizon", galerij: [
+      { foto: "wageningen-muur.webp", alt: "Wit gebouwtje met de tekst I love Wageningen en een hart in de kleuren van de vlag", bijschrift: "I love Wageningen" },
+      { foto: "wageningen-vlag.webp", alt: "Surinaamse vlag van dichtbij, met een huis op de achtergrond", bijschrift: "De vlag in Wageningen" }
+    ], slaapplaatsen: "", voorzieningen: [] },
   { id: "nieuw-nickerie", naam: "Appartement Nieuw Nickerie", plaats: "Nieuw Nickerie", soort: "Appartement", van: "partner", status: "", kort: "In de hoofdplaats van het district, met winkels en de markt in de buurt.", foto: "", alt: "", slaapplaatsen: "", voorzieningen: [] },
   { id: "apoera", naam: "Lodge in Apoera", plaats: "Apoera, aan de Corantijn", soort: "Lodge", van: "partner", status: "", kort: "In een inheems dorp aan de Corantijnrivier, op de grens met Guyana.", foto: "apoera-1.webp", bijschrift: "De lodge van boven", alt: "Twee houten gebouwen met metalen daken tussen hoge bomen, gezien van boven", galerij: [
       { foto: "apoera-kreek.webp", alt: "Kreek met palmbladeren en zonlicht op het water", bijschrift: "Het water bij de lodge" },
       { foto: "apoera-bar.webp", alt: "Bar van ronde houten palen met palmblad en Surinaamse vlaggetjes", bijschrift: "Bar in Apoera" }
-    ], slaapplaatsen: "", voorzieningen: [] }
+    ], video: "apoera", slaapplaatsen: "In hangmatten, verdeeld over 2 kampen", voorzieningen: ["Keuken", "Bad en toilet", "Kampvuur aan het water", "Zwemmen in de kreek"] }
 ];

@@ -200,7 +200,7 @@ TWA.tours = [
       { foto: "wonotobo-4.webp", alt: "Wild stromend water tussen grote donkere rotsen en bos bij Wonotobo", bijschrift: "Veel rotsen en snel water" },
       { foto: "wonotobo-rots-2.webp", alt: "Grote rots met vage, uitgesleten lijnen van een oude tekening", bijschrift: "Oude rotstekening bij Wonotobo" },
       { foto: "wonotobo-rots-1.webp", alt: "Grote ronde rots aan het water, met bos erachter", bijschrift: "Kijk goed: de lijnen zijn vaag" }
-    ], video: "",
+    ], video: "wonotobo",
     hoogtepunten: [],
     inbegrepen: [],
     inpaklijst: ["basis", "kamp"]
@@ -223,8 +223,9 @@ TWA.tours = [
     duur: "1 tot 3 dagen", niveau: "", groep: "",
     foto: "bigi-pan-1.webp", alt: "Twee steltlopers en een groep rode ibissen in het ondiepe water van Bigi Pan",
     galerij: [
-      { foto: "bigi-pan-2.webp", alt: "Houten lodge op palen boven het water van Bigi Pan, met de zon er vlak achter", bijschrift: "Een van de lodges bij Bigi Pan" }
-    ], video: "",
+      { foto: "bigi-pan-2.webp", alt: "Houten lodge op palen boven het water van Bigi Pan, met de zon er vlak achter", bijschrift: "Een van de lodges bij Bigi Pan" },
+      { foto: "bigi-pan-3.webp", alt: "Groep steltlopers vliegt op uit ondiep water, met mangrove ervoor", bijschrift: "Steltlopers vliegen op" }
+    ], video: "bigi-pan-vlag",
     hoogtepunten: ["Rode ibissen bij zonsondergang", "Varen door het Jamaerkanaal", "Slapen boven het water"],
     inbegrepen: [],
     inpaklijst: ["basis"]
@@ -240,11 +241,16 @@ TWA.tours = [
       "Op zondag is de markt meestal dicht. Kies dus liever een andere dag."
     ],
     dieren: ["Reigers in de rijstvelden", "Slakkenwouwen", "Geelkaptroepialen", "Doodshoofdaapjes bij Waterloo"],
-    dierenGeluk: ["Rode ibissen", "Krabbenetende wasbeer"],
+    dierenGeluk: ["Rode ibissen", "Krabbenetende wasbeer", "Slangen, zoals de papegaaislang"],
     uitvoering: "eigen",
     soort: "dag",
     duur: "1 dag", niveau: "", groep: "",
-    foto: "nickerie-1.webp", alt: "Zwarte vogels met gele koppen op een struik naast een rijstveld in Nickerie", galerij: [], video: "",
+    foto: "nickerie-1.webp", alt: "Zwarte vogels met gele koppen op een struik naast een rijstveld in Nickerie",
+    galerij: [
+      { foto: "nickerie-ibis.webp", alt: "Rode ibissen zoeken eten in een nat, omgeploegd rijstveld", bijschrift: "Rode ibissen in een rijstveld" },
+      { foto: "nickerie-henarbrug.webp", alt: "Weg met palmen en de torens van de Henarbrug tegen een gele avondlucht", bijschrift: "De Henarbrug tegen de avond" },
+      { foto: "nickerie-aboma.webp", alt: "Jonge anaconda met zwarte vlekken ligt op het asfalt", bijschrift: "Een aboma (anaconda) op de weg" }
+    ], video: "",
     hoogtepunten: ["De markt van Nieuw Nickerie", "Polders, sluizen en rijstvelden", "Een korte stop bij Waterloo"],
     inbegrepen: [],
     inpaklijst: ["basis"]

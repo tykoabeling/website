@@ -7,6 +7,9 @@
   function foto(map, item, b, h) {
     return '<img src="./assets/img/' + map + "/" + v(item.foto) + '" alt="' + v(item.alt) + '" width="' + b + '" height="' + h + '" loading="lazy" decoding="async">';
   }
+  function film(x, b, h) {
+    return !x.video ? "" : '<div class="blok-video" data-video><video muted loop playsinline preload="none" width="' + b + '" height="' + h + '" poster="./assets/video/' + v(x.video) + '-poster.webp" src="./assets/video/' + v(x.video) + '.mp4" aria-label="Video: ' + v(x.naam) + '"></video><button class="videoknop" type="button" hidden>Video afspelen</button></div>';
+  }
   function metFoto(x) { return x.foto; }
 
   var uitvoering = {
@@ -38,7 +41,7 @@
     var feiten = [["Duur", t.duur], ["Vertrek", t.vertrek && "Vanaf " + t.vertrek], ["Niveau", t.niveau], ["Groep", t.groep || (t.max ? "Maximaal " + t.max + " personen" : "")], ["Uitvoering", (uitvoering[t.uitvoering] || {}).lang], ["Prijs", t.inbegrepen.length ? "Op aanvraag" : "Op aanvraag, met een overzicht van wat inbegrepen is"]]
       .filter(function (f) { return f[1]; });
     var beeld = !t.foto ? "" : '<div class="blok-beeld">' + beeldMetTekst(t, "adventures") + t.galerij.map(function (g) { return beeldMetTekst(g, "adventures"); }).join("") +
-      (t.video ? '<div class="blok-video" data-video><video muted loop playsinline preload="none" width="960" height="720" poster="./assets/video/' + v(t.video) + '-poster.webp" src="./assets/video/' + v(t.video) + '.mp4" aria-label="Video: ' + v(t.naam) + '"></video><button class="videoknop" type="button" hidden>Video afspelen</button></div>' : "") + "</div>";
+      film(t, 960, 720) + "</div>";
     var lijsten = t.inpaklijst.map(function (n) { return TWA.inpaklijsten[n]; }).filter(Boolean);
     return '<details class="trip" id="' + v(t.id) + '"><summary>' +
       '<span class="trip-foto">' + (t.foto ? foto("adventures", { foto: t.foto, alt: "" }, 1200, 900) : teken(t.teken || "kompas")) + "</span>" +
@@ -66,7 +69,7 @@
     var feiten = [["Plaats", l.plaats], ["Van", l.van === "partner" ? "Een van onze partners" : l.van === "eigen" ? "True West Adventures" : ""], ["Slaapplaatsen", l.slaapplaatsen], ["Status", l.status], ["Prijs", l.status ? "" : "Op aanvraag, per verblijf"]].filter(function (f) { return f[1]; });
     return '<article class="verblijf" id="' + v(l.id) + '">' +
       (l.foto ? "<figure>" + foto("lodges", l, 1200, 900) + (l.bijschrift ? "<figcaption>" + v(l.bijschrift) + "</figcaption>" : "") + "</figure>" : '<div class="verblijf-teken">' + teken(s.teken) + "<span>Foto volgt</span></div>") +
-      (l.galerij ? '<div class="verblijf-extra">' + l.galerij.map(function (g) { return "<figure>" + foto("lodges", g, 1200, 900) + "<figcaption>" + v(g.bijschrift) + "</figcaption></figure>"; }).join("") + "</div>" : "") +
+      (l.galerij ? '<div class="verblijf-extra">' + l.galerij.map(function (g) { return "<figure>" + foto("lodges", g, 1200, 900) + "<figcaption>" + v(g.bijschrift) + "</figcaption></figure>"; }).join("") + "</div>" : "") + film(l, 960, 540) +
       '<div class="verblijf-tekst"><h3>' + v(l.naam) + "</h3><p>" + v(l.kort) + "</p>" +
       '<dl class="feiten">' + feiten.map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + v(f[1]) + "</dd></div>"; }).join("") + "</dl>" +
       (l.voorzieningen.length ? "<h4>Voorzieningen</h4>" + punten(l.voorzieningen) : "") +
