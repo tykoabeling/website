@@ -60,6 +60,7 @@ TWA.engels = {
   "Toon: {n}": "Show: {n}",
   "Video: {n}": "Video: {n}",
   "Apoera en de Corantijn van boven": "Apoera and the Corantijn River from above",
+  "Alle foto’s en video’s zijn door ons zelf gemaakt.": "All photos and videos are our own work.",
   "Video van de lodge": "Video of the lodge",
   "In aanbouw": "Under construction",
   "Home": "Home",

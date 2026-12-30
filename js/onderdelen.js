@@ -100,7 +100,7 @@
   var links = TWA.contactlinks();
   document.querySelector("[data-voet]").innerHTML = '<div class="binnen voet-binnen">' +
     '<img src="./assets/logo/logo-merch.webp" width="600" height="600" loading="lazy" decoding="async" alt="">' +
-    "<div><strong>" + v(site.naam) + "</strong><small>" + v(site.label) + "</small>" + (site.motto ? '<small class="motto" lang="en">' + v(site.motto) + "</small>" : "") + "<small>© " + new Date().getFullYear() + " " + v(site.naam) + "</small></div>" +
+    "<div><strong>" + v(site.naam) + "</strong><small>" + v(site.label) + "</small>" + (site.motto ? '<small class="motto" lang="en">' + v(site.motto) + "</small>" : "") + "<small>© " + new Date().getFullYear() + " " + v(site.naam) + "</small><small>" + t("Alle foto’s en video’s zijn door ons zelf gemaakt.") + "</small></div>" +
     '<nav aria-label="' + t("Voetmenu") + '">' + lijst(site.menu.concat(site.voetmenu)) + (links.length ? lijst(links) : "") + "</nav></div>";
 
   var balk = document.createElement("nav");
