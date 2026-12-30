@@ -85,8 +85,8 @@ TWA.tours = [
       "Onderweg kom je langs het inheemse dorp Tapoeripa. Daarna wordt de rivier steeds ruiger, met kleine eilanden vol bomen.",
       "In de jaren zestig was hier een stuwmeer gepland. Dat is er nooit gekomen, dus de rivier stroomt nog vrij."
     ],
-    dieren: ["Reigers en ijsvogels", "Papegaaien en ara’s", "Apen langs de oever", "Kaaimannen"],
-    dierenGeluk: ["Reuzenotters", "Toekans"],
+    dieren: ["Reuzenotters", "Reigers en ijsvogels", "Papegaaien en ara’s", "Apen langs de oever", "Kaaimannen"],
+    dierenGeluk: ["Toekans"],
     uitvoering: "eigen",
     soort: "meerdaags",
     duur: "3 tot 5 dagen", niveau: "", groep: "",
@@ -137,8 +137,8 @@ TWA.tours = [
       "Donderskamp is een dorp van de Kalina, die het zelf Konomerume noemen. Je komt er alleen per boot of met een klein vliegtuig. Onderweg vaar je langs Tapoeripa.",
       "De Wayombo loopt door laag, nat bos. In het dorp ben je te gast. Vraag daarom altijd toestemming voordat je iemand op de foto zet."
     ],
-    dieren: ["Reigers en ijsvogels", "Papegaaien en ara’s", "Apen langs de oever", "Kaaimannen"],
-    dierenGeluk: ["Reuzenotters", "Lamantijn (zeekoe)"],
+    dieren: ["Reuzenotters", "Reigers en ijsvogels", "Papegaaien en ara’s", "Apen langs de oever", "Kaaimannen"],
+    dierenGeluk: ["Lamantijn (zeekoe)"],
     uitvoering: "eigen",
     soort: "meerdaags",
     duur: "2 tot 5 dagen", niveau: "", groep: "2 tot 5 personen",
@@ -180,6 +180,7 @@ TWA.tours = [
     max: 6,
     kort: "Watervallen in de Corantijnrivier, diep in het binnenland van West-Suriname. Dit is ons zwaarste adventure.",
     meer: [
+      "Waarom is het zwaar? De reis is lang, je slaapt eenvoudig en bij de vallen loop je over rotsen.",
       "Eerst reis je van Nieuw Nickerie naar Apoera. Dat kan met de auto of met de boot. In Apoera stap je op de boot naar Wonotobo.",
       "Het is niet één waterval. Bij de grens met Guyana splitst de rivier zich in tientallen stromen, tussen zwarte rotsen en beboste eilanden. Met een boot kom je er niet overheen.",
       "In de buurt zijn oude rotstekeningen gevonden, van ver voor de komst van de Europeanen."

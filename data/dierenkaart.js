@@ -10,7 +10,7 @@
 window.TWA = window.TWA || {};
 
 TWA.dierenkaart = [
-  { id: "reuzenotter", naam: "Reuzen\u00ADotter", leeft: "rivier", teken: "otter", foto: "reuzenotter.webp", tip: "Let op koppen boven het water en luid gesnuif.", plekken: ["maratakka", "maratakka-expeditie", "tapoeripa"] },
+  { id: "reuzenotter", naam: "Reuzen\u00ADotter", leeft: "rivier", teken: "otter", foto: "reuzenotter.webp", tip: "Let op koppen boven het water en luid gesnuif. Je ziet ze niet altijd, maar wel vaak.", plekken: ["maratakka", "maratakka-expeditie", "stondansi", "tapoeripa", "donderskamp"] },
   { id: "brulaap", naam: "Rode brulaap", leeft: "bomen", teken: "brulaap", foto: "brulapen.webp", tip: "Je hoort hem vaak al voordat het licht wordt.", plekken: ["maratakka", "maratakka-expeditie", "stondansi", "donderskamp", "wonotobo"] },
   { id: "doodshoofdaapje", naam: "Doods\u00ADhoofd\u00ADaapje", leeft: "bomen", teken: "aap", foto: "doodshoofdaapje.webp", tip: "Zie je er één? Dan zijn er meer.", plekken: ["waterloo", "nickerie", "maratakka", "donderskamp", "wonotobo"] },
   { id: "kapucijnaap", naam: "Bruine kapucijnaap", leeft: "bomen", teken: "kapucijn", foto: "kapucijnaap.webp", tip: "Kijk in palmen met rijpe vruchten.", plekken: ["maratakka", "maratakka-expeditie", "stondansi", "donderskamp", "wonotobo"] },
