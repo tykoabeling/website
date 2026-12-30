@@ -8,6 +8,7 @@ Een gewone website van HTML, CSS en JavaScript. Er is geen bouwstap: bestand aan
 |---|---|
 | Telefoon, e-mail, Instagram, menu | `data/site.js` |
 | Tours | `data/tours.js` |
+| **Prijzen** | `data/prijzen.js` |
 | Inpaklijsten | `data/inpaklijsten.js` |
 | Lodges en appartementen | `data/lodges.js` |
 | Plekken op de kaart | `data/kaart.js` |
@@ -40,6 +41,14 @@ De volgorde in het bestand is de volgorde op de site.
 ## Veiligheid en "Goed om te weten"
 
 De teksten over veiligheid staan in `veiligheid.html`. De vragen onder de tours staan onderaan in `adventures.html`.
+
+## Een prijs invullen
+
+Open `data/prijzen.js` en typ het bedrag tussen de aanhalingstekens, zonder euroteken: `"apoera": "50"`. Leeg betekent "Op aanvraag". Komt er een nieuwe tour of lodge bij, voeg dan een regel toe met hetzelfde `id`.
+
+## De privacytekst
+
+Die staat in `privacy.html`. Pas hem aan als je iets anders doet dan er staat, bijvoorbeeld berichten langer bewaren. Verander dan ook de datum onderaan.
 
 ## Een inpaklijst wijzigen
 

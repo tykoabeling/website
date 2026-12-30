@@ -42,6 +42,15 @@
       velden.personen.addEventListener("input", groep);
       groep();
 
+      // Gezondheidsgegevens mogen alleen met toestemming mee.
+      function toestemming() {
+        var nodig = !!tekstVan(velden.gezondheid);
+        document.getElementById("toestemmingvak").hidden = !nodig;
+        velden.toestemming.required = nodig;
+      }
+      velden.gezondheid.addEventListener("input", toestemming);
+      toestemming();
+
       return function () {
         var t = zoek(TWA.tours, velden.tour.value), van = datum(velden.van.value), tot = datum(velden.tot.value);
         var r = ["Ik wil graag een adventure aanvragen.", "",
@@ -49,7 +58,7 @@
           "Adventure: " + (t ? t.naam : "weet ik nog niet"),
           "Periode: " + (van && tot ? van + " tot en met " + tot : van ? "vanaf " + van : tot ? "tot en met " + tot : "nog niet bekend"),
           "Aantal personen: " + velden.personen.value];
-        if (tekstVan(velden.gezondheid)) r.push("Allergieën of medisch: " + tekstVan(velden.gezondheid));
+        if (tekstVan(velden.gezondheid)) r.push("Allergieën of medisch: " + tekstVan(velden.gezondheid), "Toestemming om dit te gebruiken: ja");
         return { onderwerp: "Aanvraag" + (t ? ": " + t.naam : ""), regels: r };
       };
     },
@@ -69,12 +78,17 @@
         kaartje.hidden = !l;
         if (l) kaartje.innerHTML = '<img src="./assets/img/' + (l.foto ? "lodges/" + v(l.foto) : "kaart/" + (l.soort === "Lodge" ? "hut" : "huis") + ".svg") + '" width="1200" height="900" alt="' + v(l.foto ? l.alt : "") + '">' +
           "<div><strong>" + v(l.naam) + "</strong><p>" + v(l.plaats) + "</p>" + (l.bijschrift ? "<p>Foto: " + v(l.bijschrift.charAt(0).toLowerCase() + l.bijschrift.slice(1)) + "</p>" : "") +
+          "<p>Prijs: " + v(TWA.prijs(l.id) ? TWA.euro(TWA.prijs(l.id)) + " per nacht, voor het hele verblijf" : "op aanvraag") + "</p>" +
           (l.slaapplaatsen ? "<p>Slapen: " + v(l.slaapplaatsen.charAt(0).toLowerCase() + l.slaapplaatsen.slice(1)) + "</p>" : "") +
           (l.voorzieningen.length ? "<p>Aanwezig: " + v(l.voorzieningen.join(", ").toLowerCase()) + "</p>" : "") + "</div>";
         document.getElementById("hangmatvak").hidden = !(l && l.hangmat);
         document.getElementById("beddenvak").hidden = !!(l && l.hangmat);
         document.getElementById("leeftijdvak").hidden = !(Number(velden.kinderen.value) > 0);
-        hulp.textContent = n > 0 ? "Dat is " + nachten(n) + "." : "";
+        var prijs = l ? TWA.prijs(l.id) : 0, mensen = Number(velden.volwassenen.value) + Number(velden.kinderen.value);
+        hulp.textContent = n > 0 ? "Dat is " + nachten(n) + (prijs ? ", samen " + TWA.euro(prijs * n) : "") + "." : "";
+        document.getElementById("slaaphulp").textContent = !l || !l.max ? "" :
+          mensen > l.max ? "Hier kunnen maximaal " + l.max + " personen slapen. Stuur je aanvraag gerust, dan kijken we wat er kan." :
+          "Hier kunnen maximaal " + l.max + " personen slapen.";
       }
       form.addEventListener("input", toon);
       form.addEventListener("change", toon);

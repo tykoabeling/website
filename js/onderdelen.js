@@ -11,6 +11,9 @@
     });
   };
   var v = TWA.veilig;
+  // Prijs uit data/prijzen.js: een getal, of 0 als er nog geen (goed) bedrag staat.
+  TWA.prijs = function (id) { return Number(String((TWA.prijzen || {})[id] || "").replace(",", ".")) || 0; };
+  TWA.euro = function (n) { return "€\u00A0" + n.toLocaleString("nl-NL", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); };
   var hier = location.pathname.split("/").pop() || "index.html";
 
   // Alleen ingevulde contactgegevens worden getoond.
@@ -63,7 +66,7 @@
   document.querySelector("[data-voet]").innerHTML = '<div class="binnen voet-binnen">' +
     '<img src="./assets/logo/logo-merch.webp" width="600" height="600" loading="lazy" decoding="async" alt="">' +
     "<div><strong>" + v(site.naam) + "</strong><small>" + v(site.label) + "</small>" + (site.motto ? '<small class="motto" lang="en">' + v(site.motto) + "</small>" : "") + "<small>© " + new Date().getFullYear() + " " + v(site.naam) + "</small></div>" +
-    '<nav aria-label="Voetmenu">' + lijst(site.menu) + (links.length ? lijst(links) : "") + "</nav></div>";
+    '<nav aria-label="Voetmenu">' + lijst(site.menu.concat({ tekst: "Privacy", link: "privacy.html" })) + (links.length ? lijst(links) : "") + "</nav></div>";
 
   var balk = document.createElement("nav");
   balk.className = "actiebalk";

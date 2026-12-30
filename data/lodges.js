@@ -1,5 +1,7 @@
 /* LODGES EN APPARTEMENTEN
    slaapplaatsen: "" = nog niet bekend
+   max: 5 = hoeveel personen er passen; het formulier waarschuwt bij meer (mag je weglaten)
+   Prijzen staan in data/prijzen.js
    van: "eigen" of "partner"
    status: "In aanbouw" toont dat op de site en verbergt de aanvraagknop. Klaar? Maak er "" van.
    foto = bestandsnaam in assets/img/lodges/ ("" = nog geen foto)
@@ -24,7 +26,7 @@ TWA.lodges = [
       { foto: "wageningen-lucht-2.webp", alt: "Silo’s van de rijstfabriek en een steiger met boten aan de rivier in Wageningen", bijschrift: "De silo’s en de steiger" },
       { foto: "wageningen-muur.webp", alt: "Wit gebouwtje met de tekst I love Wageningen en een hart in de kleuren van de vlag", bijschrift: "I love Wageningen" },
       { foto: "wageningen-vlag.webp", alt: "Surinaamse vlag van dichtbij, met een huis op de achtergrond", bijschrift: "De vlag in Wageningen" }
-    ], slaapplaatsen: "", voorzieningen: [] },
+    ], max: 5, slaapplaatsen: "Maximaal 5 personen", voorzieningen: [] },
   { id: "nieuw-nickerie", naam: "Appartement Nieuw Nickerie", plaats: "Nieuw Nickerie", soort: "Appartement", van: "partner", status: "", kort: "In de hoofdplaats van het district, met winkels en de markt in de buurt.", foto: "", alt: "", slaapplaatsen: "", voorzieningen: [] },
   { id: "apoera", naam: "Lodge in Apoera", plaats: "Apoera, aan de Corantijn", soort: "Lodge", van: "partner", status: "", kort: "In een inheems dorp aan de Corantijnrivier, op de grens met Guyana.", foto: "apoera-1.webp", bijschrift: "De lodge van boven", alt: "Twee houten gebouwen met metalen daken tussen hoge bomen, gezien van boven", galerij: [
       { foto: "apoera-kreek.webp", alt: "Kreek met palmbladeren en zonlicht op het water", bijschrift: "Het water bij de lodge" },

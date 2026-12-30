@@ -70,6 +70,7 @@
               <label for="kinderen">Kinderen</label>
               <input id="kinderen" name="kinderen" type="number" inputmode="numeric" min="0" max="99" value="0">
             </div>
+            <p class="hulp" id="slaaphulp" role="status"></p>
           </div>
           <div class="veld" id="leeftijdvak" hidden>
             <label for="leeftijden">Hoe oud zijn de kinderen?</label>
@@ -144,13 +145,13 @@
           <div class="veld">
             <label for="opmerkingen">Opmerkingen <span>(niet verplicht)</span></label>
             <textarea id="opmerkingen" name="opmerkingen" rows="4" maxlength="1200" aria-describedby="opmerkinghulp"></textarea>
-            <p class="hulp" id="opmerkinghulp">Bijvoorbeeld een allergie of iemand die moeilijk loopt.</p>
+            <p class="hulp" id="opmerkinghulp">Bijvoorbeeld een wens of een vraag over het verblijf.</p>
           </div>
           <div class="knoppen">
             <button class="knop" type="submit" value="whatsapp">Verder in WhatsApp</button>
             <button class="knop knop-tweede" type="submit" value="email">Verder per e-mail</button>
           </div>
-          <p class="hulp">Je bericht staat dan klaar. Je leest het na en verstuurt het zelf. Deze website bewaart je gegevens niet.</p>
+          <p class="hulp">Je bericht staat dan klaar. Je leest het na en verstuurt het zelf. Deze website bewaart je gegevens niet. <a href="privacy.html">Lees hoe wij met je gegevens omgaan</a>.</p>
           <p class="melding" id="melding" role="status" hidden></p>
         </form>
 
@@ -168,6 +169,7 @@
 
   <script src="./data/site.js" defer></script>
   <script src="./data/lodges.js" defer></script>
+  <script src="./data/prijzen.js" defer></script>
   <script src="./js/onderdelen.js" defer></script>
   <script src="./js/aanvraag.js" defer></script>
   <script src="./js/scrollvlag.js" defer></script>

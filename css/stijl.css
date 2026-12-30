@@ -379,6 +379,9 @@ ul { padding: 0; list-style: none; }
 .formulier .veld ~ h2, .formulier .vink ~ h2 { margin-top: 1rem; padding-top: 1.75rem; border-top: 1px solid #cfcabb; }
 .formulier .vink, .veld .vink { display: flex; align-items: center; gap: .7rem; min-height: 2.75rem; margin: 0; font-weight: 400; cursor: pointer; }
 .formulier .vink input { flex: none; width: 1.4rem; height: 1.4rem; min-height: 0; margin: 0; accent-color: var(--blad); }
+.veld .vink[hidden] { display: none; }
+.veld .vink { line-height: 1.4; }
+.veld .vink span { color: inherit; }
 .gekozen { display: grid; grid-template-columns: clamp(6rem, 24vw, 11rem) minmax(0, 1fr); gap: 1rem; align-items: start; padding: .8rem; border-radius: var(--hoek); background: #e4ecdb; }
 .gekozen[hidden] { display: none; }
 .gekozen img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--hoek); }
