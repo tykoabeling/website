@@ -634,6 +634,9 @@ ul { padding: 0; list-style: none; }
 .formulier .plaatsen .vink:has(input:checked) { border-color: var(--blad); background: #e4ecdb; }
 
 /* Over ons */
+.teamfoto { margin: 1.75rem 0 0; }
+.teamfoto img { width: 100%; border-radius: var(--hoek); }
+.teamfoto figcaption { margin-top: .4rem; font-size: 1rem; color: var(--tekst-gedempt); }
 .vlag-film { position: relative; margin: 1.75rem 0 0; }
 .vlag-film video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--hoek); }
 .vlag-film .videoknop { left: 1rem; bottom: 1rem; }
