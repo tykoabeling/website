@@ -11,7 +11,8 @@ Een gewone website van HTML, CSS en JavaScript. Er is geen bouwstap: bestand aan
 | Inpaklijsten | `data/inpaklijsten.js` |
 | Lodges en appartementen | `data/lodges.js` |
 | Plekken op de kaart | `data/kaart.js` |
-| Dieren | `data/wildlife.js` |
+| Dieren op de pagina Wildlife | `data/wildlife.js` |
+| Dieren om af te vinken | `data/dierenkaart.js` |
 | Kleuren, letters, ruimte | `css/variabelen.css` |
 | Vaste teksten op een pagina | het `.html`-bestand van die pagina |
 
@@ -50,9 +51,15 @@ Kopieer een blok in `data/lodges.js`. Is een lodge tijdelijk dicht? Zet dan bij 
 
 ## De kaart
 
-In `data/kaart.js` staat per plek waar hij ligt en welk plaatje erbij hoort. Klopt een plek niet? Open Google Maps, houd je vinger op de juiste plek en neem de twee getallen over bij `plek`. Haal daarna `ongeveer: true` weg.
+In `data/kaart.js` staat per plek waar hij ligt en welk plaatje erbij hoort. Klopt een plek niet? Open Google Maps, houd je vinger op de juiste plek en neem de twee getallen over bij `plek`. Weet je een plek niet zeker, zet er dan `ongeveer: true` bij.
 
 De rivieren en wegen staan in `data/kaart-lijnen.js`. Dat bestand pas je niet met de hand aan. Laat de bronvermelding onder de kaart staan, want die is verplicht.
+
+## De dierenkaart
+
+Gasten vinken op `dierenkaart.html` af wat ze zien. De dieren staan in `data/dierenkaart.js`. Een foto toevoegen: zet hem vierkant in `assets/img/wildlife/` en vul de bestandsnaam in bij `foto`. Zonder foto zie je de tekening.
+
+De vinkjes staan op de telefoon van de gast. Het bestand `dierenkaart-offline.js` zorgt dat de pagina ook zonder internet werkt.
 
 ## Een dier toevoegen
 
@@ -90,7 +97,8 @@ Daarna: meld `https://truewestadventures.nl/sitemap.xml` aan in Google Search Co
 
 ## Nog controleren
 
-- Kaart: plekken met `ongeveer: true` in `data/kaart.js`, en de vaarroutes.
+- Kaart: het vertrekpunt van de vaarroutes (nu Wageningen).
+- Dierenkaart: klopt de lijst per trip? Zie `plekken` in `data/dierenkaart.js`.
 - Inpaklijsten: voorstel, laten nakijken door een gids.
 - Dieren per tour (`dieren` in `data/tours.js`) en de pagina `veiligheid.html`: laten nakijken door een gids.
 - Soorten laten bevestigen: rode buizerd en papegaaislang. Zie `controleren: true` in `data/wildlife.js`.

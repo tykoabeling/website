@@ -10,26 +10,27 @@
   var soorten = {
     trip: { naam: "Adventures", enkel: "Adventure", teken: "otter" },
     lodge: { naam: "Lodges", enkel: "Lodge", teken: "hut" },
-    appartement: { naam: "Appartementen", enkel: "Appartement", teken: "huis" }
+    appartement: { naam: "Appartementen", enkel: "Appartement", teken: "huis" },
+    info: { naam: "Informatie", enkel: "Informatiecentrum", teken: "info" }
   };
 
   // Eenheden: 0,0001 graad vanaf 59 graden west en 7 graden noord.
   function punt(p) { return [(p[1] + 59) * 1e4, (7 - p[0]) * 1e4]; }
   function zoek(rij, id) { return rij.filter(function (x) { return x.id === id; })[0]; }
   var plekken = TWA.kaart.map(function (k) {
-    var bron = k.trip ? zoek(TWA.tours, k.trip) : zoek(TWA.lodges, k.verblijf);
+    var bron = k.info ? { id: k.info, naam: k.naam, plaats: k.plaats } : k.trip ? zoek(TWA.tours, k.trip) : zoek(TWA.lodges, k.verblijf);
     if (!bron) return null;
     var p = punt(k.plek);
-    return { k: k, bron: bron, id: bron.id, x: p[0], y: p[1], soort: k.trip ? "trip" : bron.soort === "Appartement" ? "appartement" : "lodge", route: L.routes[bron.id] };
+    return { k: k, bron: bron, id: bron.id, x: p[0], y: p[1], soort: k.info ? "info" : k.trip ? "trip" : bron.soort === "Appartement" ? "appartement" : "lodge", route: L.routes[bron.id] };
   }).filter(Boolean);
-  var namen = TWA.kaartnamen.map(function (n) { var p = punt(n.plek); return { naam: n.naam, soort: n.soort, vanaf: n.vanaf, x: p[0], y: p[1] }; });
+  var namen = TWA.kaartnamen.map(function (n) { return { naam: n.naam, soort: n.soort, vanaf: n.vanaf, plekken: [n.plek].concat(n.anders || []).map(punt) }; });
 
   var pad = {};
   ["buur", "land", "rand", "betwist", "water", "rivier", "weg"].forEach(function (n) { pad[n] = new Path2D(L[n]); });
 
   /* ---------- Beeld ---------- */
   var b = 0, h = 0, cx = 0, cy = 0, z = 1, gekozen = null, laatste = null, uit = {}, bezig = 0, plan = 0;
-  var HEEL = [9100, 9600, 50400, 51800], WEST = [9800, 9300, 28200, 27400], MAX = .55;
+  var HEEL = [9100, 9600, 50400, 51800], WEST = [9800, 9300, 28200, 27400], BREED = [9800, 9300, 41500, 27400], MAX = .55;
   function passend(r, marge) { return Math.min((b - marge * 2) / (r[2] - r[0]), (h - marge * 2) / (r[3] - r[1])); }
   function min() { return passend(HEEL, 0) * .9; }
   function klem(t, a, c) { return Math.max(a, Math.min(c, t)); }
@@ -61,22 +62,31 @@
     function scherm(x, y) { return [(x - cx) * z + b / 2, (y - cy) * z + h / 2]; }
     function op(p, dx, dy) { return scherm(p.x, p.y).map(function (n, i) { return n + (i ? dy : dx); }); }
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = "#a9cbd3";
+    var zee = ctx.createLinearGradient(0, 0, 0, doek.height);
+    zee.addColorStop(0, "#6fa9b8"); zee.addColorStop(1, "#a5ced6");
+    ctx.fillStyle = zee;
     ctx.fillRect(0, 0, doek.width, doek.height);
     ctx.setTransform(z * dpr, 0, 0, z * dpr, (b / 2 - cx * z) * dpr, (h / 2 - cy * z) * dpr);
     ctx.lineJoin = ctx.lineCap = "round";
     function vul(n, kleur) { ctx.fillStyle = kleur; ctx.fill(pad[n], "evenodd"); }
     function lijn(p, kleur, dik, streep) { ctx.strokeStyle = kleur; ctx.lineWidth = dik / z; ctx.setLineDash((streep || []).map(function (s) { return s / z; })); ctx.stroke(p); ctx.setLineDash([]); }
-    vul("buur", "#dcdccb");
-    lijn(pad.buur, "#b9baa4", 1);
-    vul("land", "#bdd2a6");
-    vul("betwist", "#cdd6b6");
+    // Ondiep water langs de kust
+    [[26, .16], [15, .22], [6, .4]].forEach(function (r) { var k = "rgb(214 238 238 / " + r[1] + ")"; lijn(pad.buur, k, r[0]); lijn(pad.rand, k, r[0]); });
+    vul("buur", "#e3dfcd");
+    lijn(pad.buur, "#b5b09a", 1);
+    // Aan de kust licht, naar het zuiden toe steeds dichter bos
+    var groen = ctx.createLinearGradient(0, 10000, 0, 45000);
+    groen.addColorStop(0, "#cfe0a9"); groen.addColorStop(.18, "#a9cc8c"); groen.addColorStop(.5, "#86b272"); groen.addColorStop(1, "#6d9d62");
+    vul("land", groen);
+    vul("betwist", "rgb(167 193 141 / .75)");
+    bomen();
     lijn(pad.betwist, "#6f7f68", 1, [4, 4]);
-    lijn(pad.rand, "#5f7a58", 1.3);
-    vul("water", "#7fb2c1");
-    lijn(pad.rivier, "#7fb2c1", trap() ? 1.8 : 1);
+    lijn(pad.rand, "rgb(255 255 255 / .55)", 4.5);
+    lijn(pad.rand, "#35593a", 1.8);
+    vul("water", "#4f97ad");
+    lijn(pad.rivier, "#4f97ad", trap() ? 2.2 : 1.1);
     lijn(pad.weg, "#fff8e6", trap() ? 3 : 1.6);
-    lijn(pad.weg, "#b9a06c", trap() ? 1.3 : .7);
+    lijn(pad.weg, "#a8743a", trap() ? 1.4 : .8);
     if (gekozen && gekozen.route) {
       gekozen.pad = gekozen.pad || new Path2D(gekozen.route);
       lijn(gekozen.pad, "#ffffff", 7);
@@ -106,29 +116,28 @@
       ctx.fillStyle = kleur; ctx.fillText(t, x, y);
     }
     zicht.forEach(function (p) {
-      if (!trap() && p !== gekozen && b < 700) return;
       ctx.font = "700 14px 'Source Sans 3', sans-serif";
-      var w = ctx.measureText(p.bron.naam).width;
-      [[p.sx + 27, p.sy], [p.sx - 27 - w, p.sy], [p.sx - w / 2, p.sy + 32], [p.sx - w / 2, p.sy - 32]].some(function (q) {
+      var naam = p.k.label || p.bron.naam, w = ctx.measureText(naam).width, extra = p === gekozen ? 6 : 0;
+      [[p.sx + 27 + extra, p.sy], [p.sx - 27 - extra - w, p.sy], [p.sx - w / 2, p.sy + 32 + extra], [p.sx - w / 2, p.sy - 32 - extra]].some(function (q) {
         var r = [q[0] - 2, q[1] - 9, q[0] + w + 2, q[1] + 9];
         if (!vrij(r) || r[0] < 0 || r[2] > b) return false;
         bezet.push(r);
-        tekst(p.bron.naam, q[0], q[1], ctx.font, "#18211b", "left");
+        tekst(naam, q[0], q[1], ctx.font, "#18211b", "left");
         return true;
       });
     });
     namen.forEach(function (n) {
       if (n.vanaf > trap()) return;
-      var s = scherm(n.x, n.y), stad = n.soort === "stad";
-      if (s[0] < -60 || s[0] > b + 60 || s[1] < -20 || s[1] > h + 20) return;
-      ctx.font = { stad: "600 13px 'Source Sans 3', sans-serif", rivier: "italic 600 13px 'Source Sans 3', sans-serif", zee: "italic 600 15px 'Source Sans 3', sans-serif", land: "700 14px Bitter, serif" }[n.soort];
+      var stad = n.soort === "stad", alle = n.plekken.map(function (q) { return scherm(q[0], q[1]); }), s = alle[0];
+      if (stad && (s[0] < 0 || s[0] > b || s[1] < 0 || s[1] > h)) return;
+      ctx.font = { stad: "600 13px 'Source Sans 3', sans-serif", rivier: "italic 600 13px 'Source Sans 3', sans-serif", zee: "italic 600 15px 'Source Sans 3', sans-serif", land: "700 " + (b < 700 ? 15 : 18) + "px Bitter, serif" }[n.soort];
       var w = ctx.measureText(n.naam).width;
-      (stad ? [[s[0] + 8 + w / 2, s[1]], [s[0] - 8 - w / 2, s[1]], [s[0], s[1] + 15], [s[0], s[1] - 15]] : [[n.soort !== "zee" ? s[0] : klem(s[0], w / 2 + 8, b - w / 2 - 8), s[1]]]).some(function (q) {
+      (stad ? [[s[0] + 8 + w / 2, s[1]], [s[0] - 8 - w / 2, s[1]], [s[0], s[1] + 15], [s[0], s[1] - 15]] : alle).some(function (q) {
         var r = [q[0] - w / 2 - 2, q[1] - 8, q[0] + w / 2 + 2, q[1] + 8];
-        if (!vrij(r) || r[0] < 0 || r[2] > b) return false;
+        if (!vrij(r) || r[0] < 0 || r[2] > b || r[1] < 0 || r[3] > h) return false;
         bezet.push(r);
         if (stad) { ctx.fillStyle = "#4b564e"; ctx.fillRect(s[0] - 3, s[1] - 3, 6, 6); }
-        tekst(n.naam, q[0], q[1], ctx.font, n.soort === "rivier" || n.soort === "zee" ? "#1f5564" : n.soort === "land" ? "#4b564e" : "#333d36");
+        tekst(n.naam, q[0], q[1], ctx.font, n.soort === "rivier" || n.soort === "zee" ? "#0f4757" : n.soort === "land" ? n.naam === "SURINAME" ? "#1f4a28" : "#6a5f45" : "#333d36");
         return true;
       });
     });
@@ -136,6 +145,23 @@
     // Schaal: een graad is ongeveer 111 kilometer.
     var km = [1, 2, 5, 10, 20, 50, 100, 200].filter(function (k) { return k / 111 * 1e4 * z > 45; })[0] || 200, lang = km / 111 * 1e4 * z;
     var sx = b - 14, sy = h - 14;
+    if (boot) {
+      var bs = scherm(boot.x, boot.y);
+      ctx.save(); ctx.translate(bs[0], bs[1]); ctx.scale(boot.spiegel ? -1 : 1, 1);
+      ctx.lineJoin = "round"; ctx.lineWidth = 2.5; ctx.strokeStyle = "#fff"; ctx.fillStyle = "#b40a2d";
+      ctx.beginPath(); ctx.moveTo(-15, -4); ctx.lineTo(17, -7); ctx.quadraticCurveTo(11, 5, 6, 5); ctx.lineTo(-11, 5); ctx.closePath(); ctx.stroke(); ctx.fill();
+      ctx.fillStyle = "#18211b"; ctx.beginPath(); ctx.arc(-5, -10, 3.2, 0, 7); ctx.arc(4, -11, 3.2, 0, 7); ctx.fill(); ctx.fillRect(-7.5, -8, 5, 5); ctx.fillRect(1.5, -9, 5, 5);
+      ctx.restore();
+    }
+    // Windroos: het noorden is boven.
+    if (b > 700 || !gekozen) {
+      ctx.save(); ctx.translate(32, h - 34);
+      ctx.fillStyle = "rgb(255 255 255 / .85)"; ctx.beginPath(); ctx.arc(0, 0, 22, 0, 7); ctx.fill();
+      ctx.fillStyle = "#b40a2d"; ctx.beginPath(); ctx.moveTo(0, -11); ctx.lineTo(5, 4); ctx.lineTo(-5, 4); ctx.fill();
+      ctx.fillStyle = "#18211b"; ctx.beginPath(); ctx.moveTo(0, 17); ctx.lineTo(5, 4); ctx.lineTo(-5, 4); ctx.fill();
+      ctx.font = "700 11px 'Source Sans 3', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.fillText("N", 0, -12);
+      ctx.restore();
+    }
     ctx.fillStyle = "rgb(255 255 255 / .75)"; ctx.fillRect(sx - lang - 8, sy - 24, lang + 16, 32);
     ctx.strokeStyle = "#18211b"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(sx, sy - 5); ctx.lineTo(sx, sy); ctx.lineTo(sx - lang, sy); ctx.lineTo(sx - lang, sy - 5); ctx.stroke();
     tekst(km + " km", sx - lang / 2, sy - 13, "600 13px 'Source Sans 3', sans-serif", "#18211b");
@@ -149,6 +175,60 @@
     inzoom.disabled = z >= MAX * .999;
     uitzoom.disabled = z <= min() * 1.001;
   }
+  // Kleine boompjes in het bos, alleen op Surinaams land en niet te dicht op elkaar.
+  var bosje = {}, proef = document.createElement("canvas").getContext("2d");
+  function bomen() {
+    var stap = Math.pow(2, Math.round(Math.log2(62 / z))), r = 5 / z;
+    ctx.fillStyle = "rgb(38 82 45 / .3)"; ctx.strokeStyle = "rgb(38 82 45 / .3)"; ctx.lineWidth = 1.2 / z;
+    ctx.beginPath();
+    for (var i = Math.floor((cx - b / 2 / z) / stap) - 1; i <= (cx + b / 2 / z) / stap + 1; i++) for (var j = Math.floor((cy - h / 2 / z) / stap) - 1; j <= (cy + h / 2 / z) / stap + 1; j++) {
+      var s = stap + "," + i + "," + j, boom = bosje[s];
+      if (boom === undefined) {
+        var a = Math.abs(Math.sin(i * 127.1 + j * 311.7) * 43758.5) % 1, c = Math.abs(Math.sin(i * 269.5 + j * 183.3) * 43758.5) % 1;
+        boom = [(i + a * .8) * stap, (j + c * .8) * stap, .75 + a * .5];
+        // Aan de kust liggen rijstvelden en moeras: daar staan minder bomen.
+        if (boom[1] < 11500 || !proef.isPointInPath(pad.land, boom[0], boom[1], "evenodd") || proef.isPointInPath(pad.water, boom[0], boom[1], "evenodd")) boom = null;
+        bosje[s] = boom;
+      }
+      if (!boom) continue;
+      var x = boom[0], y = boom[1], g = r * boom[2];
+      ctx.moveTo(x + g, y - g); ctx.arc(x, y - g, g, 0, 7);
+      ctx.moveTo(x + g * 1.5, y - g * .3); ctx.arc(x + g * .8, y - g * .3, g * .7, 0, 7);
+      ctx.rect(x - g * .15, y, g * .3, g * .9);
+    }
+    ctx.fill();
+  }
+
+  // Een bootje vaart een keer langs de route.
+  var vaart = 0, boot = null;
+  function langs(p) {
+    if (!p.punten) {
+      var x = 0, y = 0, lang = 0, rij = [];
+      (p.route.match(/-?\d+/g) || []).map(Number).forEach(function (n, i, alle) {
+        if (i % 2) return;
+        x += n; y += alle[i + 1];
+        if (rij.length) lang += Math.hypot(n, alle[i + 1]);
+        rij.push([x, y, lang]);
+      });
+      p.punten = rij;
+    }
+    return p.punten;
+  }
+  function vaar(p) {
+    cancelAnimationFrame(vaart); boot = null;
+    if (!p || !p.route || rustig.matches) return;
+    var rij = langs(p), t0 = performance.now() + 700;
+    (function stap(t) {
+      if (gekozen !== p) { boot = null; return; }
+      var doel = klem((t - t0) / 5000, 0, 1) * rij[rij.length - 1][2], i = 1;
+      while (i < rij.length - 1 && rij[i][2] < doel) i++;
+      var a = rij[i - 1], c = rij[i], f = (doel - a[2]) / (c[2] - a[2] || 1);
+      boot = { x: a[0] + (c[0] - a[0]) * f, y: a[1] + (c[1] - a[1]) * f, spiegel: c[0] < a[0] };
+      ververs();
+      if (t < t0 + 5000) vaart = requestAnimationFrame(stap); else { boot = null; ververs(); }
+    })(performance.now());
+  }
+
   function ververs() { if (!plan) plan = requestAnimationFrame(teken); }
 
   function vlieg(x, y, naar) {
@@ -171,13 +251,9 @@
     vlieg((r[0] + r[2]) / 2, (r[1] + r[3]) / 2 + (onder || 0) / 2 / nz, nz);
   }
   function rondom(p) {
-    var r = [p.x, p.y, p.x, p.y], x = 0, y = 0;
-    if (p.route) (p.route.match(/-?\d+/g) || []).map(Number).forEach(function (n, i, rij) {
-      if (i % 2) return;
-      x += n; y += rij[i + 1];
-      r = [Math.min(r[0], x), Math.min(r[1], y), Math.max(r[2], x), Math.max(r[3], y)];
-    });
-    return r;
+    return (p.route ? langs(p) : []).reduce(function (r, q) {
+      return [Math.min(r[0], q[0]), Math.min(r[1], q[1]), Math.max(r[2], q[0]), Math.max(r[3], q[1])];
+    }, [p.x, p.y, p.x, p.y]);
   }
   // Zoom met de knoppen rond de laatst gekozen plek, of anders rond het midden.
   function knopzoom(f) {
@@ -206,7 +282,7 @@
 
   function sluit() {
     var terug = gekozen && kaartje.contains(document.activeElement) ? gekozen.knop : null;
-    gekozen = null; kaartje.hidden = true; markeer(); ververs();
+    gekozen = null; kaartje.hidden = true; boot = null; markeer(); ververs();
     if (terug) terug.focus({ preventScroll: true });
   }
   function markeer() {
@@ -218,14 +294,16 @@
   function kies(p, vanLijst) {
     if (uit[p.soort]) { uit[p.soort] = false; filters(); }
     gekozen = laatste = p;
-    var t = p.bron, trip = p.soort === "trip";
+    var t = p.bron, trip = p.soort === "trip", info = p.soort === "info";
     var map = trip ? "adventures" : "lodges";
+    var dieren = trip ? TWA.dierenkaart.filter(function (d) { return d.plekken.indexOf(t.id) >= 0; }).slice(0, 6) : [];
     kaartje.innerHTML = '<button class="kaartje-dicht" type="button" aria-label="Sluiten">×</button>' +
       (t.foto ? '<img class="kaartje-foto" src="./assets/img/' + map + "/" + v(t.foto) + '" width="1200" height="900" alt="">' : '<span class="kaartje-foto kaartje-teken plek-' + p.soort + '">' + icoon(p.k.teken) + "</span>") +
-      '<div><p class="kaartje-soort">' + v(trip ? soorten.trip.enkel + ", " + t.duur.charAt(0).toLowerCase() + t.duur.slice(1) : t.soort + ", alleen overnachting") + "</p>" +
+      '<div><p class="kaartje-soort">' + v(info ? soorten.info.enkel : trip ? soorten.trip.enkel + ", " + t.duur.charAt(0).toLowerCase() + t.duur.slice(1) : t.soort + ", alleen overnachting") + "</p>" +
       "<h2>" + v(t.naam) + "</h2><p>" + v(p.k.ligging) + "</p>" +
       (p.route ? '<p class="kaartje-route">Vaarroute vanaf Wageningen</p>' : "") +
-      '<a class="knop" href="' + (trip ? "adventures.html#" : "lodges.html#") + v(t.id) + '">' + (trip ? "Bekijk deze trip" : "Bekijk dit verblijf") + "</a>" +
+      (dieren.length ? '<a class="kaartje-dieren" href="dierenkaart.html#' + v(t.id) + '"><span>Dieren die je hier vaak ziet</span>' + dieren.map(function (d) { return '<img src="./assets/img/kaart/' + v(d.teken) + '.svg" width="48" height="48" alt="' + v(d.naam.replace(/\u00AD/g, "")) + '">'; }).join("") + "</a>" : "") +
+      (info ? '<a class="knop" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=' + p.k.plek.join("%2C") + '">Open in Google Maps</a>' : '<a class="knop" href="' + (trip ? "adventures.html#" : "lodges.html#") + v(t.id) + '">' + (trip ? "Bekijk deze trip" : "Bekijk dit verblijf") + "</a>") +
       (p.k.ongeveer ? '<p class="hulp">De plek op de kaart is bij benadering.</p>' : "") + "</div>";
     kaartje.hidden = false;
     kaartje.querySelector("button").addEventListener("click", sluit);
@@ -236,6 +314,7 @@
     var smal = b < 700, onder = smal ? kaartje.offsetHeight + 12 : 0;
     toon(p.route ? rondom(p) : [p.x - 1500, p.y - 1500, p.x + 1500, p.y + 1500], p.route ? 55 : 20, onder);
     if (vanLijst) kaartje.focus({ preventScroll: true });
+    vaar(p);
   }
 
   var knoppen = document.getElementById("kaartfilter");
@@ -250,7 +329,7 @@
     knoppen.appendChild(k);
 
     var deel = document.createElement("section");
-    deel.innerHTML = "<h2>" + soorten[s].naam + "</h2>" + (s === "trip" ? "" : '<p class="gedempt">Alleen overnachting</p>') + "<ul></ul>";
+    deel.innerHTML = "<h2>" + soorten[s].naam + "</h2>" + (s === "trip" || s === "info" ? "" : '<p class="gedempt">Alleen overnachting</p>') + "<ul></ul>";
     plekken.filter(function (p) { return p.soort === s; }).forEach(function (p) {
       var li = document.createElement("li");
       li.innerHTML = '<button type="button"><span class="plek plek-' + s + '">' + icoon(p.k.teken) + "</span><span><strong>" + v(p.bron.naam) + "</strong><small>" + v(s === "trip" ? p.bron.duur : p.bron.plaats) + "</small></span></button>";
@@ -268,7 +347,7 @@
   inzoom.addEventListener("click", function () { knopzoom(1.8); });
   uitzoom.addEventListener("click", function () { knopzoom(1 / 1.8); });
   document.getElementById("heel-suriname").addEventListener("click", function () { if (gekozen) sluit(); laatste = null; toon(HEEL, 45); });
-  document.getElementById("west-suriname").addEventListener("click", function () { if (gekozen) sluit(); laatste = null; toon(WEST, 30); });
+  document.getElementById("west-suriname").addEventListener("click", function () { if (gekozen) sluit(); laatste = null; toon(b > 700 ? BREED : WEST, 40); });
 
   var vingers = {}, actief = false;
   function lijstVingers() { return Object.keys(vingers).map(function (i) { return vingers[i]; }); }
@@ -318,7 +397,7 @@
   function maat() {
     var eerst = !b;
     b = vak.clientWidth; h = vak.clientHeight;
-    if (eerst) { z = klem(passend(WEST, 30), min(), MAX); cx = (WEST[0] + WEST[2]) / 2; cy = (WEST[1] + WEST[3]) / 2; }
+    if (eerst) { var w = b > 700 ? BREED : WEST; z = klem(passend(w, 40), min(), MAX); cx = (w[0] + w[2]) / 2; cy = (w[1] + w[3]) / 2; }
     ververs();
   }
   new ResizeObserver(maat).observe(vak);

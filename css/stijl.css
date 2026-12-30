@@ -259,6 +259,72 @@ ul { padding: 0; list-style: none; }
 .kaart-tekens .plek { width: clamp(4.25rem, 8vw, 6rem); height: clamp(4.25rem, 8vw, 6rem); border-color: var(--mos); }
 .kop-link { font-size: 1.125rem; }
 
+.plek-info { background: var(--vlag-geel); }
+.kaartje-teken.plek-info { background-color: var(--vlag-geel); }
+.kaartlijst section:first-child { grid-row: span 2; }
+.kaartje-dieren { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .7rem; text-decoration: none; }
+.kaartje-dieren span { width: 100%; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+.kaartje-dieren img { width: 2.2rem; height: 2.2rem; padding: .25rem; border-radius: 50%; background: var(--jungle-licht); }
+.knoppen.onder { margin-top: 2.5rem; }
+
+/* DIERENKAART */
+.dierenkaart { padding: 0 var(--rand) var(--sectie); }
+.voortgang { position: sticky; top: 4.9rem; z-index: 5; margin-inline: calc(-1 * var(--rand)); padding: .75rem var(--rand) 1rem; background: var(--jungle); border-bottom: 1px solid rgb(244 240 230 / .18); }
+.voortgang p { max-width: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
+.voortgang strong { font: 700 1.2rem/1.4 var(--kop); color: var(--mos-licht); }
+.rivierbaan { position: relative; height: 1rem; margin: 1rem 1.4rem .4rem; border-radius: 1rem; background: rgb(244 240 230 / .16); }
+.rivierwater { height: 100%; min-width: 1rem; border-radius: 1rem; background: #4f97ad; transition: width .7s ease-out; }
+.rivierbaan img { position: absolute; top: 50%; left: 0; width: 2.9rem; height: 2.9rem; margin: -1.45rem 0 0 -1.45rem; transition: left .7s ease-out; }
+.melding-kaart { margin-top: 1.25rem; padding: .8rem 1rem; border-left: 4px solid var(--vlag-geel); background: var(--jungle-licht); }
+.dierenfilter { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.75rem; }
+.dierenfilter button { min-height: 2.75rem; padding: .25rem 1rem; border: 1.5px solid rgb(244 240 230 / .45); border-radius: 2rem; background: none; color: inherit; font: 600 1.05rem var(--lopend); cursor: pointer; }
+.dierenfilter button:hover { border-color: var(--tekst-licht); }
+.dierenfilter button[aria-pressed="true"] { border-color: var(--mos); background: var(--mos); color: var(--jungle); }
+.plaatselijk { margin: 1.75rem 0 1.1rem; font-size: var(--kop-3); }
+.dierenrooster { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 14.5rem), 1fr)); gap: 1.75rem clamp(.9rem, 2vw, 1.75rem); }
+.vinkdier[hidden] { display: none; }
+.vinkknop { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.vinkbeeld { position: relative; display: block; aspect-ratio: 1; border: 3px solid rgb(244 240 230 / .22); border-radius: 1.1rem; background: var(--jungle-licht); transition: border-color .3s, transform .15s; }
+.vinkknop:active .vinkbeeld { transform: scale(.97); }
+.vinkknop:hover .vinkbeeld { border-color: rgb(244 240 230 / .6); }
+.vinkfoto { width: 100%; height: 100%; object-fit: cover; border-radius: .9rem; filter: grayscale(1) brightness(.62); transition: filter .6s; }
+.vinktekening { position: absolute; inset: 14%; width: 72%; height: 72%; filter: grayscale(1) opacity(.45); transition: filter .6s; }
+.vinkteken { position: absolute; left: .5rem; bottom: .5rem; width: 2.9rem; height: 2.9rem; padding: .3rem; border-radius: 50%; background: var(--jungle); }
+.gezien .vinkbeeld { border-color: var(--mos); }
+.gezien .vinktekening { filter: none; }
+.gezien .vinkfoto { filter: none; }
+.stempel { position: absolute; right: .5rem; top: .5rem; display: none; place-content: center; width: 5.1rem; height: 5.1rem; border: 3px double #fff; border-radius: 50%; background: var(--vlag-rood); color: #fff; line-height: 1.15; text-align: center; transform: rotate(-12deg); }
+.stempel b, .stempel i { display: block; font-style: normal; }
+.stempel b { font: 700 1.05rem/1.2 var(--kop); }
+.stempel i { font-size: .95rem; }
+.gezien .stempel { display: grid; animation: stempel .35s cubic-bezier(.3, 1.6, .6, 1); }
+.vinknaam { display: flex; align-items: center; gap: .6rem; margin-top: .75rem; font: 700 1.15rem/1.25 var(--kop); }
+.vakje { position: relative; flex: none; width: 1.55rem; height: 1.55rem; border: 2px solid var(--mos); border-radius: .35rem; }
+.gezien .vakje { background: var(--mos); }
+.gezien .vakje::after { content: ""; position: absolute; left: .42rem; top: .1rem; width: .4rem; height: .8rem; border: solid var(--jungle); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.vinkdier p { margin-top: .4rem; line-height: 1.4; }
+.vinkdier .vinkplek { color: var(--mos); font-size: 1rem; }
+.blaadje { position: absolute; left: 50%; top: 50%; width: 1rem; height: 1rem; border-radius: 80% 0; background: var(--mos); pointer-events: none; animation: blaadje .8s ease-out forwards; }
+.blaadje:nth-of-type(odd) { background: #5d9a55; }
+.alles-gezien { margin-top: 3rem; padding: clamp(1.5rem, 4vw, 2.5rem); border: 3px solid var(--vlag-geel); border-radius: 1.1rem; text-align: center; }
+.alles-gezien p { margin: .6rem auto 0; }
+.dierenknoppen { margin: 3rem 0 1.5rem; }
+.dierenknoppen .knop { font-family: inherit; font-size: inherit; cursor: pointer; }
+.dierenkaart .hulp { margin-top: .6rem; color: var(--tekst-licht-gedempt); }
+@media (max-width: 520px) {
+  .vinknaam { gap: .4rem; font-size: 1rem; }
+  .voortgang { padding-block: .5rem .6rem; }
+  .voortgang p { font-size: 1.05rem; }
+  .voortgang strong { font-size: 1.05rem; }
+  .vakje { width: 1.35rem; height: 1.35rem; }
+  .gezien .vakje::after { left: .34rem; top: .04rem; }
+  .stempel { width: 3.9rem; height: 3.9rem; right: .3rem; top: .3rem; }
+  .stempel b { font-size: .85rem; }
+  .stempel i { font-size: .8rem; }
+}
+@keyframes stempel { from { transform: rotate(8deg) scale(2); opacity: 0; } }
+@keyframes blaadje { from { transform: rotate(var(--hoek-uit)) translateX(1rem) scale(.6); } to { transform: rotate(var(--hoek-uit)) translateX(7.5rem) rotate(160deg) scale(1); opacity: 0; } }
+
 /* CONTACT */
 .contact { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(3rem, 7vw, 7rem); align-items: start; }
 .formulier { display: grid; gap: 1.6rem; }
@@ -410,7 +476,7 @@ ul { padding: 0; list-style: none; }
 @keyframes menu-in { from { opacity: 0; } }
 @keyframes slinger { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
 @media (prefers-reduced-motion: reduce) {
-  .menu, .menu::before { animation: none !important; }
+  .menu, .menu::before, .stempel { animation: none !important; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }

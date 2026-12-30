@@ -48,7 +48,7 @@
       '<span class="trip-knop" aria-hidden="true"></span></summary>' +
       '<div class="trip-inhoud' + (t.foto ? "" : " zonder-beeld") + '"><div class="blok-tekst">' + (t.meer || []).map(function (p) { return "<p>" + v(p) + "</p>"; }).join("") + '<dl class="feiten">' + feiten.map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + v(f[1]) + "</dd></div>"; }).join("") + "</dl>" +
       (t.hoogtepunten.length ? "<h4>Hoogtepunten</h4>" + punten(t.hoogtepunten) : "") +
-      (t.dieren ? "<h4>Dieren die je kunt zien</h4>" + punten(t.dieren) + (t.dierenGeluk ? '<p class="geluk"><strong>Met geluk:</strong> ' + v(t.dierenGeluk.join(", ").toLowerCase()) + ".</p>" : "") : "") +
+      (t.dieren ? "<h4>Dieren die je kunt zien</h4>" + punten(t.dieren) + (t.dierenGeluk ? '<p class="geluk"><strong>Met geluk:</strong> ' + v(t.dierenGeluk.join(", ").toLowerCase()) + ".</p>" : "") + '<p class="geluk"><a class="verder" href="dierenkaart.html#' + v(t.id) + '">Vink ze af op de dierenkaart</a></p>' : "") +
       (t.slapen ? "<h4>Overnachten kan op " + t.slapen.length + " manieren</h4>" + '<ol class="slapen">' + t.slapen.map(function (s) { return "<li>" + (s.teken ? teken(s.teken) : "") + "<div><strong>" + v(s.naam) + "</strong>" + v(s.tekst) + "</div></li>"; }).join("") + "</ol>" : "") +
       (t.inbegrepen.length ? "<h4>Inbegrepen</h4>" + punten(t.inbegrepen) : "") +
       (lijsten.length ? '<details class="inpak"><summary>Inpaklijst</summary>' + lijsten.map(function (l) { return "<h5>" + v(l.titel) + "</h5>" + punten(l.items); }).join("") + "</details>" : "") +
