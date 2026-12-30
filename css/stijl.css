@@ -142,7 +142,7 @@ ul { padding: 0; list-style: none; }
 .slapen li { display: grid; grid-template-columns: 3.75rem minmax(0, 1fr); gap: 1rem; align-items: start; padding: .9rem 0; border-top: 1px solid rgb(24 33 27 / .16); line-height: 1.5; }
 .slapen img { width: 3.75rem; height: 3.75rem; padding: .5rem; border-radius: var(--hoek); background: var(--jungle-licht); }
 .slapen strong { display: block; counter-increment: manier; }
-.slapen strong::before { content: counter(manier) ". "; }
+.slapen li:not(:only-child) strong::before { content: counter(manier) ". "; }
 .trip-inhoud .slapen + .inpak { margin-top: 1rem; }
 
 /* LET OP, GOED OM TE WETEN EN VEILIGHEID */

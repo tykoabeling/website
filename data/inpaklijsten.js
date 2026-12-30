@@ -27,7 +27,7 @@ TWA.inpaklijsten = {
     ]
   },
   kamp: {
-    titel: "Extra voor overnachten in een kamp",
+    titel: "Extra voor overnachten in een kamp of hangmat",
     items: [
       "Hoofdlamp met extra batterijen",
       "Droge set kleding voor de nacht",

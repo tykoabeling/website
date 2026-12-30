@@ -108,18 +108,24 @@ TWA.tours = [
     id: "tapoeripa",
     vertrek: "Wageningen",
     naam: "Tapoeripa",
-    max: 0,
-    kort: "Met de boot over de Nickerierivier naar Tapoeripa. Je blijft 1 tot 3 nachten.",
+    max: 6,
+    kort: "Met de boot over de Nickerierivier naar het inheemse dorp Tapoeripa. Je blijft 1 tot 3 nachten.",
     meer: [
-      "Vanaf Wageningen is het ongeveer 2 tot 4 uur varen. Tapoeripa ligt op de route naar Stondansi en Donderskamp."
+      "Vanaf Wageningen is het ongeveer 2 tot 4 uur varen. Tapoeripa ligt op de route naar Stondansi en Donderskamp.",
+      "In het dorp maak je kennis met de inheemse cultuur. Je bent er te gast, dus vraag altijd toestemming voordat je iemand op de foto zet.",
+      "Als het donker is, ga je met de gids op zoek naar slangen en kaaimannen."
     ],
-    uitvoering: "",
+    dieren: ["Reuzenotters", "Slangen", "Kaaimannen", "Vogels langs de rivier"],
+    slapen: [
+      { teken: "hangmat", naam: "Hangmat in een lodge", tekst: "Je slaapt in een hangmat, onder het dak van de lodge." }
+    ],
+    uitvoering: "eigen",
     soort: "meerdaags",
-    duur: "2 tot 4 dagen", niveau: "", groep: "",
+    duur: "2 tot 4 dagen", niveau: "", groep: "2 tot 6 personen",
     foto: "tapoeripa.webp", alt: "Bord met de tekst Welkom in Tapoeripa", galerij: [], video: "",
-    hoogtepunten: [],
+    hoogtepunten: ["Het inheemse dorp bezoeken", "Kennismaken met de cultuur", "’s Avonds slangen en kaaimannen zoeken"],
     inbegrepen: [],
-    inpaklijst: ["basis"]
+    inpaklijst: ["basis", "kamp"]
   },
   {
     id: "donderskamp",

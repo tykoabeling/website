@@ -97,7 +97,6 @@ Daarna: meld `https://truewestadventures.nl/sitemap.xml` aan in Google Search Co
 
 ## Nog controleren
 
-- Tapoeripa: wie voert de trip uit, hoeveel personen, waar slaap je en welke dieren zie je?
 - Dierenkaart: klopt de lijst per trip? Zie `plekken` in `data/dierenkaart.js`.
 - Inpaklijsten: voorstel, laten nakijken door een gids.
 - Dieren per tour (`dieren` in `data/tours.js`) en de pagina `veiligheid.html`: laten nakijken door een gids.
