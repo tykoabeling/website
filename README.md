@@ -85,6 +85,8 @@ Pas de regels aan in `data/inpaklijsten.js`. Bij een tour kies je welke lijsten 
 
 Zet de foto in `assets/img/lodges/` en voeg hem toe aan `galerij` in `data/lodges.js`. Met `deel: "verblijf"` komt hij onder "De lodge" of "Het appartement", met `deel: "omgeving"` onder "De omgeving". Liggende foto's (3 bij 2) passen het best. De eerste foto (`foto`) staat ook op de kaart en bij de aanvraag.
 
+Bovenaan staat de hoofdvideo (`video`). Is die er niet, dan staat daar de eerste foto. Alle andere beelden komen in de map die gasten openklappen. Heb je later een promovideo van een appartement? Zet `naam.mp4` en `naam-poster.webp` in `assets/video/` en vul bij `video` de naam in.
+
 De zin "Foto's van de lodge zelf volgen nog" verdwijnt vanzelf bij de eerste foto met `deel: "verblijf"`.
 
 ## Een lodge toevoegen of openen

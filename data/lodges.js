@@ -6,10 +6,10 @@
    status: "In aanbouw" toont dat op de site en verbergt de aanvraagknop. Klaar? Maak er "" van.
    foto = bestandsnaam in assets/img/lodges/ ("" = nog geen foto)
    bijschrift = tekst onder de foto (mag je weglaten)
-   deel: "verblijf" = foto van de lodge of het appartement zelf, "omgeving" = foto van de buurt. De galerij maakt daar twee groepen van.
-   stand: 0 tot 100 = welk deel je van een staande foto ziet in de galerij (0 = bovenkant, 100 = onderkant). Op het hele scherm zie je altijd de hele foto.
+   deel: "verblijf" = foto van de lodge of het appartement zelf, "omgeving" = foto van de buurt. De map maakt daar twee groepen van.
+   stand: 0 tot 100 = welk deel je van een staande foto ziet op de pagina (0 = bovenkant, 100 = onderkant). Op het hele scherm zie je altijd de hele foto.
    galerij = de andere foto’s, op volgorde (mag je weglaten). Staat een foto in een andere map? Zet er dan map: "adventures" bij.
-   video = bestandsnaam zonder .mp4 in assets/video/, met een naam-poster.webp ernaast (mag je weglaten)
+   video = de hoofdvideo, bovenaan bij het verblijf. Zonder video staat daar de foto. Bestandsnaam zonder .mp4 in assets/video/, met een naam-poster.webp ernaast (mag je weglaten)
    Nog een video? Zet in galerij een regel met video: "naam" in plaats van foto, met een deel en een bijschrift.
    hangmat: true = gasten slapen in een hangmat; het formulier vraagt dan of ze er zelf een meenemen (mag je weglaten)
    voorzieningen: [] = nog niet bekend */

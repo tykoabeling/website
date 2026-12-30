@@ -1,5 +1,4 @@
-/* Fotogalerij op de pagina Lodges: pijlen, kleine foto's en foto's op het hele scherm.
-   Zonder dit bestand kun je de foto's nog steeds opzij vegen. */
+/* Pagina Lodges: tik op een foto of video en hij komt groot in beeld. Vegen of pijlen brengen je naar de volgende. */
 (function () {
   "use strict";
   var T = TWA.t;
@@ -37,31 +36,46 @@
       clearTimeout(rust);
       rust = setTimeout(function () { doel = nu; }, 200);
     }, { passive: true });
-    rij.addEventListener("keydown", function (e) {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      e.preventDefault();
-      naar(doel + (e.key === "ArrowRight" ? 1 : -1));
+    [rij].concat(pijlen).forEach(function (el) {
+      el.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        naar(doel + (e.key === "ArrowRight" ? 1 : -1));
+      });
     });
     addEventListener("resize", function () { if (rij.clientWidth) rij.scrollLeft = nu * rij.clientWidth; });
     toon(0);
     return naar;
   }
 
-  // Een venster over het hele scherm, voor alle galerijen samen.
+  // Een venster over het hele scherm, voor alle verblijven samen.
   var venster = document.createElement("dialog");
   venster.className = "groot";
   document.body.appendChild(venster);
   venster.addEventListener("close", function () { venster.textContent = ""; document.documentElement.classList.remove("groot-open"); });
-  function vergroot(galerij, foto) {
-    var rij = document.createElement("ul"), fotos = [].slice.call(galerij.querySelectorAll(".galerij-foto"));
+  function vergroot(galerij, knop) {
+    var rij = document.createElement("ul"), knoppen = [].slice.call(galerij.querySelectorAll("[data-vergroot]"));
     rij.className = "galerij-rij";
     rij.tabIndex = 0;
-    rij.setAttribute("aria-label", galerij.querySelector(".galerij-rij").getAttribute("aria-label"));
-    fotos.forEach(function (f) {
-      var li = document.createElement("li"), img = f.querySelector("img").cloneNode();
-      img.loading = "eager";
-      li.appendChild(img);
-      li.appendChild(f.parentNode.querySelector(".galerij-tekst").cloneNode(true));
+    rij.setAttribute("aria-label", galerij.dataset.galerij);
+    knoppen.forEach(function (k) {
+      var li = document.createElement("li"), bron = k.querySelector("img"), beeld, p = document.createElement("p"), groep = document.createElement("strong");
+      if (k.dataset.film) {
+        beeld = document.createElement("video");
+        beeld.muted = beeld.loop = beeld.playsInline = beeld.controls = true;
+        beeld.preload = "none";
+        beeld.poster = bron.getAttribute("src");
+        beeld.src = k.dataset.film;
+        beeld.setAttribute("aria-label", T("Video: {n}", { n: k.dataset.tekst }));
+      } else {
+        beeld = document.createElement("img");
+        beeld.src = bron.getAttribute("src");
+        beeld.alt = k.dataset.alt;
+      }
+      p.className = "galerij-tekst";
+      groep.textContent = k.dataset.kop;
+      p.append(groep, " " + k.dataset.tekst);
+      li.append(beeld, p);
       rij.appendChild(li);
     });
     var dicht = document.createElement("button");
@@ -69,22 +83,24 @@
     dicht.className = "groot-dicht";
     dicht.textContent = T("Sluiten");
     dicht.addEventListener("click", function () { venster.close(); });
-    venster.setAttribute("aria-label", rij.getAttribute("aria-label"));
+    venster.setAttribute("aria-label", galerij.dataset.galerij);
     venster.appendChild(dicht);
     venster.appendChild(rij);
     venster.showModal();
     document.documentElement.classList.add("groot-open");
-    bedien(rij, venster)(fotos.indexOf(foto), true);
+    bedien(rij, venster, function (i) {
+      [].forEach.call(rij.children, function (li, n) {
+        var film = li.querySelector("video");
+        if (!film) return;
+        if (n !== i) film.pause();
+        else if (rustig() === "smooth") film.play().catch(function () {});
+      });
+    })(knoppen.indexOf(knop), true);
     rij.focus();
   }
 
   document.querySelectorAll("[data-galerij]").forEach(function (g) {
     g.querySelectorAll("[data-stand]").forEach(function (i) { i.style.objectPosition = "50% " + i.dataset.stand + "%"; });
-    var mini = [].slice.call(g.querySelectorAll("[data-dia]"));
-    var naar = bedien(g.querySelector(".galerij-rij"), g.querySelector(".galerij-kader"), function (i) {
-      mini.forEach(function (m) { if (+m.dataset.dia === i) m.setAttribute("aria-current", "true"); else m.removeAttribute("aria-current"); });
-    });
-    mini.forEach(function (m) { m.addEventListener("click", function () { naar(+m.dataset.dia); }); });
-    g.querySelectorAll(".galerij-foto").forEach(function (f) { f.addEventListener("click", function () { vergroot(g, f); }); });
+    g.querySelectorAll("[data-vergroot]").forEach(function (k) { k.addEventListener("click", function () { vergroot(g, k); }); });
   });
 })();

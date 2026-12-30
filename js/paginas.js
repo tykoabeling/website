@@ -68,25 +68,33 @@
     { id: "appartementen", soort: "Appartement", naam: T("Appartementen"), uitleg: T("Slapen in een woonplaats, met voorzieningen in de buurt."), teken: "huis" }
   ];
   function teken(naam) { return '<img src="./assets/img/kaart/' + v(naam) + '.svg" alt="" width="48" height="48" loading="lazy" decoding="async">'; }
-  // De fotogalerij: een rij die je opzij veegt, met pijlen en kleine foto's per groep. De knoppen werken via js/galerij.js.
+  // Boven aan elk verblijf: de video, of anders de eerste foto. Alle andere beelden zitten in een map die je openklapt.
+  // Tikken op een beeld maakt het groot, via js/galerij.js.
   function galerij(l, s) {
-    var beelden = (l.foto ? [l] : []).concat(l.galerij || []);
-    if (!beelden.length) return '<div class="verblijf-teken">' + teken(s.teken) + "<span>" + T("Foto volgt") + "</span></div>";
+    var beelden = (l.video ? [{ video: l.video, deel: "verblijf", bijschrift: T("Video van de lodge"), naam: l.naam }] : []).concat(l.foto ? [l] : [], l.galerij || []);
+    if (l.video && l.foto) beelden[1] = { foto: l.foto, alt: l.alt, bijschrift: l.bijschrift, deel: l.deel, stand: l.stand };
+    if (!beelden.length) return '<div class="galerij"><div class="verblijf-teken">' + teken(s.teken) + "<span>" + T("Foto volgt") + "</span></div></div>";
     var groepen = { verblijf: l.soort === "Lodge" ? T("De lodge") : T("Het appartement"), omgeving: T("De omgeving") };
-    function img(b, alt) { return '<img src="./assets/img/' + v(b.map || "lodges") + "/" + v(b.foto) + '" alt="' + (alt ? v(b.alt) : "") + '"' + (b.stand == null ? "" : ' data-stand="' + v(b.stand) + '"') + ' width="1200" height="800" loading="lazy" decoding="async">'; }
-    var dia = beelden.map(function (b) { return { deel: b.deel || "verblijf", tekst: b.bijschrift || b.alt, beeld: b.video && b !== l ? null : b, video: b.video, naam: b.bijschrift }; });
-    if (l.video) dia.splice(dia.filter(function (d) { return d.deel === "verblijf"; }).length, 0, { deel: "verblijf", tekst: T("Video van de lodge"), video: l.video, naam: l.naam });
-    var mini = Object.keys(groepen).map(function (g) {
-      var knoppen = dia.map(function (d, i) {
-        return d.deel !== g ? "" : '<button type="button" data-dia="' + i + '" aria-label="' + v(T("Toon: {n}", { n: d.tekst })) + '">' + (d.beeld ? img(d.beeld) : '<img src="./assets/video/' + v(d.video) + '-poster.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><span class="speelteken" aria-hidden="true"></span>') + "</button>";
-      }).join("");
-      return knoppen ? '<div class="mini-groep"><h4>' + groepen[g] + "</h4><div>" + knoppen + "</div></div>" : "";
+    var eerste = beelden[0], rest = beelden.slice(1);
+    function deel(b) { return b.deel || "verblijf"; }
+    function tekst(b) { return v(b.bijschrift || b.alt); }
+    function knop(b, soort) {
+      var bron = b.video ? "video/" + v(b.video) + "-poster.webp" : "img/" + v(b.map || "lodges") + "/" + v(b.foto);
+      return '<button class="' + soort + '" type="button" data-vergroot data-alt="' + v(b.alt || b.bijschrift) + '" data-tekst="' + tekst(b) + '" data-kop="' + v(groepen[deel(b)]) + '"' + (b.video ? ' data-film="./assets/video/' + v(b.video) + '.mp4"' : "") + '>' +
+        '<span class="beeldvak"><img src="./assets/' + bron + '" alt=""' + (b.stand == null ? "" : ' data-stand="' + v(b.stand) + '"') + ' width="1200" height="800" loading="lazy" decoding="async">' + (b.video ? '<span class="speelteken">Video</span>' : "") + "</span>" +
+        '<span class="beeldtekst">' + tekst(b) + "</span></button>";
+    }
+    function aantal(n, een, meer) { return !n ? "" : n === 1 ? T(een) : T(meer, { n: n }); }
+    var films = rest.filter(function (b) { return b.video; }).length;
+    var telling = [aantal(rest.length - films, "1 foto", "{n} foto’s"), aantal(films, "1 video", "{n} video’s")].filter(Boolean);
+    var inhoud = Object.keys(groepen).map(function (g) {
+      var dit = rest.filter(function (b) { return deel(b) === g; });
+      return !dit.length ? "" : "<h4>" + groepen[g] + '</h4><ul class="map-beelden">' + dit.map(function (b) { return "<li>" + knop(b, "map-beeld") + "</li>"; }).join("") + "</ul>";
     }).join("");
-    var zonder = !dia.some(function (d) { return d.deel === "verblijf"; });
-    return '<div class="galerij" data-galerij><div class="galerij-kader"><ul class="galerij-rij" tabindex="0" aria-label="' + v(T("Foto’s van {n}", { n: l.naam })) + '">' + dia.map(function (d) {
-      return "<li>" + (d.beeld ? '<button class="galerij-foto" type="button" aria-label="' + v(T("Vergroot foto: {n}", { n: d.tekst })) + '">' + img(d.beeld, true) + "</button>" : film(d, 960, 540)) +
-        '<p class="galerij-tekst"><strong>' + groepen[d.deel] + "</strong> " + v(d.tekst) + "</p></li>";
-    }).join("") + "</ul></div>" + '<div class="galerij-mini">' + mini + "</div>" + (zonder ? '<p class="galerij-nota">' + (l.soort === "Lodge" ? T("Foto’s van de lodge zelf volgen nog.") : T("Foto’s van het appartement zelf volgen nog.")) + "</p>" : "") + "</div>";
+    return '<div class="galerij" data-galerij="' + v(T("Foto’s van {n}", { n: l.naam })) + '">' +
+      (l.video ? '<div class="hoofdbeeld">' + film({ video: l.video, naam: l.naam }, 960, 600) + '<p class="beeldtekst">' + tekst(eerste) + "</p></div>" : knop(eerste, "hoofdbeeld")) +
+      (beelden.some(function (b) { return deel(b) === "verblijf"; }) ? "" : '<p class="galerij-nota">' + (l.soort === "Lodge" ? T("Foto’s van de lodge zelf volgen nog.") : T("Foto’s van het appartement zelf volgen nog.")) + "</p>") +
+      (!rest.length ? "" : '<details class="map"><summary><span class="map-teken" aria-hidden="true"></span><span class="map-naam"><strong>' + (films ? T("Meer foto’s en video’s") : T("Meer foto’s")) + "</strong><small>" + (telling.length > 1 ? T("{a} en {b}", { a: telling[0], b: telling[1] }) : telling[0]) + '</small></span><span class="map-knop"><span class="als-dicht">' + T("Open de map") + '</span><span class="als-open">' + T("Sluit de map") + "</span></span></summary>" + '<div class="map-inhoud">' + inhoud + "</div></details>") + "</div>";
   }
   function lodgeBlok(l) {
     var s = verblijven.filter(function (x) { return x.soort === l.soort; })[0] || verblijven[0];
