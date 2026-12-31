@@ -47,9 +47,10 @@
   <header class="kop" data-kop></header>
 
   <main id="inhoud">
-    <section class="hero">
+    <section class="hero" data-video>
       <div class="hero-foto">
-        <img src="./assets/img/bg-hero.webp" srcset="./assets/img/bg-hero-klein.webp 1000w, ./assets/img/bg-hero.webp 2000w" sizes="(max-aspect-ratio: 4/3) 134vh, 100vw" width="2000" height="1500" fetchpriority="high" alt="River with rapids around Stondansi Island, surrounded by rainforest, with a narrow boat at the bank">
+        <img src="./assets/img/bg-home-kreek.webp" width="960" height="720" fetchpriority="high" alt="A narrow creek running straight through dense rainforest, seen from above">
+        <video src="./assets/video/home-kreek.mp4" width="960" height="720" muted loop playsinline preload="none" aria-hidden="true"></video>
       </div>
       <div class="hero-tekst">
         <h1>Small-scale adventures and expeditions in West Suriname</h1>
@@ -57,6 +58,7 @@
         <div class="knoppen">
           <a class="knop" href="adventures-en.html">See the adventures</a>
           <a class="knop knop-rand" href="contact-en.html">Send a request</a>
+          <button class="hero-pauze" type="button" data-icoon hidden></button>
         </div>
         <a class="hero-dieren" href="dierenkaart-en.html"><img src="./assets/img/kaart/otter.svg" width="48" height="48" alt=""><span>Tick off the animals you see</span></a>
       </div>

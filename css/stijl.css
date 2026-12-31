@@ -40,6 +40,7 @@ ul { padding: 0; list-style: none; }
 .kop { position: absolute; inset: 0 0 auto; z-index: 50; padding: .6rem var(--rand); }
 .kop.open { position: fixed; background: var(--jungle); }
 .kop-binnen { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; max-width: var(--breedte); margin-inline: auto; }
+.kop-logo { flex: none; }
 .kop-logo img { width: auto; height: clamp(2.6rem, 4.6vw, 3.9rem); }
 .menu ul { display: flex; gap: clamp(1.1rem, 2.2vw, 2.2rem); }
 .menu a { display: block; padding: .6rem 0; font-weight: 600; text-decoration: none; border-bottom: 2px solid transparent; }
@@ -49,7 +50,11 @@ ul { padding: 0; list-style: none; }
 /* 4. HERO */
 .hero { position: relative; display: grid; align-items: end; min-height: min(100svh, 62rem); padding: 9rem var(--rand) clamp(3rem, 7vw, 5.5rem); isolation: isolate; }
 .hero-foto { position: absolute; inset: 0; z-index: -2; }
-.hero-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 60%; }
+.hero-foto img, .hero-foto video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.hero-pauze { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; margin-left: auto; padding: 0; border: 2px solid rgb(244 240 230 / .6); border-radius: 50%; background: rgb(16 26 20 / .55); color: var(--tekst-licht); cursor: pointer; }
+.hero-pauze[hidden] { display: none; }
+.hero-pauze::before { content: ""; width: .75rem; height: .85rem; border: solid currentColor; border-width: 0 .25rem; }
+.hero-pauze.staat-stil::before { width: 0; height: 0; margin-left: .2rem; border: solid transparent; border-width: .5rem 0 .5rem .8rem; border-left-color: currentColor; }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgb(16 26 20 / .72), rgb(16 26 20 / .12) 26%, rgb(16 26 20 / .3) 50%, rgb(16 26 20 / .93)); }
 .hero-tekst { width: 100%; max-width: var(--breedte); margin-inline: auto; }
 .hero h1 { max-width: 21ch; font-size: clamp(1.95rem, 1.25rem + 2.9vw, 3.6rem); line-height: 1.26; word-spacing: .05em; }
@@ -384,8 +389,10 @@ button.hoofdbeeld, .map-beeld { cursor: zoom-in; }
 .tip > img { flex: none; width: 7.5rem; height: 7.5rem; object-fit: cover; border-radius: var(--hoek); }
 .tip p + p { margin-top: .4rem; }
 .gezien-op { color: var(--mos); }
-@media (min-width: 861px) and (max-width: 1439px) { .menu .breed { display: none; } }
-@media (min-width: 861px) and (max-width: 1080px) {
+@media (min-width: 1001px) and (max-width: 1439px) { .menu .breed { display: none; } }
+@media (min-width: 1201px) and (max-width: 1439px) { .menu ul { gap: clamp(1rem, 1.7vw, 1.6rem); } }
+@media (min-width: 1440px) { .menu ul { gap: 1.4rem; } }
+@media (min-width: 1001px) and (max-width: 1200px) {
   .menu ul { gap: .8rem; }
   .menu a { font-size: 1rem; white-space: nowrap; }
   .menu .menu-teken { display: none; }
@@ -527,7 +534,7 @@ button.hoofdbeeld, .map-beeld { cursor: zoom-in; }
 /* 12. MOBIELE ACTIEBALK */
 .actiebalk { display: none; }
 
-@media (max-width: 860px) {
+@media (max-width: 1000px) {
   .menuknop { display: block; }
   .kop { padding-block: .4rem; }
   .menuknop { min-width: 5rem; min-height: 2.75rem; }
@@ -595,12 +602,12 @@ button.hoofdbeeld, .map-beeld { cursor: zoom-in; }
   .actiebalk a:last-child { background: var(--mos); border-color: var(--mos); color: var(--jungle); }
   .actiebalk svg { flex: none; }
 }
-@media (max-width: 860px) and (max-height: 720px) {
+@media (max-width: 1000px) and (max-height: 720px) {
   .menu a { min-height: 2.75rem; font-size: 1.4rem; }
   .menu { padding-bottom: 7.5rem; }
   .menu::after { height: 7rem; }
 }
-@media (max-width: 860px) and (max-height: 540px) {
+@media (max-width: 1000px) and (max-height: 540px) {
   .menu { padding-bottom: 2rem; }
   .menu ul { columns: 2; }
   .menu::before, .menu::after { display: none; }
@@ -620,9 +627,17 @@ button.hoofdbeeld, .map-beeld { cursor: zoom-in; }
 .taal a:hover, .taal a[aria-current] { opacity: 1; }
 .taal img { width: 1.9rem; height: 1.3rem; border-radius: 2px; outline: 1px solid rgb(244 240 230 / .45); }
 .taal a[aria-current] img { outline: 2px solid var(--mos); outline-offset: 2px; }
-@media (min-width: 861px) {
+@media (min-width: 1001px) {
   .taal { order: 3; margin-left: 0; }
   .menu { margin-left: auto; }
+}
+
+/* Smalle telefoons: het logo houdt zijn vorm, de rest schuift iets dichter bij elkaar. */
+@media (max-width: 389px) { .kop-binnen { gap: .6rem; } }
+@media (max-width: 345px) {
+  .kop-logo img { height: 2.2rem; }
+  .taal a { width: 2.5rem; }
+  .menuknop { min-width: 4.6rem; }
 }
 
 /* Ervaringen van gasten */

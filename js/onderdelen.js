@@ -88,9 +88,9 @@
     if (e.key === "Escape" && menu.classList.contains("open")) { zet(false); knop.focus(); }
   });
   menu.addEventListener("click", function (e) { if (e.target.closest("a")) zet(false); });
-  matchMedia("(min-width: 861px)").addEventListener("change", function (e) { if (e.matches) zet(false); });
+  matchMedia("(min-width: 1001px)").addEventListener("change", function (e) { if (e.matches) zet(false); });
   // Laad de tekeningen van het menu alvast, zodat ze er meteen staan.
-  if (matchMedia("(max-width: 860px)").matches) window.addEventListener("load", function () {
+  if (matchMedia("(max-width: 1000px)").matches) window.addEventListener("load", function () {
     ["menu-aap", "menu-slang"].forEach(function (n) { new Image().src = "./assets/img/" + n + ".svg"; });
   });
 
