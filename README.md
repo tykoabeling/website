@@ -128,7 +128,7 @@ Kopieer een regel in `data/wildlife.js`. Dieren met een foto komen als kaart bov
 | Tour | `assets/img/adventures/` | 1200 | liggend, 4:3 |
 | Lodge | `assets/img/lodges/` | 1200 | liggend, 4:3 |
 | Dier | `assets/img/wildlife/` | 1000 | vierkant |
-| Homepage bovenaan | video `assets/video/home-kreek.mp4`, met foto `assets/img/bg-home-kreek.webp` voor tijdens het laden | 960 of groter | liggend |
+| Homepage bovenaan | video `assets/video/home-avond.mp4`, met foto `assets/img/bg-home-avond.webp` voor tijdens het laden | 960 of groter | liggend |
 
 - Bestandsnamen: kleine letters, geen spaties, bijvoorbeeld `waterloo-1.webp`.
 - Houd een foto onder ongeveer 300 kB. AVIF mag ook en is vaak kleiner.
