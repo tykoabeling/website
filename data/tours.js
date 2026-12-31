@@ -49,6 +49,7 @@ TWA.tours = [
     alt: "Kamp met zeilen en een hangmat tussen de bomen, direct aan het water van de Maratakka",
     galerij: [
       { foto: "maratakka-2.webp", alt: "Rode brulaap op een tak boven de Maratakka", bijschrift: "Rode brulaap langs de Maratakka" },
+      { foto: "maratakka-anaconda-dag.webp", alt: "Grote anaconda ligt opgerold op takken boven het donkere water", bijschrift: "Anaconda rust op een tak boven het water" },
       { foto: "maratakka-3.webp", alt: "Gids zit op de oever van de Maratakka, met de boot in het water", bijschrift: "Pauze met onze gids langs de Maratakka" },
       { foto: "maratakka-hangmat.webp", alt: "Blauw met groene hangmatten tussen de bomen, met de boot in het water ernaast", bijschrift: "Hangmatten aan de Maratakka" },
       { foto: "maratakka-anaconda.webp", alt: "Anaconda in ondiep water tussen boomstammen, in het licht van een zaklamp", bijschrift: "Anaconda in het donker" },

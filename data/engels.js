@@ -123,6 +123,8 @@ TWA.engels = {
   "Hangmatten aan de Maratakka": "Hammocks by the Maratakka",
   "Anaconda in ondiep water tussen boomstammen, in het licht van een zaklamp": "Anaconda in shallow water between tree trunks, in the beam of a flashlight",
   "Anaconda in het donker": "Anaconda in the dark",
+  "Grote anaconda ligt opgerold op takken boven het donkere water": "Large anaconda coiled up on branches above the dark water",
+  "Anaconda rust op een tak boven het water": "Anaconda resting on a branch above the water",
   "Zwarte pan met geel gerecht op een houtvuur in het bos, vlak bij het water": "Black pan with a yellow dish on a wood fire in the forest, close to the water",
   "Koken op hout": "Cooking over a wood fire",
   "Stil varen door dicht regenwoud": "Quiet boat travel through dense rainforest",
