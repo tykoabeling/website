@@ -47,10 +47,9 @@
   <header class="kop" data-kop></header>
 
   <main id="inhoud">
-    <section class="hero" data-video>
+    <section class="hero">
       <div class="hero-foto">
-        <img src="./assets/img/bg-home-avond.webp" width="960" height="720" fetchpriority="high" alt="The dark river running straight through the rainforest in evening light">
-        <video src="./assets/video/home-avond.mp4" width="960" height="720" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <img src="./assets/img/bg-rivier-avond.webp" srcset="./assets/img/bg-rivier-avond-klein.webp 1280w, ./assets/img/bg-rivier-avond.webp 1920w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" width="1920" height="1080" fetchpriority="high" alt="Wide river with rocks and rapids winding through the rainforest in evening light">
       </div>
       <div class="hero-tekst">
         <h1>Small-scale adventures and expeditions in West Suriname</h1>
@@ -58,7 +57,6 @@
         <div class="knoppen">
           <a class="knop" href="adventures-en.html">See the adventures</a>
           <a class="knop knop-rand" href="contact-en.html">Send a request</a>
-          <button class="hero-pauze" type="button" data-icoon hidden></button>
         </div>
         <a class="hero-dieren" href="dierenkaart-en.html"><img src="./assets/img/kaart/otter.svg" width="48" height="48" alt=""><span>Tick off the animals you see</span></a>
       </div>
@@ -118,8 +116,8 @@
 
     <section class="rivier groen">
       <div class="rivier-beeld" data-video>
-        <video muted loop playsinline preload="none" poster="./assets/img/bg-home-kreek.webp" width="960" height="720" aria-label="A creek through the rainforest, seen from above">
-          <source src="./assets/video/home-kreek.mp4" type="video/mp4">
+        <video muted loop playsinline preload="none" poster="./assets/video/maratakka-poster.webp" width="960" height="720" aria-label="Aerial view of the Maratakka River winding through the rainforest">
+          <source src="./assets/video/maratakka.mp4" type="video/mp4">
         </video>
         <button class="videoknop" type="button" hidden>Play video</button>
       </div>
