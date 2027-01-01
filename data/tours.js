@@ -217,7 +217,7 @@ TWA.tours = [
     dierenGeluk: ["Reuzenotters", "Tapir"],
     uitvoering: "partner-gids",
     soort: "meerdaags",
-    duur: "3 tot 6 dagen", niveau: "", groep: "",
+    duur: "5 of 6 dagen", niveau: "", groep: "",
     foto: "wonotobo-1.webp", alt: "Wonotobovallen van boven: wit water tussen donkere rotsen en beboste eilandjes",
     galerij: [
       { foto: "weg-apoera.webp", alt: "Witte auto op een lange, rechte zandweg door het bos, gezien van boven", bijschrift: "De weg van Nickerie naar Apoera" },

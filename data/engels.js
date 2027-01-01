@@ -227,7 +227,7 @@ TWA.engels = {
   "In de buurt zijn oude rotstekeningen gevonden, van ver voor de komst van de Europeanen.": "Old rock carvings have been found nearby, from long before Europeans arrived.",
   "Apen": "Monkeys",
   "Tapir": "Tapir",
-  "3 tot 6 dagen": "3 to 6 days",
+  "5 of 6 dagen": "5 or 6 days",
   "Wonotobovallen van boven: wit water tussen donkere rotsen en beboste eilandjes": "Wonotobo Falls from above: white water between dark rocks and small forested islands",
   "Witte auto op een lange, rechte zandweg door het bos, gezien van boven": "White car on a long, straight dirt road through the forest, seen from above",
   "De weg van Nickerie naar Apoera": "The road from Nickerie to Apoera",
